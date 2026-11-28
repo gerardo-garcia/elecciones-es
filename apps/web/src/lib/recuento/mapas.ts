@@ -55,7 +55,14 @@ const sinDatos = (c: VistaCircunscripcion) => c.estado === 'sin-datos';
  * Ficha de una circunscripción: escaños de cada formación (y, en el mapa del ganador, el grupo más votado). La muestra
  * `scripts/mapa-detalle.ts` al pasar el ratón o al tocar la circunscripción.
  */
-export function detalleCircunscripcion(c: VistaCircunscripcion, colores: Map<string, string>, conGanador = false): string {
+export interface OpcionesFicha {
+  /** Añade el grupo más votado (mapa del ganador). */
+  conGanador?: boolean;
+  /** Recuento cerrado (histórico): sin el porcentaje escrutado, que siempre sería el 100 %. */
+  definitivo?: boolean;
+}
+
+export function detalleCircunscripcion(c: VistaCircunscripcion, colores: Map<string, string>, { conGanador = false, definitivo = false }: OpcionesFicha = {}): string {
   const enJuego = `${numero(c.escanosTotales)} ${c.escanosTotales === 1 ? 'escaño' : 'escaños'}`;
   const cabecera = `<p class="ficha-titulo"><strong>${esc(c.nombre)}</strong> <span>${enJuego}</span></p>`;
   if (sinDatos(c)) return `${cabecera}<p class="ficha-nota">Sin datos todavía.</p>`;
@@ -69,14 +76,15 @@ export function detalleCircunscripcion(c: VistaCircunscripcion, colores: Map<str
         `<span>${esc(e.siglas)}</span><strong>${numero(e.escanos)}</strong></li>`,
     )
     .join('');
-  return `${cabecera}${ganador}<ul class="ficha-escanos">${filas}</ul><p class="ficha-nota">Escrutado: ${porcentaje(c.porcentajeCenso)}</p>`;
+  const escrutado = definitivo ? '' : `<p class="ficha-nota">Escrutado: ${porcentaje(c.porcentajeCenso)}</p>`;
+  return `${cabecera}${ganador}<ul class="ficha-escanos">${filas}</ul>${escrutado}`;
 }
 
-function lienzo(vista: VistaRecuento, mapa: Mapa, etiqueta: string, contenido: string, conGanador: boolean): string {
+function lienzo(vista: VistaRecuento, mapa: Mapa, etiqueta: string, contenido: string, opciones: OpcionesFicha): string {
   const colores = coloresFormaciones(vista);
   const detalles = vista.circunscripciones
     .filter((c) => mapa.circunscripciones[c.codigo])
-    .map((c) => `<div data-detalle="${esc(c.codigo)}">${detalleCircunscripcion(c, colores, conGanador)}</div>`)
+    .map((c) => `<div data-detalle="${esc(c.codigo)}">${detalleCircunscripcion(c, colores, opciones)}</div>`)
     .join('');
   return (
     `<div class="mapa-marco" data-mapa>` +
@@ -86,7 +94,7 @@ function lienzo(vista: VistaRecuento, mapa: Mapa, etiqueta: string, contenido: s
 }
 
 /** Mapa coloreado según el grupo más votado de cada circunscripción. */
-export function renderMapaGanador(vista: VistaRecuento, mapa: Mapa = MAPA): string {
+export function renderMapaGanador(vista: VistaRecuento, { definitivo = false }: { definitivo?: boolean } = {}, mapa: Mapa = MAPA): string {
   const trazos = vista.circunscripciones.flatMap((c) => {
     const m = mapa.circunscripciones[c.codigo];
     if (!m) return [];
@@ -103,7 +111,7 @@ export function renderMapaGanador(vista: VistaRecuento, mapa: Mapa = MAPA): stri
     mapa,
     `Mapa de España por circunscripciones con el grupo más votado en cada una. ${con} de ${vista.circunscripciones.length} circunscripciones con datos.`,
     trazos.join('') + rotulosCiudades(vista, mapa) + marco(mapa),
-    true,
+    { conGanador: true, definitivo },
   );
 }
 
@@ -138,7 +146,7 @@ function simbolo(c: VistaCircunscripcion, centro: [number, number], colores: Map
 }
 
 /** Mapa base con un círculo por circunscripción, proporcional a sus escaños y partido por formaciones. */
-export function renderMapaEscanos(vista: VistaRecuento, mapa: Mapa = MAPA): string {
+export function renderMapaEscanos(vista: VistaRecuento, { definitivo = false }: { definitivo?: boolean } = {}, mapa: Mapa = MAPA): string {
   const colores = coloresFormaciones(vista);
   const base = vista.circunscripciones.flatMap((c) => {
     const m = mapa.circunscripciones[c.codigo];
@@ -154,7 +162,7 @@ export function renderMapaEscanos(vista: VistaRecuento, mapa: Mapa = MAPA): stri
     mapa,
     `Mapa de España con los escaños de cada formación en cada circunscripción. Cada círculo es proporcional a los escaños en juego.`,
     base.join('') + simbolos.join('') + rotulosCiudades(vista, mapa) + marco(mapa),
-    false,
+    { definitivo },
   );
 }
 

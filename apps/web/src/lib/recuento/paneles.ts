@@ -37,12 +37,13 @@ function resumen(vista: VistaRecuento): string {
  */
 export function renderPaneles(vista: VistaRecuento, opciones: OpcionesTabla = {}): Paneles {
   const total = vista.escanosTotales;
+  const definitivo = opciones.definitivo === true;
   return {
     resumen: opciones.definitivo ? '' : resumen(vista),
     sectoresGrupos: renderSectores(trozosGrupos(vista), { titulo: 'Escaños por partido, agrupando formaciones territoriales', escanosTotales: total }),
     pactometro: renderPactometro(vista),
-    mapaGanador: renderMapaGanador(vista) + renderLeyenda(leyendaGanador(vista)),
-    mapaEscanos: renderMapaEscanos(vista) + renderLeyenda(leyendaEscanos(vista)),
+    mapaGanador: renderMapaGanador(vista, { definitivo }) + renderLeyenda(leyendaGanador(vista)),
+    mapaEscanos: renderMapaEscanos(vista, { definitivo }) + renderLeyenda(leyendaEscanos(vista)),
     disputa: renderTablaDisputa(vista.tabla, opciones),
     circunscripciones: renderTablaCircunscripciones(vista, opciones),
   };

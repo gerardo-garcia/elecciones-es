@@ -225,6 +225,11 @@ describe('ficha de cada circunscripción en los mapas', () => {
       expect(html).toContain(colores.get(e.siglas)!);
     }
     expect(html).toContain('Escrutado: 60,0');
+    // En el histórico (recuento cerrado) la ficha no habla de escrutinio.
+    expect(detalleCircunscripcion(madrid, colores, { definitivo: true })).not.toContain('Escrutado');
+    const cerrados = renderPaneles(v, { definitivo: true });
+    expect(cerrados.mapaGanador + cerrados.mapaEscanos).not.toContain('Escrutado');
+    expect(renderPaneles(v).mapaEscanos).toContain('Escrutado');
     const vacia = detalleCircunscripcion(vista(0).circunscripciones[0]!, colores);
     expect(vacia).toContain('Sin datos todavía.');
     expect(vacia).not.toContain('<ul');
