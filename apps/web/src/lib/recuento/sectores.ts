@@ -108,12 +108,6 @@ export function renderSectores(trozos: Trozo[], { titulo, escanosTotales }: Opci
   );
 }
 
-/** Los dos diagramas coinciden si agrupar no junta nada: mismo número de sectores. */
-export function coinciden(a: Trozo[], b: Trozo[]): boolean {
-  const sectores = (ts: Trozo[]) => ts.filter((t) => t.escanos > 0).length;
-  return sectores(a) === sectores(b);
-}
-
 /** Color de cada formación (por siglas), el mismo que en el diagrama: sirve para el mapa de escaños. */
 export function coloresFormaciones(vista: VistaRecuento): Map<string, string> {
   return new Map(trozosFormaciones(vista).filter((t) => !t.pendiente).map((t) => [t.clave, t.color] as const));

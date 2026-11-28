@@ -172,9 +172,14 @@ La web no calcula nada: dibuja una `VistaRecuento` (datos planos que construye e
 guardar como JSON). Los paneles son funciones puras de esa vista (`apps/web/src/lib/recuento`, con tests), así que los
 mismos dibujos sirven para la simulación y, cuando exista, para la fuente en vivo (un `recuento.json` generado por Actions).
 
-- **Paneles:** resumen (% de censo escrutado y escaños asignados), dos sectores de escaños (por formación y con las
-  formaciones de un mismo partido sumadas, con su texto `incluye`), dos mapas (grupo más votado de cada circunscripción y
-  círculos de escaños por formación), tabla de disputa y tabla de las 52 circunscripciones.
+- **Paneles:** resumen (% de censo escrutado y escaños asignados), sectores de escaños por partido (las formaciones de
+  un mismo partido sumadas, con su texto `incluye`), pactómetro, dos mapas (grupo más votado de cada circunscripción y
+  círculos de escaños por formación, con una ficha por circunscripción al pasar el ratón o tocarla), tabla de disputa y
+  tabla de las 52 circunscripciones.
+- **Pactómetro.** Dos bloques (A y B) en barras horizontales con la marca de la mayoría absoluta (176). El visitante pone
+  cada grupo en un bloque o en ninguno y las barras suman los escaños de ese momento; ningún grupo empieza en un bloque,
+  para que la web no proponga pactos. La elección se guarda solo en la pestaña (`sessionStorage`) y se mantiene cuando
+  llegan datos nuevos.
 - **Color.** Un color por agrupación (`apps/web/src/data/colores.json`); las formaciones de un mismo grupo se distinguen
   aclarando el tono. El color nunca va solo: todo lleva su nombre y su cifra. El «ganador» de una circunscripción es el
   grupo con más votos proyectados, no el de más escaños (con pocos escaños los empates son habituales).

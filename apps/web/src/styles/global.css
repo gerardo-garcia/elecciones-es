@@ -1144,22 +1144,208 @@ main {
   color: var(--texto-suave);
 }
 
-.rejilla-sectores {
+/* Un solo diagrama: el dibujo a la izquierda y la leyenda a su lado; en el móvil, uno debajo del otro. */
+.panel-sectores .sectores {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 0 3rem;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 24rem);
+  gap: 1rem 3rem;
+  align-items: center;
 }
 
-/* Cada diagrama ocupa tres filas (título, dibujo, nota) de la rejilla: así los dibujos quedan a la misma altura. */
-.rejilla-sectores > section {
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
-  row-gap: 0;
+.panel-sectores .sectores svg {
+  margin: 0;
 }
 
-.rejilla-sectores > section > h3 {
-  margin-top: 1.5rem;
+@media (max-width: 40rem) {
+  .panel-sectores .sectores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel-sectores .sectores svg {
+    margin: 0 auto;
+  }
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Pactómetro ------------------------------------------------------------------------------------------ */
+
+.pactometro {
+  display: grid;
+  gap: 1rem;
+}
+
+.pacto-barras {
+  display: grid;
+  gap: 0.9rem;
+  position: relative;
+}
+
+.pacto-cabecera {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 0.35rem;
+  max-width: none;
+}
+
+.pacto-nombre {
+  font-weight: 650;
+}
+
+.pacto-total {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.pacto-estado {
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.pacto-bloque--mayoria .pacto-estado {
+  color: var(--texto);
+  font-weight: 650;
+}
+
+.pacto-barra {
+  position: relative;
+  display: flex;
+  height: 2.1rem;
+  border-radius: 6px;
+  background: var(--superficie);
+  overflow: hidden;
+}
+
+.pacto-tramo {
+  height: 100%;
+  box-shadow: inset -1.5px 0 0 var(--fondo);
+  transition: width 0.25s ease;
+}
+
+.pacto-marca {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--texto);
+}
+
+.pacto-escala {
+  position: relative;
+  height: 1.2rem;
+  margin: -0.5rem 0 0;
+  max-width: none;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.pacto-escala span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-variant-numeric: tabular-nums;
+}
+
+.pacto-grupos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 0.4rem 2.5rem;
+}
+
+.pacto-grupos li {
+  display: grid;
+  grid-template-columns: 0.85rem minmax(0, 1fr) 2.2rem auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.pacto-grupos strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pacto-elige {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pacto-elige label {
+  position: relative;
+  cursor: pointer;
+}
+
+.pacto-elige input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pacto-elige span {
+  display: block;
+  min-width: 2.2rem;
+  padding: 0.3rem 0.7rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.pacto-elige label + label span {
+  border-left: 1px solid var(--borde-fuerte);
+}
+
+.pacto-elige input:checked + span {
+  background: var(--acento);
+  color: var(--acento-texto);
+  font-weight: 650;
+}
+
+.pacto-elige input[value=''] + span {
+  color: var(--texto-suave);
+}
+
+.pacto-elige input[value='']:checked + span {
+  background: var(--superficie-fuerte);
+  color: var(--texto);
+}
+
+.pacto-elige input:focus-visible + span {
+  outline: 2px solid var(--texto);
+  outline-offset: -3px;
+}
+
+.pactometro .boton {
+  justify-self: start;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pacto-tramo {
+    transition: none;
+  }
 }
 
 .rejilla-mapas {
@@ -1247,6 +1433,72 @@ main {
   max-width: 56rem;
   height: auto;
   margin: 0 auto;
+}
+
+/* Circunscripción señalada (ratón o dedo): borde marcado. Gana a los atributos de presentación del SVG. */
+.mapa [data-circ] {
+  cursor: pointer;
+}
+
+.mapa .activa,
+.mapa .activa > * {
+  stroke: var(--texto);
+  stroke-width: 2;
+}
+
+.mapa-ficha {
+  position: fixed;
+  z-index: 50;
+  min-width: 11rem;
+  max-width: 16rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 10px;
+  background: var(--fondo);
+  color: var(--texto);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.mapa-ficha[hidden] {
+  display: none;
+}
+
+.mapa-ficha p {
+  margin: 0;
+  max-width: none;
+}
+
+.ficha-titulo {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ficha-titulo span,
+.ficha-nota {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+.ficha-escanos {
+  list-style: none;
+  margin: 0.4rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.ficha-escanos li {
+  display: grid;
+  grid-template-columns: 0.85rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ficha-escanos strong {
+  font-variant-numeric: tabular-nums;
 }
 
 .mapa-rotulo {

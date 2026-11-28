@@ -16,19 +16,21 @@ const { paneles, definitivo = false } = Astro.props;
 {!definitivo && <div data-panel="resumen" set:html={paneles.resumen} />}
 
 <h2>Escaños</h2>
-<div class="rejilla-sectores">
-  <section aria-labelledby="titulo-formaciones">
-    <h3 id="titulo-formaciones">Por formación</h3>
-    <div data-panel="sectoresFormaciones" set:html={paneles.sectoresFormaciones} />
-  </section>
-  <section aria-labelledby="titulo-grupos">
-    <h3 id="titulo-grupos">Agrupando las formaciones territoriales de un mismo partido</h3>
-    <div data-panel="sectoresGrupos" set:html={paneles.sectoresGrupos} />
-    <div data-panel="notaGrupos" set:html={paneles.notaGrupos} />
-  </section>
-</div>
+<section class="panel-sectores" aria-labelledby="titulo-grupos">
+  <h3 id="titulo-grupos" class="solo-lectores">Escaños por partido</h3>
+  <p class="nota-suave">Se suman las formaciones territoriales de un mismo partido.</p>
+  <div data-panel="sectoresGrupos" set:html={paneles.sectoresGrupos} />
+</section>
+
+<h2>Pactómetro</h2>
+<p class="intro-seccion">
+  Suma grupos en dos bloques para ver si llegarían a la mayoría absoluta con los escaños
+  {definitivo ? 'que salieron' : 'de este momento'}. Ningún grupo empieza en un bloque: tú decides.
+</p>
+<div data-panel="pactometro" set:html={paneles.pactometro} />
 
 <h2>Mapas</h2>
+<p class="nota-suave">Pasa el ratón por encima de una circunscripción, o tócala en el móvil, para ver los escaños de cada formación.</p>
 <div class="rejilla-mapas">
 <section aria-labelledby="titulo-mapa-ganador">
   <h3 id="titulo-mapa-ganador">Grupo más votado en cada circunscripción</h3>
@@ -61,3 +63,8 @@ const { paneles, definitivo = false } = Astro.props;
   <summary>Ver todas las circunscripciones en una tabla</summary>
   <div data-panel="circunscripciones" set:html={paneles.circunscripciones} />
 </details>
+
+<script>
+  import '../scripts/pactometro';
+  import '../scripts/mapa-detalle';
+</script>

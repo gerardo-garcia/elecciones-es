@@ -49,11 +49,41 @@ function rotulosCiudades(vista: VistaRecuento, mapa: Mapa): string {
     .join('');
 }
 
-function lienzo(mapa: Mapa, etiqueta: string, contenido: string): string {
-  return `<svg class="mapa" viewBox="0 0 ${r1(mapa.ancho)} ${r1(mapa.alto)}" role="img" aria-label="${esc(etiqueta)}">${contenido}</svg>`;
+const sinDatos = (c: VistaCircunscripcion) => c.estado === 'sin-datos';
+
+/**
+ * Ficha de una circunscripción: escaños de cada formación (y, en el mapa del ganador, el grupo más votado). La muestra
+ * `scripts/mapa-detalle.ts` al pasar el ratón o al tocar la circunscripción.
+ */
+export function detalleCircunscripcion(c: VistaCircunscripcion, colores: Map<string, string>, conGanador = false): string {
+  const enJuego = `${numero(c.escanosTotales)} ${c.escanosTotales === 1 ? 'escaño' : 'escaños'}`;
+  const cabecera = `<p class="ficha-titulo"><strong>${esc(c.nombre)}</strong> <span>${enJuego}</span></p>`;
+  if (sinDatos(c)) return `${cabecera}<p class="ficha-nota">Sin datos todavía.</p>`;
+  const ganador =
+    conGanador && c.ganador ? `<p class="ficha-nota">Más votado: ${esc(c.ganador.nombre)} (${porcentaje(c.ganador.porcentajeVotos)})</p>` : '';
+  const filas = c.escanos
+    .filter((e) => e.escanos > 0)
+    .map(
+      (e) =>
+        `<li><span class="muestra" style="background:${colores.get(e.siglas) ?? COLOR_SIN_DATOS}" aria-hidden="true"></span>` +
+        `<span>${esc(e.siglas)}</span><strong>${numero(e.escanos)}</strong></li>`,
+    )
+    .join('');
+  return `${cabecera}${ganador}<ul class="ficha-escanos">${filas}</ul><p class="ficha-nota">Escrutado: ${porcentaje(c.porcentajeCenso)}</p>`;
 }
 
-const sinDatos = (c: VistaCircunscripcion) => c.estado === 'sin-datos';
+function lienzo(vista: VistaRecuento, mapa: Mapa, etiqueta: string, contenido: string, conGanador: boolean): string {
+  const colores = coloresFormaciones(vista);
+  const detalles = vista.circunscripciones
+    .filter((c) => mapa.circunscripciones[c.codigo])
+    .map((c) => `<div data-detalle="${esc(c.codigo)}">${detalleCircunscripcion(c, colores, conGanador)}</div>`)
+    .join('');
+  return (
+    `<div class="mapa-marco" data-mapa>` +
+    `<svg class="mapa" viewBox="0 0 ${r1(mapa.ancho)} ${r1(mapa.alto)}" role="img" aria-label="${esc(etiqueta)}">${contenido}</svg>` +
+    `<div class="mapa-detalles" hidden>${detalles}</div></div>`
+  );
+}
 
 /** Mapa coloreado según el grupo más votado de cada circunscripción. */
 export function renderMapaGanador(vista: VistaRecuento, mapa: Mapa = MAPA): string {
@@ -61,23 +91,19 @@ export function renderMapaGanador(vista: VistaRecuento, mapa: Mapa = MAPA): stri
     const m = mapa.circunscripciones[c.codigo];
     if (!m) return [];
     const color = c.ganador ? colorGrupo(c.ganador.grupoId) : COLOR_SIN_DATOS;
-    const rotulo = c.ganador
-      ? `${c.nombre}: gana ${c.ganador.nombre} (${porcentaje(c.ganador.porcentajeVotos)} de los votos). Escrutado: ${porcentaje(c.porcentajeCenso)}.`
-      : `${c.nombre}: sin datos todavía.`;
-    const titulo = `<title>${esc(rotulo)}</title>`;
-    const figura = `<path d="${m.d}" fill="${color}" stroke="var(--fondo)" stroke-width="0.8" stroke-linejoin="round">${titulo}</path>`;
+    const circ = `data-circ="${esc(c.codigo)}"`;
+    const figura = `<path ${circ} d="${m.d}" fill="${color}" stroke="var(--fondo)" stroke-width="0.8" stroke-linejoin="round"/>`;
     if (!esMinuscula(m)) return [figura];
     const [cx, cy] = m.centro;
-    return [
-      figura,
-      `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${RADIO_CIUDAD}" fill="${color}" stroke="var(--fondo)" stroke-width="1.2">${titulo}</circle>`,
-    ];
+    return [figura, `<circle ${circ} cx="${r1(cx)}" cy="${r1(cy)}" r="${RADIO_CIUDAD}" fill="${color}" stroke="var(--fondo)" stroke-width="1.2"/>`];
   });
   const con = vista.circunscripciones.filter((c) => !sinDatos(c)).length;
   return lienzo(
+    vista,
     mapa,
     `Mapa de España por circunscripciones con el grupo más votado en cada una. ${con} de ${vista.circunscripciones.length} circunscripciones con datos.`,
     trazos.join('') + rotulosCiudades(vista, mapa) + marco(mapa),
+    true,
   );
 }
 
@@ -88,19 +114,15 @@ const RADIO_MINIMO = 6;
 function simbolo(c: VistaCircunscripcion, centro: [number, number], colores: Map<string, string>): string {
   const [cx, cy] = centro;
   const radio = Math.max(RADIO_MINIMO, RADIO_ESCANO * Math.sqrt(c.escanosTotales));
-  const detalle = c.escanos.map((e) => `${e.siglas} ${e.escanos}`).join(', ');
-  const rotulo = sinDatos(c)
-    ? `${c.nombre}: ${c.escanosTotales} ${c.escanosTotales === 1 ? 'escaño' : 'escaños'}, sin datos todavía.`
-    : `${c.nombre}: ${detalle}. Escrutado: ${porcentaje(c.porcentajeCenso)}.`;
-  const titulo = `<title>${esc(rotulo)}</title>`;
+  const g = `<g data-circ="${esc(c.codigo)}">`;
   const contorno = `stroke="var(--fondo)" stroke-width="1"`;
   if (sinDatos(c)) {
-    return `<g>${titulo}<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(radio)}" fill="var(--fondo)" fill-opacity="0.6" stroke="var(--texto-suave)" stroke-width="1" stroke-dasharray="2.5 2"/></g>`;
+    return `${g}<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(radio)}" fill="var(--fondo)" fill-opacity="0.6" stroke="var(--texto-suave)" stroke-width="1" stroke-dasharray="2.5 2"/></g>`;
   }
   const total = c.escanos.reduce((s, e) => s + e.escanos, 0);
   if (c.escanos.length === 1) {
     const unico = c.escanos[0] as VistaCircunscripcion['escanos'][number];
-    return `<g>${titulo}<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(radio)}" fill="${colores.get(unico.siglas) ?? COLOR_SIN_DATOS}" ${contorno}/></g>`;
+    return `${g}<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(radio)}" fill="${colores.get(unico.siglas) ?? COLOR_SIN_DATOS}" ${contorno}/></g>`;
   }
   let acumulado = 0;
   const trozos = c.escanos.map((e) => {
@@ -112,7 +134,7 @@ function simbolo(c: VistaCircunscripcion, centro: [number, number], colores: Map
     const b = `${r1(cx + radio * Math.cos(hasta))} ${r1(cy + radio * Math.sin(hasta))}`;
     return `<path d="M${r1(cx)} ${r1(cy)}L${a}A${r1(radio)} ${r1(radio)} 0 ${grande} 1 ${b}Z" fill="${colores.get(e.siglas) ?? COLOR_SIN_DATOS}" ${contorno}/>`;
   });
-  return `<g>${titulo}${trozos.join('')}</g>`;
+  return `${g}${trozos.join('')}</g>`;
 }
 
 /** Mapa base con un círculo por circunscripción, proporcional a sus escaños y partido por formaciones. */
@@ -120,7 +142,7 @@ export function renderMapaEscanos(vista: VistaRecuento, mapa: Mapa = MAPA): stri
   const colores = coloresFormaciones(vista);
   const base = vista.circunscripciones.flatMap((c) => {
     const m = mapa.circunscripciones[c.codigo];
-    return m ? [`<path d="${m.d}" fill="var(--superficie)" stroke="var(--borde)" stroke-width="0.8" stroke-linejoin="round"/>`] : [];
+    return m ? [`<path data-circ="${esc(c.codigo)}" d="${m.d}" fill="var(--superficie)" stroke="var(--borde)" stroke-width="0.8" stroke-linejoin="round"/>`] : [];
   });
   // Los grandes primero, para que los pequeños que se les acerquen queden por encima.
   const simbolos = vista.circunscripciones
@@ -128,9 +150,11 @@ export function renderMapaEscanos(vista: VistaRecuento, mapa: Mapa = MAPA): stri
     .sort((a, b) => b.escanosTotales - a.escanosTotales)
     .map((c) => simbolo(c, (mapa.circunscripciones[c.codigo] as MapaCircunscripcion).centro, colores));
   return lienzo(
+    vista,
     mapa,
     `Mapa de España con los escaños de cada formación en cada circunscripción. Cada círculo es proporcional a los escaños en juego.`,
     base.join('') + simbolos.join('') + rotulosCiudades(vista, mapa) + marco(mapa),
+    false,
   );
 }
 

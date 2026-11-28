@@ -67,21 +67,18 @@ const horaEjemplo = horaSimulada(noche.minutos[indice] as number);
     <p>Datos de 2023, a las {horaEjemplo} de una noche simulada. No son resultados de 2026.</p>
   </div>
   <div class="vista-previa-rejilla">
-    <div>
-      <div set:html={ejemplo.sectoresGrupos} />
-      <div set:html={ejemplo.notaGrupos} />
-    </div>
+    <div set:html={ejemplo.sectoresGrupos} />
     <div set:html={ejemplo.mapaGanador} />
   </div>
 </div>
 <ul class="guia-paneles">
   <li>
     <strong>Escaños</strong>
-    <span>Por formación, y agrupando las formaciones territoriales de un mismo partido.</span>
+    <span>Por partido, y un pactómetro para sumar grupos en dos bloques.</span>
   </li>
   <li>
     <strong>Mapas</strong>
-    <span>El grupo más votado y los escaños de cada formación en cada circunscripción.</span>
+    <span>El grupo más votado y los escaños de cada formación en cada circunscripción, con el detalle de cada una.</span>
   </li>
   <li>
     <strong>En disputa</strong>
@@ -181,3 +178,7 @@ const horaEjemplo = horaSimulada(noche.minutos[indice] as number);
     ))
   }
 </ul>
+
+<script>
+  import '../scripts/mapa-detalle';
+</script>

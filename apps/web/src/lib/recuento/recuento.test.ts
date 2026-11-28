@@ -14,9 +14,10 @@ import {
 import { aclarar, colorFormacion, colorGrupo, COLOR_SIN_DATOS } from './colores';
 import { ALTO, ANCHO, posicionesHemiciclo, renderHemiciclo } from './hemiciclo';
 import { esc, numero, porcentaje } from './html';
-import { leyendaEscanos, leyendaGanador, MAPA, renderMapaEscanos, renderMapaGanador } from './mapas';
+import { detalleCircunscripcion, leyendaEscanos, leyendaGanador, MAPA, renderMapaEscanos, renderMapaGanador } from './mapas';
 import { NOMBRES_PANEL, renderPaneles } from './paneles';
-import { coinciden, renderSectores, trozosFormaciones, trozosGrupos } from './sectores';
+import { BLOQUES, gruposPacto, mayoriaAbsoluta, renderBarras, renderPactometro, sumarBloques } from './pactometro';
+import { coloresFormaciones, renderSectores, trozosFormaciones, trozosGrupos } from './sectores';
 import { renderTablaCircunscripciones, renderTablaDisputa, soloElVotoExterior, TEXTO_SIN_VUELCO } from './tabla';
 
 const circs = circunscripcionesJson.circunscripciones as Circunscripcion[];
@@ -129,18 +130,6 @@ describe('diagramas de sectores', () => {
     const grupos = renderSectores(trozosGrupos(v), { titulo: 'g', escanosTotales: v.escanosTotales });
     expect(grupos).toContain('<small>Incluye ');
   });
-
-  it('el segundo diagrama avisa de que coincide con el primero solo si agrupar no junta nada', () => {
-    const sinJuntar = construirVista(
-      circs.map((c) => calcularCircunscripcion(c, escrutinio(c.codigo, 10_000, 10_000, { PP: 4_000, PSOE: 3_500 }))),
-      { agrupador, porcentajeCensoNacional: 1 },
-    );
-    expect(coinciden(trozosFormaciones(sinJuntar), trozosGrupos(sinJuntar))).toBe(true);
-    expect(renderPaneles(sinJuntar).notaGrupos).toContain('coincide con el anterior');
-    const juntando = vista(1); // PSOE y PSC comparten grupo
-    expect(coinciden(trozosFormaciones(juntando), trozosGrupos(juntando))).toBe(false);
-    expect(renderPaneles(juntando).notaGrupos).toBe('');
-  });
 });
 
 describe('datos del mapa', () => {
@@ -183,17 +172,17 @@ describe('mapas', () => {
   it('sin datos todo el mapa es gris', () => {
     const html = renderMapaGanador(vista(0));
     expect(html.match(new RegExp(`fill="${COLOR_SIN_DATOS}"`, 'g'))).toHaveLength(54); // 52 trazos + 2 círculos
-    expect(html).toContain('sin datos todavía');
+    expect(html).toContain('Sin datos todavía.');
   });
 
   it('el mapa de escaños pone un símbolo por circunscripción, proporcional a sus escaños y los grandes debajo', () => {
     const v = vista(0.6);
     const html = renderMapaEscanos(v);
-    expect(html.match(/<g>/g)).toHaveLength(52);
+    expect(html.match(/<g data-circ=/g)).toHaveLength(52);
     // 52 trazos de base + los sectores de cada círculo (PP, PSOE... en cada una)
     expect(html.match(/<path /g)!.length).toBeGreaterThan(52);
-    const madrid = html.indexOf('Madrid:');
-    const soria = html.indexOf('Soria:');
+    const madrid = html.indexOf('<g data-circ="28"');
+    const soria = html.indexOf('<g data-circ="42"');
     expect(madrid).toBeGreaterThan(-1);
     expect(soria).toBeGreaterThan(madrid);
     sinBasura(html);
@@ -209,6 +198,89 @@ describe('mapas', () => {
     expect(leyendaGanador(v).map((e) => e.nombre)).toEqual(['PSOE (52)']);
     expect(leyendaEscanos(v).map((e) => e.nombre)).toEqual(v.formaciones.map((f) => f.siglas));
     expect(leyendaGanador(vista(0)).map((e) => e.nombre)).toEqual(['Sin datos todavía']);
+  });
+});
+
+describe('ficha de cada circunscripción en los mapas', () => {
+  it('cada mapa trae una ficha por circunscripción, y cada trazo o símbolo sabe a cuál pertenece', () => {
+    const v = vista(0.6);
+    for (const html of [renderMapaGanador(v), renderMapaEscanos(v)]) {
+      expect(html.match(/data-detalle="/g)).toHaveLength(52);
+      expect(html).not.toContain('<title>'); // la ficha sustituye al rótulo nativo, que saldría repetido
+      for (const c of circs) expect(html, c.codigo).toContain(`data-circ="${c.codigo}"`);
+      sinBasura(html);
+    }
+    expect(renderMapaGanador(v)).toContain('Más votado:');
+    expect(renderMapaEscanos(v)).not.toContain('Más votado:');
+  });
+
+  it('la ficha lista los escaños de cada formación con su color, o dice que no hay datos', () => {
+    const v = vista(0.6);
+    const madrid = v.circunscripciones.find((c) => c.codigo === '28')!;
+    const colores = coloresFormaciones(v);
+    const html = detalleCircunscripcion(madrid, colores);
+    expect(html).toContain('Madrid');
+    for (const e of madrid.escanos.filter((x) => x.escanos > 0)) {
+      expect(html).toContain(`<span>${e.siglas}</span><strong>${e.escanos}</strong>`);
+      expect(html).toContain(colores.get(e.siglas)!);
+    }
+    expect(html).toContain('Escrutado: 60,0');
+    const vacia = detalleCircunscripcion(vista(0).circunscripciones[0]!, colores);
+    expect(vacia).toContain('Sin datos todavía.');
+    expect(vacia).not.toContain('<ul');
+  });
+
+  it('escapa los nombres que vienen de la fuente', () => {
+    const v = vista(0.6, 0.6, { '<PP>': 4_000, PSOE: 3_500 });
+    const html = detalleCircunscripcion(v.circunscripciones[0]!, coloresFormaciones(v));
+    expect(html).not.toContain('<PP>');
+    expect(html).toContain('&lt;PP&gt;');
+  });
+});
+
+describe('pactómetro', () => {
+  it('lista los grupos con escaños, de más a menos, todos fuera de los bloques', () => {
+    const v = vista(1);
+    const grupos = gruposPacto(v);
+    expect(grupos.map((g) => g.escanos)).toEqual([...grupos.map((g) => g.escanos)].sort((a, b) => b - a));
+    expect(grupos.every((g) => g.escanos > 0)).toBe(true);
+    expect(grupos.reduce((s, g) => s + g.escanos, 0)).toBe(v.escanosAsignados);
+    const html = renderPactometro(v);
+    expect(html.match(/<li data-grupo=/g)).toHaveLength(grupos.length);
+    expect(html.match(/value="" checked/g)).toHaveLength(grupos.length);
+    expect(html).not.toMatch(/value="[ab]" checked/);
+    sinBasura(html);
+  });
+
+  it('suma cada bloque y marca la mayoría absoluta', () => {
+    const grupos = [
+      { id: 'x', nombre: 'X', escanos: 150, color: '#111111' },
+      { id: 'y', nombre: 'Y', escanos: 30, color: '#222222' },
+      { id: 'z', nombre: 'Z', escanos: 120, color: '#333333' },
+    ];
+    expect(mayoriaAbsoluta(350)).toBe(176);
+    const suma = sumarBloques(grupos, { x: 'a', y: 'a', z: 'b', fantasma: 'b' });
+    expect(suma.a.escanos).toBe(180);
+    expect(suma.b.escanos).toBe(120);
+    const html = renderBarras(grupos, { x: 'a', y: 'a', z: 'b' }, 350);
+    expect(html.match(/pacto-bloque--mayoria/g)).toHaveLength(1);
+    expect(html).toContain('Mayoría absoluta');
+    expect(html).toContain('Le faltan 56');
+    expect(html).toContain('left:50.3%');
+    expect(renderBarras(grupos, { x: 'a', y: 'b' }, 350)).toContain('Le falta'); // 30: le faltan 146
+    expect(renderBarras(grupos, {}, 350).match(/pacto-estado">Sin grupos/g)).toHaveLength(BLOQUES.length);
+  });
+
+  it('sin escaños asignados explica para qué sirve en vez de mostrar barras vacías', () => {
+    const html = renderPactometro(vista(0));
+    expect(html).not.toContain('data-pactometro');
+    expect(html).toContain('mayoría absoluta (176)');
+  });
+
+  it('escapa los nombres de los grupos', () => {
+    const html = renderBarras([{ id: '<i>', nombre: '<b>X</b>', escanos: 10, color: '#111111' }], { '<i>': 'a' }, 350);
+    expect(html).not.toContain('<b>X</b>');
+    expect(html).toContain('&lt;b&gt;X&lt;/b&gt;');
   });
 });
 
@@ -336,7 +408,6 @@ describe('paneles', () => {
     for (const v of [vista(0), vista(0.5), vista(1)]) {
       const paneles = renderPaneles(v);
       for (const nombre of NOMBRES_PANEL) {
-        if (nombre === 'notaGrupos') continue; // puede ser vacío
         expect(paneles[nombre].length, nombre).toBeGreaterThan(0);
       }
       sinBasura(Object.values(paneles).join(''));
@@ -418,7 +489,7 @@ describe('recuento definitivo (histórico)', () => {
   it('el panel de resumen del escrutinio queda vacío y el resto de paneles se dibujan', () => {
     const paneles = renderPaneles(cerrado(), { definitivo: true });
     expect(paneles.resumen).toBe('');
-    for (const nombre of NOMBRES_PANEL.filter((n) => n !== 'resumen' && n !== 'notaGrupos')) {
+    for (const nombre of NOMBRES_PANEL.filter((n) => n !== 'resumen')) {
       sinBasura(paneles[nombre]);
       expect(paneles[nombre].length, nombre).toBeGreaterThan(20);
     }

@@ -1,15 +1,15 @@
 import type { VistaRecuento } from '@elecciones/engine';
 import { leyendaEscanos, leyendaGanador, renderLeyenda, renderMapaEscanos, renderMapaGanador } from './mapas';
-import { coinciden, renderSectores, trozosFormaciones, trozosGrupos } from './sectores';
-import { esc, numero, porcentaje } from './html';
+import { renderPactometro } from './pactometro';
+import { renderSectores, trozosGrupos } from './sectores';
+import { numero, porcentaje } from './html';
 import { renderTablaCircunscripciones, renderTablaDisputa, type OpcionesTabla } from './tabla';
 
 /** HTML de cada panel del recuento. La página (o el script de cliente) los coloca en su sitio con `data-panel`. */
 export interface Paneles {
   resumen: string;
-  sectoresFormaciones: string;
   sectoresGrupos: string;
-  notaGrupos: string;
+  pactometro: string;
   mapaGanador: string;
   mapaEscanos: string;
   disputa: string;
@@ -36,16 +36,11 @@ function resumen(vista: VistaRecuento): string {
  * sentido y queda vacío; las tablas hablan de lo que habría podido cambiar.
  */
 export function renderPaneles(vista: VistaRecuento, opciones: OpcionesTabla = {}): Paneles {
-  const formaciones = trozosFormaciones(vista);
-  const grupos = trozosGrupos(vista);
   const total = vista.escanosTotales;
   return {
     resumen: opciones.definitivo ? '' : resumen(vista),
-    sectoresFormaciones: renderSectores(formaciones, { titulo: 'Escaños por formación', escanosTotales: total }),
-    sectoresGrupos: renderSectores(grupos, { titulo: 'Escaños por partido, agrupando formaciones territoriales', escanosTotales: total }),
-    notaGrupos: coinciden(formaciones, grupos)
-      ? `<p class="nota-suave">${esc('Ninguna formación se agrupa con otra: este diagrama coincide con el anterior.')}</p>`
-      : '',
+    sectoresGrupos: renderSectores(trozosGrupos(vista), { titulo: 'Escaños por partido, agrupando formaciones territoriales', escanosTotales: total }),
+    pactometro: renderPactometro(vista),
     mapaGanador: renderMapaGanador(vista) + renderLeyenda(leyendaGanador(vista)),
     mapaEscanos: renderMapaEscanos(vista) + renderLeyenda(leyendaEscanos(vista)),
     disputa: renderTablaDisputa(vista.tabla, opciones),
@@ -55,9 +50,8 @@ export function renderPaneles(vista: VistaRecuento, opciones: OpcionesTabla = {}
 
 export const NOMBRES_PANEL: (keyof Paneles)[] = [
   'resumen',
-  'sectoresFormaciones',
   'sectoresGrupos',
-  'notaGrupos',
+  'pactometro',
   'mapaGanador',
   'mapaEscanos',
   'disputa',
