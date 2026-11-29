@@ -135,7 +135,7 @@ export function cambiosPorGrupo(vista: VistaRecuento): FilaCambios[] {
   return [...filas.values()].sort((a, b) => b.escanos - a.escanos || b.gana - a.gana || (a.nombre < b.nombre ? -1 : 1));
 }
 
-/** Cambios posibles por agrupación, debajo de la tabla de disputa. Vacía si no hay ninguna fila en disputa o el recuento está cerrado. */
+/** Escaños en juego por agrupación, debajo de la tabla de disputa. Vacía si no hay ninguna fila en disputa o el recuento está cerrado. */
 export function renderCambiosPorGrupo(vista: VistaRecuento, { definitivo = false }: OpcionesTabla = {}): string {
   const n = vista.tabla.filas.length;
   if (definitivo || n === 0 || vista.tabla.estado === 'sin-vuelco') return '';
@@ -148,11 +148,11 @@ export function renderCambiosPorGrupo(vista: VistaRecuento, { definitivo = false
       `<td class="num">${g.pierde + g.gana === 0 ? numero(g.escanos) : `${numero(g.escanos - g.pierde)}–${numero(g.escanos + g.gana)}`}</td></tr>`,
   );
   return (
-    `<h3>Cambios posibles por partido</h3>` +
+    `<h3>Escaños en juego por agrupación</h3>` +
     `<div class="tabla-ancha"><table class="tabla tabla-cambios"><caption>Si cambiara el escaño en disputa de ${n === 1 ? 'la circunscripción' : `las ${numero(n)} circunscripciones`} de la tabla anterior</caption>` +
-    `<thead><tr><th scope="col">Partido</th><th scope="col">Escaños ahora</th><th scope="col">Puede perder</th>` +
+    `<thead><tr><th scope="col">Agrupación</th><th scope="col">Escaños ahora</th><th scope="col">Puede perder</th>` +
     `<th scope="col">Puede ganar</th><th scope="col">Entre</th></tr></thead><tbody>${filas.join('')}</tbody></table></div>` +
-    `<p class="nota-suave">Los extremos suponen que un partido pierde todos sus escaños en disputa, o gana todos a los que aspira, a la vez: no son una predicción.` +
+    `<p class="nota-suave">Los extremos suponen que una agrupación pierde todos sus escaños en disputa, o gana todos a los que aspira, a la vez: no son una predicción.` +
     (sinPerjudicado > 0 ? ` En ${numero(sinPerjudicado)} ${sinPerjudicado === 1 ? 'circunscripción no está claro' : 'circunscripciones no está claro'} quién perdería el escaño y solo se cuenta quién lo ganaría.` : '') +
     `</p>`
   );
