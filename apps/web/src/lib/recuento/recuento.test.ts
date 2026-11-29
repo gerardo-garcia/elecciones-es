@@ -118,17 +118,18 @@ describe('diagramas de sectores', () => {
     expect(arcos).toEqual(['0', '1']);
   });
 
-  it('escapa los nombres y la leyenda explica qué agrupa un grupo', () => {
+  it('escapa los nombres y lo que agrupa un grupo va en una nota al pie, no dentro de la leyenda', () => {
     const html = renderSectores(
       [{ clave: 'x', nombre: '<b>X</b>', escanos: 3, color: '#111111', nota: 'X e Y & Z' }],
       { titulo: 'T"', escanosTotales: 350 },
     );
     expect(html).not.toContain('<b>X</b>');
-    expect(html).toContain('&lt;b&gt;X&lt;/b&gt;');
-    expect(html).toContain('<small>Incluye X e Y &amp; Z</small>');
+    expect(html).toContain('&lt;b&gt;X&lt;/b&gt;<span class="llamada" aria-hidden="true">*</span>');
+    expect(html).toContain('<p class="nota-suave leyenda-nota">* &lt;b&gt;X&lt;/b&gt;: incluye X e Y &amp; Z.</p>');
+    expect(html).not.toContain('<small>');
     const v = vista(1);
     const grupos = renderSectores(trozosGrupos(v), { titulo: 'g', escanosTotales: v.escanosTotales });
-    expect(grupos).toContain('<small>Incluye ');
+    expect(grupos).toContain(': incluye ');
   });
 });
 
@@ -603,34 +604,30 @@ describe('diferencia de escaños con las elecciones anteriores', () => {
     expect(sin).not.toContain('diferencia');
   });
 
-  it('un grupo comparado con otro distinto lleva asterisco y su aclaración al pie', () => {
-    const conNota = { cuando: 'julio de 2023', escanos: { f: 31, pp: 138 }, notas: { f: 'comparado con Sumar en 2023' } };
+  it('cada grupo con algo que aclarar lleva una sola llamada junto al nombre y una sola nota al pie', () => {
+    const conNota = { cuando: 'julio de 2023', escanos: { f: 31, pp: 138 }, notas: { f: 'comparado con Sumar en 2023', pod: 'va dentro de F en dos sitios. Sin comparación' } };
     const d = renderDiferencia(28, 'f', conNota);
-    expect(d).toContain('▼</span>3*');
+    expect(d).toContain('▼</span>3</span>'); // la cifra va limpia: la llamada está en el nombre
     expect(d).toContain('3 escaños menos que en julio de 2023 (comparado con Sumar en 2023)');
-    expect(renderDiferencia(31, 'f', conNota)).toContain('=*');
-    expect(renderDiferencia(140, 'pp', conNota)).not.toContain('*');
     const html = renderSectores(
       [
-        { clave: 'f', nombre: 'FA+COMP+UPC', escanos: 28, color: '#123' },
-        { clave: 'pp', nombre: 'PP', escanos: 140, color: '#456' },
+        { clave: 'pp', nombre: 'PP', escanos: 140, color: '#456', nota: 'PP y UPN-PP' },
+        { clave: 'psoe', nombre: 'PSOE', escanos: 120, color: '#789' },
+        { clave: 'f', nombre: 'FA+COMP+UPC', escanos: 28, color: '#123', nota: 'FA y Compromís' },
+        { clave: 'pod', nombre: 'Podemos', escanos: 2, color: '#321' },
       ],
       { titulo: 't', escanosTotales: 350, anterior: conNota },
     );
-    expect(html).toContain('<br>* FA+COMP+UPC: comparado con Sumar en 2023.');
-    expect(html.match(/<br>\*/g)).toHaveLength(1);
-    // Con dos notas: * y ** en el orden de la leyenda, las dos juntas al pie.
-    const dos = { ...conNota, notas: { ...conNota.notas, pp: 'comparado con PP y UPN' } };
-    const html2 = renderSectores(
-      [
-        { clave: 'pp', nombre: 'PP', escanos: 140, color: '#456' },
-        { clave: 'f', nombre: 'FA+COMP+UPC', escanos: 28, color: '#123' },
-      ],
-      { titulo: 't', escanosTotales: 350, anterior: dos },
+    expect(html).toContain('PP<span class="llamada" aria-hidden="true">*</span>');
+    expect(html).toContain('FA+COMP+UPC<span class="llamada" aria-hidden="true">**</span>');
+    expect(html).toContain('Podemos<span class="llamada" aria-hidden="true">***</span>');
+    expect(html).not.toContain('PSOE<span class="llamada"');
+    expect(html).toContain(
+      'Las flechas comparan con las generales de julio de 2023.' +
+        '<br>* PP: incluye PP y UPN-PP.' +
+        '<br>** FA+COMP+UPC: incluye FA y Compromís. Comparado con Sumar en 2023.' +
+        '<br>*** Podemos: va dentro de F en dos sitios. Sin comparación.</p>',
     );
-    expect(html2).toContain('▲</span>2*</span>');
-    expect(html2).toContain('▼</span>3**</span>');
-    expect(html2).toContain('<br>* PP: comparado con PP y UPN.<br>** FA+COMP+UPC: comparado con Sumar en 2023.</p>');
     expect(leerAnterior(JSON.stringify(conNota))).toEqual(conNota);
   });
 

@@ -100,6 +100,11 @@ export function anteriorDe(e: EleccionHistorica): Anterior {
  * 2023. Los que llevan `nota` no son el mismo grupo (cambió quién lo forma) y salen con asterisco y la aclaración.
  */
 const EQUIVALENCIAS_2026: Record<string, { de: string[]; nota?: string }> = {
+  // Sin `de`: no se compara, pero la nota dice por qué.
+  podemos: {
+    de: [],
+    nota: 'en la Comunidad Valenciana y en Canarias va dentro de FA+COMP+UPC. Sin comparación: en 2023 iba dentro de Sumar',
+  },
   'fa-comp-upc': { de: ['sumar'], nota: 'comparado con Sumar en 2023, que también incluía a Podemos' },
   pp: { de: ['pp', 'sin-agrupar:UPN'], nota: 'comparado con PP y UPN en 2023, que se presentaron por separado' },
   pcte: { de: ['sin-agrupar:PCTE', 'sin-agrupar:PCTC', 'sin-agrupar:PCTG', 'sin-agrupar:PCTEELAK'] },
@@ -120,9 +125,8 @@ export function anteriorA(id?: string): Anterior | undefined {
   const notas: Record<string, string> = {};
   for (const [grupo, { de, nota }] of Object.entries(EQUIVALENCIAS_2026)) {
     const presentes = de.filter((x) => anterior.escanos[x] !== undefined);
-    if (presentes.length === 0) continue;
-    escanos[grupo] = presentes.reduce((s, x) => s + (anterior.escanos[x] ?? 0), 0);
-    if (nota) notas[grupo] = nota;
+    if (presentes.length > 0) escanos[grupo] = presentes.reduce((s, x) => s + (anterior.escanos[x] ?? 0), 0);
+    if (nota && (presentes.length > 0 || de.length === 0)) notas[grupo] = nota;
   }
   return { ...anterior, escanos, notas };
 }

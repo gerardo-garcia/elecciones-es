@@ -75,18 +75,32 @@ export interface Anterior {
   notas?: Record<string, string>;
 }
 
-/** Marca de cada grupo con nota que está en la leyenda, en su orden: *, **, ***… */
+const mayuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/**
+ * Nota al pie de un grupo: qué formaciones incluye y cómo se compara con las elecciones anteriores, en una sola nota.
+ * Vacía si no hay nada que aclarar.
+ */
+function textoNota(t: Trozo, anterior: Anterior | undefined): string {
+  const partes = [t.nota ? `incluye ${t.nota}` : '', anterior?.notas?.[t.clave] ?? ''].filter(Boolean);
+  return partes.map((p, i) => `${i === 0 ? p : mayuscula(p)}.`).join(' ');
+}
+
+/** Llamada de cada grupo con nota, en el orden de la leyenda: *, **, ***… */
 function marcas(trozos: Trozo[], anterior: Anterior | undefined): Map<string, string> {
-  const conNota = trozos.filter((t) => !t.pendiente && anterior?.notas?.[t.clave] && anterior.escanos[t.clave] !== undefined);
+  const conNota = trozos.filter((t) => !t.pendiente && textoNota(t, anterior) !== '');
   return new Map(conNota.map((t, i) => [t.clave, '*'.repeat(i + 1)]));
 }
 
-/** Las aclaraciones, juntas al pie de la leyenda. */
-function notasAlPie(trozos: Trozo[], anterior: Anterior, marca: Map<string, string>): string {
-  return trozos
-    .filter((t) => marca.has(t.clave))
-    .map((t) => `<br>${marca.get(t.clave)} ${esc(t.nombre)}: ${esc(anterior.notas?.[t.clave] ?? '')}.`)
-    .join('');
+/** Las notas, juntas al pie de la leyenda. */
+function notasAlPie(trozos: Trozo[], anterior: Anterior | undefined, marca: Map<string, string>): string[] {
+  return trozos.filter((t) => marca.has(t.clave)).map((t) => `${marca.get(t.clave)} ${esc(t.nombre)}: ${esc(textoNota(t, anterior))}`);
+}
+
+/** Pie de la leyenda: con qué se comparan las flechas y una nota por cada grupo con llamada. */
+function pie(anterior: Anterior | undefined, notas: string[]): string {
+  const lineas = [anterior ? `Las flechas comparan con las generales de ${esc(anterior.cuando)}.` : '', ...notas].filter(Boolean);
+  return lineas.length > 0 ? `<p class="nota-suave leyenda-nota">${lineas.join('<br>')}</p>` : '';
 }
 
 /** Lee el `data-anterior` que deja la página. Si falta o no es válido, no hay comparación (nunca impide pintar). */
@@ -116,7 +130,7 @@ export interface OpcionesSectores {
  * Diferencia con las elecciones anteriores, junto a los escaños. Sin color de partido (azul y rojo sugerirían PP y PSOE):
  * la flecha dice si sube o baja.
  */
-export function renderDiferencia(escanos: number, clave: string, anterior: Anterior | undefined, marca = '*'): string {
+export function renderDiferencia(escanos: number, clave: string, anterior: Anterior | undefined): string {
   if (anterior === undefined) return '';
   const previos = anterior.escanos[clave];
   if (previos === undefined) return '<span class="diferencia" aria-hidden="true"></span>';
@@ -126,14 +140,14 @@ export function renderDiferencia(escanos: number, clave: string, anterior: Anter
   if (d === 0) {
     const nota = anterior.notas?.[clave];
     const texto = `Los mismos que en ${anterior.cuando}${nota ? ` (${nota})` : ''}`;
-    return `<span class="diferencia diferencia--igual" title="${esc(texto)}"><span aria-hidden="true">=${nota ? marca : ''}</span><span class="solo-lectores">${esc(texto)}</span></span>`;
+    return `<span class="diferencia diferencia--igual" title="${esc(texto)}"><span aria-hidden="true">=</span><span class="solo-lectores">${esc(texto)}</span></span>`;
   }
   const sube = d > 0;
   const nota = anterior.notas?.[clave];
   const texto = `${numero(n)} ${unidad} ${sube ? 'más' : 'menos'} que en ${anterior.cuando}${nota ? ` (${nota})` : ''}`;
   return (
     `<span class="diferencia diferencia--${sube ? 'sube' : 'baja'}" title="${esc(texto)}">` +
-    `<span aria-hidden="true"><span class="diferencia-flecha">${sube ? '▲' : '▼'}</span>${numero(n)}${nota ? marca : ''}</span>` +
+    `<span aria-hidden="true"><span class="diferencia-flecha">${sube ? '▲' : '▼'}</span>${numero(n)}</span>` +
     `<span class="solo-lectores">${esc(texto)}</span></span>`
   );
 }
@@ -164,8 +178,8 @@ export function renderSectores(trozos: Trozo[], { titulo, escanosTotales, anteri
     .map(
       (t) =>
         `<li><span class="muestra" style="background:${t.color}" aria-hidden="true"></span>` +
-        `<span class="nombre">${esc(t.nombre)}${t.nota ? `<small>Incluye ${esc(t.nota)}</small>` : ''}</span>` +
-        `<strong>${numero(t.escanos)}</strong>${renderDiferencia(t.escanos, t.pendiente ? '' : t.clave, anterior, marca.get(t.clave))}</li>`,
+        `<span class="nombre">${esc(t.nombre)}${marca.has(t.clave) ? `<span class="llamada" aria-hidden="true">${marca.get(t.clave)}</span>` : ''}</span>` +
+        `<strong>${numero(t.escanos)}</strong>${renderDiferencia(t.escanos, t.pendiente ? '' : t.clave, anterior)}</li>`,
     )
     .join('');
 
@@ -175,7 +189,7 @@ export function renderSectores(trozos: Trozo[], { titulo, escanosTotales, anteri
     `<text x="100" y="98" text-anchor="middle" class="sectores-valor">${numero(asignados)}</text>` +
     `<text x="100" y="118" text-anchor="middle" class="sectores-texto">de ${numero(escanosTotales)} escaños</text></svg>` +
     `<div class="sectores-leyenda"><ul class="leyenda${anterior ? ' leyenda--diferencias' : ''}">${leyenda}</ul>` +
-    (anterior ? `<p class="nota-suave leyenda-nota">Las flechas comparan con las generales de ${esc(anterior.cuando)}.${notasAlPie(visibles, anterior, marca)}</p>` : '') +
+    pie(anterior, notasAlPie(visibles, anterior, marca)) +
     `</div></figure>`
   );
 }

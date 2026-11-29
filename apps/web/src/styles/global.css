@@ -1646,3 +1646,9 @@ main {
 .leyenda-nota {
   margin: 0.75rem 0 0;
 }
+
+/* Llamada a la nota al pie de la leyenda (*, **…), pegada al nombre del grupo. */
+.leyenda .llamada {
+  margin-left: 0.1em;
+  color: var(--texto-suave);
+}

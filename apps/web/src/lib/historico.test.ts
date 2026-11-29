@@ -161,7 +161,8 @@ describe('elecciones anteriores, para la diferencia de escaños', () => {
     expect(a?.notas?.pp).toContain('UPN');
     expect(a?.escanos.fia).toBe(0); // se presentó sin escaños: se compara, sin nota
     expect(a?.notas?.fia).toBeUndefined();
-    expect(a?.escanos.podemos).toBeUndefined(); // en 2023 iba dentro de Sumar
+    expect(a?.escanos.podemos).toBeUndefined(); // en 2023 iba dentro de Sumar: sin flecha, pero con nota
+    expect(a?.notas?.podemos).toContain('FA+COMP+UPC');
     // El histórico no usa estas equivalencias: cada elección con sus propios grupos.
     expect(anteriorA('generales-2023-07')?.notas).toBeUndefined();
   });
