@@ -74,6 +74,48 @@ function corona(): string {
   return aro(R, 1) + aro(r, 0);
 }
 
+/** Escaños de un grupo en las elecciones anteriores: con el nombre de entonces y el grupo actual con el que se compara. */
+export interface ReferenciaGrupo {
+  id: string;
+  nombre: string;
+  escanos: number;
+}
+
+/**
+ * Circunscripciones canarias pendientes y la suma de lo que repartieron en las elecciones anteriores, de más a menos
+ * escaños. null si ya hay votos de las dos, si aún no hay ninguno en el resto de España o si no hay referencia.
+ */
+export function canariasPendientes(vista: VistaRecuento, anterior: Anterior | undefined) {
+  if (!vista.circunscripciones.some((c) => c.estado !== 'sin-datos')) return null;
+  const faltan = vista.circunscripciones.filter((c) => c.estado === 'sin-datos' && CANARIAS.includes(c.codigo));
+  const referencia = (anterior?.canarias ?? []).filter((r) => faltan.some((c) => c.codigo === r.codigo));
+  if (faltan.length === 0 || referencia.length !== faltan.length) return null;
+  const suma = new Map<string, ReferenciaGrupo>();
+  for (const g of referencia.flatMap((r) => r.escanos)) {
+    suma.set(g.nombre, { ...g, escanos: (suma.get(g.nombre)?.escanos ?? 0) + g.escanos });
+  }
+  return {
+    nombres: referencia.map((r) => r.nombre),
+    escanos: faltan.reduce((s, c) => s + c.escanosTotales, 0),
+    grupos: [...suma.values()].sort((a, b) => b.escanos - a.escanos),
+  };
+}
+
+/** Escaños por grupo si en las circunscripciones canarias pendientes se repitiera el reparto anterior (los demás pendientes siguen en gris). */
+export function trozosConCanarias(vista: VistaRecuento, grupos: ReferenciaGrupo[]): Trozo[] {
+  const trozos = trozosGrupos(vista).filter((t) => !t.pendiente);
+  for (const g of grupos) {
+    const t = trozos.find((x) => x.clave === g.id);
+    if (t) t.escanos += g.escanos;
+    else trozos.push({ clave: g.id, nombre: g.nombre, escanos: g.escanos, color: colorGrupo(g.id) });
+  }
+  trozos.sort((a, b) => b.escanos - a.escanos);
+  const quedan = vista.escanosPendientes - grupos.reduce((s, g) => s + g.escanos, 0);
+  return quedan > 0
+    ? [...trozos, { clave: 'pendiente', nombre: 'Sin datos todavía', escanos: quedan, color: COLOR_SIN_DATOS, pendiente: true }]
+    : trozos;
+}
+
 /**
  * Escaños de cada grupo en las elecciones anteriores, para la diferencia de la leyenda. Solo están los grupos que se
  * presentaron (con o sin escaños): si un grupo no está, no se compara, porque no hay con qué.
@@ -83,7 +125,7 @@ export interface Anterior {
   cuando: string;
   escanos: Record<string, number>;
   /** Reparto de las circunscripciones canarias en esas elecciones, como referencia mientras no haya votos de ellas. */
-  canarias?: { codigo: string; nombre: string; escanos: [string, number][] }[];
+  canarias?: { codigo: string; nombre: string; escanos: ReferenciaGrupo[] }[];
   /** Grupos que se comparan con otro distinto (Sumar con FA+COMP+UPC): llevan asterisco y esta aclaración. */
   notas?: Record<string, string>;
 }

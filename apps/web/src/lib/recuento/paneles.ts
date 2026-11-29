@@ -1,7 +1,7 @@
 import type { VistaRecuento } from '@elecciones/engine';
 import { leyendaEscanos, leyendaGanador, renderLeyenda, renderMapaEscanos, renderMapaGanador } from './mapas';
 import { renderPactometro } from './pactometro';
-import { CANARIAS, renderSectores, trozosGrupos, type Anterior } from './sectores';
+import { canariasPendientes, renderSectores, trozosConCanarias, trozosGrupos, type Anterior } from './sectores';
 import { esc, numero, porcentaje } from './html';
 import { renderTablaCircunscripciones, renderTablaDisputa, type OpcionesTabla } from './tabla';
 
@@ -18,21 +18,36 @@ export interface Paneles {
 
 /**
  * Mientras Canarias no tenga votos escrutados (y el resto sí), dice que sus escaños están pendientes y, solo como
- * referencia, cómo se repartieron en las elecciones anteriores. No se suman a nada.
+ * referencia, cómo se repartieron en las elecciones anteriores. No se suman al recuento.
  */
 function avisoCanarias(vista: VistaRecuento, anterior?: Anterior): string {
-  if (!anterior?.canarias || !vista.circunscripciones.some((c) => c.estado !== 'sin-datos')) return '';
-  const faltan = vista.circunscripciones.filter((c) => c.estado === 'sin-datos' && CANARIAS.includes(c.codigo));
-  const referencia = anterior.canarias.filter((r) => faltan.some((c) => c.codigo === r.codigo));
-  if (referencia.length === 0) return '';
-  const total = faltan.reduce((s, c) => s + c.escanosTotales, 0);
-  const aviso =
-    `<p><strong>Canarias: ${numero(total)} escaños pendientes.</strong> Allí los colegios cierran una hora más tarde y aún no tenemos votos escrutados de ` +
-    `${referencia.map((r) => esc(r.nombre)).join(' ni de ')}.</p>`;
+  const c = canariasPendientes(vista, anterior);
+  if (!c || !anterior) return '';
+  const cuando = esc(anterior.cuando);
   return (
-    `<div class="aviso-canarias">${aviso}<p>Como referencia, el reparto en ${esc(anterior.cuando)} (no se suma al resultado):</p><ul>` +
-    referencia.map((r) => `<li><strong>${esc(r.nombre)}:</strong> ${r.escanos.map(([n, e]) => `${esc(n)} ${numero(e)}`).join(', ')}</li>`).join('') +
-    `</ul><p>Hasta que lleguen sus votos, las diferencias con ${esc(anterior.cuando)} salen más bajas de lo debido para los grupos que tuvieron escaños en Canarias.</p></div>`
+    `<div class="aviso-canarias"><p><strong>Canarias: ${numero(c.escanos)} escaños pendientes.</strong> Allí los colegios cierran una hora más tarde y aún no tenemos votos escrutados de ` +
+    `${c.nombres.map(esc).join(' ni de ')}.</p>` +
+    `<p>Como referencia, el reparto de esos escaños en ${cuando} (no se suma al recuento): ` +
+    `${c.grupos.map((g) => `${esc(g.nombre)}\u00a0${numero(g.escanos)}`).join(', ')}.</p>` +
+    `<p>Hasta que lleguen sus votos, las diferencias con ${cuando} salen más bajas de lo debido para los grupos que tuvieron escaños en Canarias.</p></div>`
+  );
+}
+
+/** Segundo diagrama y su leyenda: el recuento más el reparto anterior en las circunscripciones canarias pendientes. */
+function estimacionCanarias(vista: VistaRecuento, anterior?: Anterior): string {
+  const c = canariasPendientes(vista, anterior);
+  if (!c || !anterior) return '';
+  const titulo = `Estimación: si en Canarias se repite el reparto de ${anterior.cuando}`;
+  const cambian = c.grupos
+    .map((g) => ({ antes: g.nombre, ahora: vista.grupos.find((x) => x.id === g.id)?.nombre ?? g.nombre }))
+    .filter((x) => x.antes !== x.ahora)
+    .map((x) => ` Los escaños de ${esc(x.antes)} se suman a ${esc(x.ahora)}.`)
+    .join('');
+  return (
+    `<div class="estimacion-canarias"><h3>${esc(titulo)}</h3>` +
+    `<p class="nota-suave">No es un dato del escrutinio: son los escaños de arriba más los ${numero(c.escanos)} pendientes de ${c.nombres.map(esc).join(' y ')}, repartidos como en ${esc(anterior.cuando)}.${cambian}</p>` +
+    renderSectores(trozosConCanarias(vista, c.grupos), { titulo, escanosTotales: vista.escanosTotales, anterior }) +
+    `</div>`
   );
 }
 
@@ -70,7 +85,7 @@ export function renderPaneles(vista: VistaRecuento, opciones: OpcionesPaneles = 
       titulo: 'Escaños por partido, agrupando formaciones territoriales',
       escanosTotales: total,
       ...(opciones.anterior ? { anterior: opciones.anterior } : {}),
-    }),
+    }) + (definitivo ? '' : estimacionCanarias(vista, opciones.anterior)),
     pactometro: renderPactometro(vista),
     mapaGanador: renderMapaGanador(vista, { definitivo }) + renderLeyenda(leyendaGanador(vista)),
     mapaEscanos: renderMapaEscanos(vista, { definitivo }) + renderLeyenda(leyendaEscanos(vista)),

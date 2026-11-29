@@ -138,7 +138,13 @@ function repartoCanarias(datos: DatosEleccion): NonNullable<Anterior['canarias']
     .map((c) => ({
       codigo: c.codigo,
       nombre: c.nombre,
-      escanos: c.candidaturas.filter(([, , n]) => n > 0).map(([s, , n]): [string, number] => [agrupar(s).nombre, n]),
+      escanos: c.candidaturas
+        .filter(([, , n]) => n > 0)
+        .map(([s, , n]) => {
+          const g = agrupar(s);
+          const actual = Object.entries(EQUIVALENCIAS_2026).find(([, { de }]) => de.includes(g.id))?.[0] ?? g.id;
+          return { id: actual, nombre: g.nombre, escanos: n };
+        }),
     }));
 }
 

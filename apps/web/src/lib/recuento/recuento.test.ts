@@ -18,7 +18,7 @@ import { esc, numero, porcentaje } from './html';
 import { detalleCircunscripcion, leyendaEscanos, leyendaGanador, MAPA, renderMapaEscanos, renderMapaGanador } from './mapas';
 import { NOMBRES_PANEL, renderPaneles } from './paneles';
 import { BLOQUES, gruposPacto, mayoriaAbsoluta, renderBarras, renderPactometro, sumarBloques } from './pactometro';
-import { coloresFormaciones, leerAnterior, renderDiferencia, renderSectores, trozosFormaciones, trozosGrupos } from './sectores';
+import { canariasPendientes, coloresFormaciones, leerAnterior, renderDiferencia, renderSectores, trozosConCanarias, trozosFormaciones, trozosGrupos } from './sectores';
 import { renderTablaCircunscripciones, renderTablaDisputa, soloElVotoExterior, TEXTO_SIN_VUELCO } from './tabla';
 
 const circs = circunscripcionesJson.circunscripciones as Circunscripcion[];
@@ -439,8 +439,17 @@ describe('paneles', () => {
     const anterior = anteriorA()!;
     const las2 = renderPaneles(sin('35', '38'), { anterior });
     expect(las2.resumen).toContain('Canarias: 15 escaños pendientes.');
-    expect(las2.resumen).toContain('Las Palmas:</strong> PSOE 3, PP 3, Vox 1, Sumar 1<');
-    expect(las2.resumen).toMatch(/Santa Cruz de Tenerife:<\/strong> PP 3, PSOE 3, [^,<]+ 1</);
+    expect(las2.resumen.replaceAll('\u00a0', ' ')).toContain('PSOE 6, PP 6, Vox 1, Sumar 1, Coalición Canaria 1.');
+    // El segundo diagrama suma los 15 escaños a los grupos actuales (Sumar va a FA+COMP+UPC) y llega a 350.
+    const estimados = trozosConCanarias(sin('35', '38'), canariasPendientes(sin('35', '38'), anterior)!.grupos);
+    expect(estimados.reduce((s, t) => s + t.escanos, 0)).toBe(350);
+    const base = trozosGrupos(sin('35', '38'));
+    const de = (ts: typeof base, id: string) => ts.find((t) => t.clave === id)?.escanos ?? 0;
+    for (const [id, n] of [['psoe', 6], ['pp', 6], ['vox', 1], ['fa-comp-upc', 1], ['cc', 1]] as const) expect(de(estimados, id) - de(base, id), id).toBe(n);
+    expect(las2.sectoresGrupos).toContain('Estimación: si en Canarias se repite el reparto de julio de 2023');
+    expect(las2.sectoresGrupos.match(/<svg/g)).toHaveLength(2);
+    expect(trozosConCanarias(sin('38', '01'), canariasPendientes(sin('38', '01'), anterior)!.grupos).at(-1)).toMatchObject({ pendiente: true, escanos: 4 });
+    sinBasura(las2.sectoresGrupos);
     expect(las2.sectoresGrupos).toContain('Canarias (pendientes)');
     sinBasura(las2.resumen);
     const una = renderPaneles(sin('38', '01'), { anterior });
