@@ -619,6 +619,18 @@ describe('diferencia de escaños con las elecciones anteriores', () => {
     );
     expect(html).toContain('<br>* FA+COMP+UPC: comparado con Sumar en 2023.');
     expect(html.match(/<br>\*/g)).toHaveLength(1);
+    // Con dos notas: * y ** en el orden de la leyenda, las dos juntas al pie.
+    const dos = { ...conNota, notas: { ...conNota.notas, pp: 'comparado con PP y UPN' } };
+    const html2 = renderSectores(
+      [
+        { clave: 'pp', nombre: 'PP', escanos: 140, color: '#456' },
+        { clave: 'f', nombre: 'FA+COMP+UPC', escanos: 28, color: '#123' },
+      ],
+      { titulo: 't', escanosTotales: 350, anterior: dos },
+    );
+    expect(html2).toContain('▲</span>2*</span>');
+    expect(html2).toContain('▼</span>3**</span>');
+    expect(html2).toContain('<br>* PP: comparado con PP y UPN.<br>** FA+COMP+UPC: comparado con Sumar en 2023.</p>');
     expect(leerAnterior(JSON.stringify(conNota))).toEqual(conNota);
   });
 

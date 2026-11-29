@@ -75,11 +75,17 @@ export interface Anterior {
   notas?: Record<string, string>;
 }
 
-/** Aclaración de cada grupo con asterisco que está en la leyenda. */
-function asteriscos(trozos: Trozo[], anterior: Anterior): string {
+/** Marca de cada grupo con nota que está en la leyenda, en su orden: *, **, ***… */
+function marcas(trozos: Trozo[], anterior: Anterior | undefined): Map<string, string> {
+  const conNota = trozos.filter((t) => !t.pendiente && anterior?.notas?.[t.clave] && anterior.escanos[t.clave] !== undefined);
+  return new Map(conNota.map((t, i) => [t.clave, '*'.repeat(i + 1)]));
+}
+
+/** Las aclaraciones, juntas al pie de la leyenda. */
+function notasAlPie(trozos: Trozo[], anterior: Anterior, marca: Map<string, string>): string {
   return trozos
-    .filter((t) => !t.pendiente && anterior.notas?.[t.clave] && anterior.escanos[t.clave] !== undefined)
-    .map((t) => `<br>* ${esc(t.nombre)}: ${esc(anterior.notas?.[t.clave] ?? '')}.`)
+    .filter((t) => marca.has(t.clave))
+    .map((t) => `<br>${marca.get(t.clave)} ${esc(t.nombre)}: ${esc(anterior.notas?.[t.clave] ?? '')}.`)
     .join('');
 }
 
@@ -110,7 +116,7 @@ export interface OpcionesSectores {
  * Diferencia con las elecciones anteriores, junto a los escaños. Sin color de partido (azul y rojo sugerirían PP y PSOE):
  * la flecha dice si sube o baja.
  */
-export function renderDiferencia(escanos: number, clave: string, anterior: Anterior | undefined): string {
+export function renderDiferencia(escanos: number, clave: string, anterior: Anterior | undefined, marca = '*'): string {
   if (anterior === undefined) return '';
   const previos = anterior.escanos[clave];
   if (previos === undefined) return '<span class="diferencia" aria-hidden="true"></span>';
@@ -120,14 +126,14 @@ export function renderDiferencia(escanos: number, clave: string, anterior: Anter
   if (d === 0) {
     const nota = anterior.notas?.[clave];
     const texto = `Los mismos que en ${anterior.cuando}${nota ? ` (${nota})` : ''}`;
-    return `<span class="diferencia diferencia--igual" title="${esc(texto)}"><span aria-hidden="true">=${nota ? '*' : ''}</span><span class="solo-lectores">${esc(texto)}</span></span>`;
+    return `<span class="diferencia diferencia--igual" title="${esc(texto)}"><span aria-hidden="true">=${nota ? marca : ''}</span><span class="solo-lectores">${esc(texto)}</span></span>`;
   }
   const sube = d > 0;
   const nota = anterior.notas?.[clave];
   const texto = `${numero(n)} ${unidad} ${sube ? 'más' : 'menos'} que en ${anterior.cuando}${nota ? ` (${nota})` : ''}`;
   return (
     `<span class="diferencia diferencia--${sube ? 'sube' : 'baja'}" title="${esc(texto)}">` +
-    `<span aria-hidden="true"><span class="diferencia-flecha">${sube ? '▲' : '▼'}</span>${numero(n)}${nota ? '*' : ''}</span>` +
+    `<span aria-hidden="true"><span class="diferencia-flecha">${sube ? '▲' : '▼'}</span>${numero(n)}${nota ? marca : ''}</span>` +
     `<span class="solo-lectores">${esc(texto)}</span></span>`
   );
 }
@@ -151,6 +157,7 @@ export function renderSectores(trozos: Trozo[], { titulo, escanosTotales, anteri
     trazos.push(`<path d="${corona()}" fill="${COLOR_SIN_DATOS}" fill-rule="evenodd"/>`);
   }
 
+  const marca = marcas(visibles, anterior);
   const resumen = visibles.map((t) => `${t.nombre} ${t.escanos}`).join(', ');
   const etiqueta = `${titulo}. ${asignados} de ${escanosTotales} escaños asignados${resumen ? `: ${resumen}` : ''}`;
   const leyenda = visibles
@@ -158,7 +165,7 @@ export function renderSectores(trozos: Trozo[], { titulo, escanosTotales, anteri
       (t) =>
         `<li><span class="muestra" style="background:${t.color}" aria-hidden="true"></span>` +
         `<span class="nombre">${esc(t.nombre)}${t.nota ? `<small>Incluye ${esc(t.nota)}</small>` : ''}</span>` +
-        `<strong>${numero(t.escanos)}</strong>${renderDiferencia(t.escanos, t.pendiente ? '' : t.clave, anterior)}</li>`,
+        `<strong>${numero(t.escanos)}</strong>${renderDiferencia(t.escanos, t.pendiente ? '' : t.clave, anterior, marca.get(t.clave))}</li>`,
     )
     .join('');
 
@@ -168,7 +175,7 @@ export function renderSectores(trozos: Trozo[], { titulo, escanosTotales, anteri
     `<text x="100" y="98" text-anchor="middle" class="sectores-valor">${numero(asignados)}</text>` +
     `<text x="100" y="118" text-anchor="middle" class="sectores-texto">de ${numero(escanosTotales)} escaños</text></svg>` +
     `<div class="sectores-leyenda"><ul class="leyenda${anterior ? ' leyenda--diferencias' : ''}">${leyenda}</ul>` +
-    (anterior ? `<p class="nota-suave leyenda-nota">Las flechas comparan con las generales de ${esc(anterior.cuando)}.${asteriscos(visibles, anterior)}</p>` : '') +
+    (anterior ? `<p class="nota-suave leyenda-nota">Las flechas comparan con las generales de ${esc(anterior.cuando)}.${notasAlPie(visibles, anterior, marca)}</p>` : '') +
     `</div></figure>`
   );
 }
