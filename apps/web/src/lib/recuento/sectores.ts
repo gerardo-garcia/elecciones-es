@@ -71,6 +71,16 @@ export interface Anterior {
   /** «julio de 2023»: se lee «3 más que en julio de 2023». */
   cuando: string;
   escanos: Record<string, number>;
+  /** Grupos que se comparan con otro distinto (Sumar con FA+COMP+UPC): llevan asterisco y esta aclaración. */
+  notas?: Record<string, string>;
+}
+
+/** Aclaración de cada grupo con asterisco que está en la leyenda. */
+function asteriscos(trozos: Trozo[], anterior: Anterior): string {
+  return trozos
+    .filter((t) => !t.pendiente && anterior.notas?.[t.clave] && anterior.escanos[t.clave] !== undefined)
+    .map((t) => `<br>* ${esc(t.nombre)}: ${esc(anterior.notas?.[t.clave] ?? '')}.`)
+    .join('');
 }
 
 /** Lee el `data-anterior` que deja la página. Si falta o no es válido, no hay comparación (nunca impide pintar). */
@@ -80,7 +90,10 @@ export function leerAnterior(texto: string | undefined): Anterior | undefined {
     const a = JSON.parse(texto) as Partial<Anterior>;
     if (typeof a.cuando !== 'string' || typeof a.escanos !== 'object' || a.escanos === null) return undefined;
     const escanos = Object.fromEntries(Object.entries(a.escanos).filter(([, n]) => Number.isInteger(n) && (n as number) >= 0));
-    return { cuando: a.cuando, escanos };
+    const notas = Object.fromEntries(
+      Object.entries(typeof a.notas === 'object' && a.notas !== null ? a.notas : {}).filter(([, t]) => typeof t === 'string'),
+    );
+    return Object.keys(notas).length > 0 ? { cuando: a.cuando, escanos, notas } : { cuando: a.cuando, escanos };
   } catch {
     return undefined;
   }
@@ -105,13 +118,16 @@ export function renderDiferencia(escanos: number, clave: string, anterior: Anter
   const n = Math.abs(d);
   const unidad = n === 1 ? 'escaño' : 'escaños';
   if (d === 0) {
-    return `<span class="diferencia diferencia--igual" title="Los mismos que en ${esc(anterior.cuando)}"><span aria-hidden="true">=</span><span class="solo-lectores">Los mismos que en ${esc(anterior.cuando)}</span></span>`;
+    const nota = anterior.notas?.[clave];
+    const texto = `Los mismos que en ${anterior.cuando}${nota ? ` (${nota})` : ''}`;
+    return `<span class="diferencia diferencia--igual" title="${esc(texto)}"><span aria-hidden="true">=${nota ? '*' : ''}</span><span class="solo-lectores">${esc(texto)}</span></span>`;
   }
   const sube = d > 0;
-  const texto = `${numero(n)} ${unidad} ${sube ? 'más' : 'menos'} que en ${anterior.cuando}`;
+  const nota = anterior.notas?.[clave];
+  const texto = `${numero(n)} ${unidad} ${sube ? 'más' : 'menos'} que en ${anterior.cuando}${nota ? ` (${nota})` : ''}`;
   return (
     `<span class="diferencia diferencia--${sube ? 'sube' : 'baja'}" title="${esc(texto)}">` +
-    `<span aria-hidden="true"><span class="diferencia-flecha">${sube ? '▲' : '▼'}</span>${numero(n)}</span>` +
+    `<span aria-hidden="true"><span class="diferencia-flecha">${sube ? '▲' : '▼'}</span>${numero(n)}${nota ? '*' : ''}</span>` +
     `<span class="solo-lectores">${esc(texto)}</span></span>`
   );
 }
@@ -152,7 +168,7 @@ export function renderSectores(trozos: Trozo[], { titulo, escanosTotales, anteri
     `<text x="100" y="98" text-anchor="middle" class="sectores-valor">${numero(asignados)}</text>` +
     `<text x="100" y="118" text-anchor="middle" class="sectores-texto">de ${numero(escanosTotales)} escaños</text></svg>` +
     `<div class="sectores-leyenda"><ul class="leyenda${anterior ? ' leyenda--diferencias' : ''}">${leyenda}</ul>` +
-    (anterior ? `<p class="nota-suave leyenda-nota">Las flechas comparan con las generales de ${esc(anterior.cuando)}.</p>` : '') +
+    (anterior ? `<p class="nota-suave leyenda-nota">Las flechas comparan con las generales de ${esc(anterior.cuando)}.${asteriscos(visibles, anterior)}</p>` : '') +
     `</div></figure>`
   );
 }

@@ -183,8 +183,11 @@ mismos dibujos sirven para la simulación y, cuando exista, para la fuente en vi
 - **Diferencia con las elecciones anteriores.** En la leyenda de los sectores, junto a los escaños de cada grupo, una
   flecha (▲ sube, ▼ baja, = igual) y la diferencia con las generales anteriores: julio de 2023 para el 29N, y en el
   histórico la elección previa (abril de 2019 no tiene con qué compararse). Se compara por id de grupo, y solo si el
-  grupo se presentó en las anteriores (aunque no sacara escaños): un grupo nuevo o que cambió de etiqueta (Sumar frente
-  a FA+COMP+UPC, por ejemplo) no lleva flecha. Con el recuento a medias se compara la proyección de ese momento, sin los
+  grupo se presentó en las anteriores (aunque no sacara escaños): un grupo nuevo (Podemos, que en 2023 iba dentro de
+  Sumar) no lleva flecha. En 2026 hay equivalencias (`EQUIVALENCIAS_2026` en `apps/web/src/lib/historico.ts`):
+  FA+COMP+UPC se compara con Sumar y el PP (con UPN-PP) con PP + UPN de 2023; como no son el mismo grupo, llevan
+  asterisco y una aclaración al pie. UPN no se separa en 2026: va en una sola lista con el PP y sus escaños no se pueden
+  repartir. Con el recuento a medias se compara la proyección de ese momento, sin los
   escaños de las circunscripciones aún sin datos. La flecha va en el color del texto, no en azul y rojo, que junto a los
   partidos sugerirían PP y PSOE.
 - **Color.** Un color por agrupación (`apps/web/src/data/colores.json`); las formaciones de un mismo grupo se distinguen

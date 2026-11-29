@@ -149,8 +149,21 @@ describe('elecciones anteriores, para la diferencia de escaños', () => {
   it('para 2026 son las de julio de 2023, con los escaños oficiales y los grupos que se presentaron sin escaños', () => {
     const a = anteriorA();
     expect(a?.cuando).toBe('julio de 2023');
-    for (const [id, n] of Object.entries(OFICIAL['generales-2023-07'] ?? {})) expect(a?.escanos[id]).toBe(n);
+    for (const [id, n] of Object.entries(OFICIAL['generales-2023-07'] ?? {})) if (id !== 'pp') expect(a?.escanos[id]).toBe(n);
     expect(a?.escanos.cs).toBeUndefined(); // Ciudadanos no se presentó en 2023: no hay con qué comparar
+  });
+
+  it('los grupos de 2026 que en 2023 iban con otra etiqueta o por separado se comparan con la suma, con nota', () => {
+    const a = anteriorA();
+    expect(a?.escanos['fa-comp-upc']).toBe(31); // Sumar
+    expect(a?.escanos.pp).toBe(138); // PP 137 + UPN 1
+    expect(a?.notas?.['fa-comp-upc']).toContain('Sumar');
+    expect(a?.notas?.pp).toContain('UPN');
+    expect(a?.escanos.fia).toBe(0); // se presentó sin escaños: se compara, sin nota
+    expect(a?.notas?.fia).toBeUndefined();
+    expect(a?.escanos.podemos).toBeUndefined(); // en 2023 iba dentro de Sumar
+    // El histórico no usa estas equivalencias: cada elección con sus propios grupos.
+    expect(anteriorA('generales-2023-07')?.notas).toBeUndefined();
   });
 
   it('cada elección del histórico se compara con la anterior, y la más antigua con ninguna', () => {

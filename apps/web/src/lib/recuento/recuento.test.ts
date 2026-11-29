@@ -603,6 +603,25 @@ describe('diferencia de escaños con las elecciones anteriores', () => {
     expect(sin).not.toContain('diferencia');
   });
 
+  it('un grupo comparado con otro distinto lleva asterisco y su aclaración al pie', () => {
+    const conNota = { cuando: 'julio de 2023', escanos: { f: 31, pp: 138 }, notas: { f: 'comparado con Sumar en 2023' } };
+    const d = renderDiferencia(28, 'f', conNota);
+    expect(d).toContain('▼</span>3*');
+    expect(d).toContain('3 escaños menos que en julio de 2023 (comparado con Sumar en 2023)');
+    expect(renderDiferencia(31, 'f', conNota)).toContain('=*');
+    expect(renderDiferencia(140, 'pp', conNota)).not.toContain('*');
+    const html = renderSectores(
+      [
+        { clave: 'f', nombre: 'FA+COMP+UPC', escanos: 28, color: '#123' },
+        { clave: 'pp', nombre: 'PP', escanos: 140, color: '#456' },
+      ],
+      { titulo: 't', escanosTotales: 350, anterior: conNota },
+    );
+    expect(html).toContain('<br>* FA+COMP+UPC: comparado con Sumar en 2023.');
+    expect(html.match(/<br>\*/g)).toHaveLength(1);
+    expect(leerAnterior(JSON.stringify(conNota))).toEqual(conNota);
+  });
+
   it('lee el dato de la página y descarta lo que no es válido', () => {
     expect(leerAnterior(JSON.stringify(anterior))).toEqual(anterior);
     expect(leerAnterior(JSON.stringify({ cuando: 'x', escanos: { a: 2, b: -1, c: 1.5, d: '3' } }))).toEqual({ cuando: 'x', escanos: { a: 2 } });
