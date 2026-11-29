@@ -1,5 +1,4 @@
 ---
-import { ruta } from '../lib/formato';
 import { anteriorA } from '../lib/historico';
 import { renderPaneles } from '../lib/recuento/paneles';
 import { vistaDesdeVivo } from '../lib/recuento/vivo';
@@ -22,9 +21,9 @@ const paneles = renderPaneles(vistaDesdeVivo(null, referenciasVivo()).vista, ant
 </section>
 
 <div class="estado" data-estado="esperando" data-vivo-espera role="status">
-  <strong>Estamos preparando esta pantalla.</strong> En cuanto haya datos del escrutinio aparecerán aquí los paneles del
-  recuento. Mientras tanto, puedes ver el <a href={ruta('simulacion/')}>ejemplo de recuento</a>, una noche simulada con los datos de 2023
-  (no son resultados de 2026), para saber cómo se moverán.
+  <strong>Todavía no tenemos datos del escrutinio en esta web.</strong> Mientras llegan, puedes ver los resultados
+  provisionales en la <a href="https://resultados.29neleccionesgenerales.es">web oficial de resultados del Ministerio del Interior</a>.
+  En cuanto tengamos datos, los paneles del recuento aparecerán aquí.
 </div>
 
 <p class="nota-suave" data-vivo-estado role="status" aria-live="polite" hidden></p>
