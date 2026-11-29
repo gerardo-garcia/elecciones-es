@@ -15,7 +15,7 @@ import generales201904 from '../../../../data/historico/generales-2019-04.json';
 import generales201911 from '../../../../data/historico/generales-2019-11.json';
 import generales202307 from '../../../../data/historico/generales-2023-07.json';
 import { formatoDiaMesAnio, formatoMesYAnio } from './formato';
-import type { Anterior } from './recuento/sectores';
+import { CANARIAS, type Anterior } from './recuento/sectores';
 
 /**
  * Elecciones pasadas del histórico: resultados oficiales definitivos (con el voto exterior) por circunscripción. El
@@ -128,7 +128,18 @@ export function anteriorA(id?: string): Anterior | undefined {
     if (presentes.length > 0) escanos[grupo] = presentes.reduce((s, x) => s + (anterior.escanos[x] ?? 0), 0);
     if (nota && (presentes.length > 0 || de.length === 0)) notas[grupo] = nota;
   }
-  return { ...anterior, escanos, notas };
+  return { ...anterior, escanos, notas, canarias: repartoCanarias(previa.datos) };
+}
+
+function repartoCanarias(datos: DatosEleccion): NonNullable<Anterior['canarias']> {
+  const agrupar = agrupadorDe(datos);
+  return datos.circunscripciones
+    .filter((c) => CANARIAS.includes(c.codigo))
+    .map((c) => ({
+      codigo: c.codigo,
+      nombre: c.nombre,
+      escanos: c.candidaturas.filter(([, , n]) => n > 0).map(([s, , n]): [string, number] => [agrupar(s).nombre, n]),
+    }));
 }
 
 const agrupadores = new WeakMap<DatosEleccion, Agrupador>();

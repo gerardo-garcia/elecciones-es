@@ -14,9 +14,20 @@ export interface Trozo {
   pendiente?: boolean;
 }
 
-function conPendientes(trozos: Trozo[], pendientes: number): Trozo[] {
+/** Las dos circunscripciones canarias: sus colegios cierran una hora más tarde que los demás. */
+export const CANARIAS: readonly string[] = ['35', '38'];
+
+/** true si hay datos de alguna circunscripción y las únicas que faltan son canarias. */
+export function soloFaltaCanarias(vista: VistaRecuento): boolean {
+  const faltan = vista.circunscripciones.filter((c) => c.estado === 'sin-datos');
+  return faltan.length > 0 && faltan.every((c) => CANARIAS.includes(c.codigo));
+}
+
+function conPendientes(trozos: Trozo[], vista: VistaRecuento): Trozo[] {
+  const pendientes = vista.escanosPendientes;
+  const nombre = soloFaltaCanarias(vista) ? 'Canarias (pendientes)' : 'Sin datos todavía';
   return pendientes > 0
-    ? [...trozos, { clave: 'pendiente', nombre: 'Sin datos todavía', escanos: pendientes, color: COLOR_SIN_DATOS, pendiente: true }]
+    ? [...trozos, { clave: 'pendiente', nombre, escanos: pendientes, color: COLOR_SIN_DATOS, pendiente: true }]
     : trozos;
 }
 
@@ -28,7 +39,7 @@ export function trozosFormaciones(vista: VistaRecuento): Trozo[] {
     vistas.set(f.grupoId, indice + 1);
     return { clave: f.siglas, nombre: f.siglas, escanos: f.escanos, color: colorFormacion(f.grupoId, indice) };
   });
-  return conPendientes(trozos, vista.escanosPendientes);
+  return conPendientes(trozos, vista);
 }
 
 /** Escaños por grupo: las formaciones territoriales de un mismo partido, sumadas. */
@@ -40,7 +51,7 @@ export function trozosGrupos(vista: VistaRecuento): Trozo[] {
     color: colorGrupo(g.id),
     ...(g.incluye === undefined ? {} : { nota: g.incluye }),
   }));
-  return conPendientes(trozos, vista.escanosPendientes);
+  return conPendientes(trozos, vista);
 }
 
 const CX = 100;
@@ -71,6 +82,8 @@ export interface Anterior {
   /** «julio de 2023»: se lee «3 más que en julio de 2023». */
   cuando: string;
   escanos: Record<string, number>;
+  /** Reparto de las circunscripciones canarias en esas elecciones, como referencia mientras no haya votos de ellas. */
+  canarias?: { codigo: string; nombre: string; escanos: [string, number][] }[];
   /** Grupos que se comparan con otro distinto (Sumar con FA+COMP+UPC): llevan asterisco y esta aclaración. */
   notas?: Record<string, string>;
 }
@@ -113,7 +126,15 @@ export function leerAnterior(texto: string | undefined): Anterior | undefined {
     const notas = Object.fromEntries(
       Object.entries(typeof a.notas === 'object' && a.notas !== null ? a.notas : {}).filter(([, t]) => typeof t === 'string'),
     );
-    return Object.keys(notas).length > 0 ? { cuando: a.cuando, escanos, notas } : { cuando: a.cuando, escanos };
+    const canarias = (Array.isArray(a.canarias) ? a.canarias : []).filter(
+      (c) => typeof c?.codigo === 'string' && typeof c.nombre === 'string' && Array.isArray(c.escanos),
+    );
+    return {
+      cuando: a.cuando,
+      escanos,
+      ...(Object.keys(notas).length > 0 ? { notas } : {}),
+      ...(canarias.length > 0 ? { canarias } : {}),
+    };
   } catch {
     return undefined;
   }

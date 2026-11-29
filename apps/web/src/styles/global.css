@@ -1137,6 +1137,19 @@ main {
   background: var(--texto);
 }
 
+.aviso-canarias {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.aviso-canarias p,
+.aviso-canarias ul {
+  margin: 0.25rem 0;
+  max-width: none;
+}
+
 .progreso-detalle {
   margin: 0.75rem 0 0;
   max-width: none;

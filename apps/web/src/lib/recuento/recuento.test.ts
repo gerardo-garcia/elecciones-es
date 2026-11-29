@@ -11,6 +11,7 @@ import {
   type VistaFilaDisputa,
   type VistaRecuento,
 } from '@elecciones/engine';
+import { anteriorA } from '../historico';
 import { aclarar, colorFormacion, colorGrupo, COLOR_SIN_DATOS } from './colores';
 import { ALTO, ANCHO, posicionesHemiciclo, renderHemiciclo } from './hemiciclo';
 import { esc, numero, porcentaje } from './html';
@@ -427,6 +428,31 @@ describe('paneles', () => {
     expect(html).toContain('Circunscripciones con datos: <strong>52</strong> de 52');
     expect(html).toContain('Mayoría absoluta: <strong>176</strong>');
     expect(renderPaneles(vista(0)).resumen).toContain('(350 en circunscripciones sin datos)');
+  });
+
+  it('mientras falten votos de Canarias dice que están pendientes, con el reparto anterior solo como referencia', () => {
+    const sin = (...codigos: string[]) =>
+      construirVista(
+        circs.map((c) => calcularCircunscripcion(c, codigos.includes(c.codigo) ? null : escrutinio(c.codigo, 10_000, 5_000, { PP: 4_000, PSOE: 3_500 }))),
+        { agrupador, porcentajeCensoNacional: 0.5 },
+      );
+    const anterior = anteriorA()!;
+    const las2 = renderPaneles(sin('35', '38'), { anterior });
+    expect(las2.resumen).toContain('Canarias: 15 escaños pendientes.');
+    expect(las2.resumen).toContain('Las Palmas:</strong> PSOE 3, PP 3, Vox 1, Sumar 1<');
+    expect(las2.resumen).toMatch(/Santa Cruz de Tenerife:<\/strong> PP 3, PSOE 3, [^,<]+ 1</);
+    expect(las2.sectoresGrupos).toContain('Canarias (pendientes)');
+    sinBasura(las2.resumen);
+    const una = renderPaneles(sin('38', '01'), { anterior });
+    expect(una.resumen).toContain('Canarias: 7 escaños pendientes.');
+    expect(una.resumen).not.toContain('Las Palmas');
+    expect(una.sectoresGrupos).toContain('Sin datos todavía');
+    // Con todas las circunscripciones, sin ninguna o sin referencia (simulación) no hay aviso.
+    for (const v of [sin(), vista(0)]) expect(renderPaneles(v, { anterior }).resumen).not.toContain('Canarias');
+    expect(renderPaneles(sin('35', '38'), { anterior: anteriorA('generales-2023-07')! }).resumen).not.toContain('Canarias');
+    // El reparto de referencia no se suma a los escaños y sobrevive al paso por el HTML.
+    expect(sin('35', '38').escanosAsignados).toBe(335);
+    expect(leerAnterior(JSON.stringify(anterior))?.canarias).toEqual(anterior.canarias);
   });
 
   it('la tabla de todas las circunscripciones tiene una fila por circunscripción', () => {
