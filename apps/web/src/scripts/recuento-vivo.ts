@@ -1,11 +1,11 @@
 /**
  * Recuento en directo: cada minuto lee `escrutinio.json` (la rama `datos-vivo` del repositorio, publicada desde el
- * ordenador que lee Infoelectoral) y repinta los paneles. Si la fuente principal falla, usa la copia que sirve la
+ * ordenador que lee los resultados oficiales) y repinta los paneles. Si la fuente principal falla, usa la copia que sirve la
  * propia web. Nunca inventa datos: si no hay ninguno válido lo dice, y si el último es viejo, lo avisa.
  */
 import { NOMBRES_PANEL, renderPaneles } from '../lib/recuento/paneles';
 import { leerAnterior } from '../lib/recuento/sectores';
-import { antiguedadMinutos, esDe2026, leerDatosVivo, vistaDesdeVivo, type DatosVivo } from '../lib/recuento/vivo';
+import { antiguedadMinutos, esDe2026, horaDelDato, leerDatosVivo, vistaDesdeVivo, type DatosVivo } from '../lib/recuento/vivo';
 import { referenciasVivo } from '../lib/recuento/vivo-config';
 import { CIERRE_COLEGIOS } from '../lib/reloj';
 
@@ -94,10 +94,10 @@ function iniciar(raiz: HTMLElement) {
       decir(estado, 'Todavía no hay votos escrutados. Se vuelve a comprobar cada minuto.');
       return;
     }
-    ultima = hora.format(new Date(datos.capturadoEn));
+    ultima = hora.format(horaDelDato(datos));
     const minutos = Math.round(antiguedadMinutos(datos, Date.now()));
-    const viejo = minutos >= DATO_VIEJO_MIN ? ` Atención: el dato tiene ${minutos} minutos; el escrutinio real puede ir más adelantado.` : '';
-    decir(estado, `Datos de las ${ultima} (hora peninsular). Origen de los datos: Ministerio del Interior.${viejo}`);
+    const viejo = minutos >= DATO_VIEJO_MIN ? ` Atención: hace ${minutos} minutos que no recibimos datos nuevos; el escrutinio real puede ir más adelantado.` : '';
+    decir(estado, `Datos actualizados a las ${ultima} (hora peninsular). Origen de los datos: Ministerio del Interior.${viejo}`);
   };
 
   void actualizar();

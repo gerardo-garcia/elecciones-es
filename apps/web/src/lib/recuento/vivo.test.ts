@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import definitivo from './fixtures/escrutinio-2023-definitivo.json';
-import { antiguedadMinutos, ErrorFormato, esDe2026, leerDatosVivo, vistaDesdeVivo, type DatosVivo } from './vivo';
+import { antiguedadMinutos, ErrorFormato, esDe2026, horaDelDato, leerDatosVivo, vistaDesdeVivo, type DatosVivo } from './vivo';
 import { circunscripcionesDe2023 } from '../simulacion';
 import { referenciasVivo } from './vivo-config';
 
@@ -60,6 +60,16 @@ describe('vistaDesdeVivo', () => {
     expect(r.vista.circunscripciones).toHaveLength(52);
   });
 
+  it('el porcentaje es sobre el censo de toda España, también el de las circunscripciones sin votos', () => {
+    const d = datos();
+    const total = d.circunscripciones.reduce((s, c) => s + c.censoMesas!, 0);
+    const primera = d.circunscripciones[0]!;
+    primera.votantes = 0;
+    primera.censoEscrutado = 0;
+    const r = vistaDesdeVivo(d, ref);
+    expect(r.vista.porcentajeCensoNacional).toBeCloseTo(1 - primera.censoMesas! / total, 6);
+  });
+
   it('sin censo de las mesas o sin participación al cierre dice que no hay datos y no usa otra elección', () => {
     const sinMesas = datos();
     for (const c of sinMesas.circunscripciones) c.censoMesas = null;
@@ -94,6 +104,12 @@ describe('leerDatosVivo', () => {
     expect(() => leerDatosVivo({ version: 1, capturadoEn: 'ayer', circunscripciones: [] })).toThrow(/hora/);
     expect(() => leerDatosVivo({ version: 1, capturadoEn: '2026-11-29T20:00:00Z' })).toThrow(/circunscripciones/);
     expect(() => leerDatosVivo({ version: 1, capturadoEn: '2026-11-29T20:00:00Z', circunscripciones: [] })).toThrow(/convocatoria/);
+  });
+  it('la hora del dato es la de la fuente y, si falta o no vale, la de la lectura', () => {
+    const d = leerDatosVivo({ version: 1, capturadoEn: '2026-11-29T20:19:21Z', actualizadoEn: '2026-11-29T20:15:39.010+00:00', convocatoria: { tipo: 2, id: '202611' }, circunscripciones: [] });
+    expect(horaDelDato(d).toISOString()).toBe('2026-11-29T20:15:39.010Z');
+    expect(horaDelDato({ ...d, actualizadoEn: 'x' }).toISOString()).toBe('2026-11-29T20:19:21.000Z');
+    expect(horaDelDato({ ...d, actualizadoEn: undefined }).toISOString()).toBe('2026-11-29T20:19:21.000Z');
   });
   it('mide la antigüedad del dato', () => {
     const d = leerDatosVivo({ version: 1, capturadoEn: '2026-11-29T20:00:00Z', convocatoria: { tipo: 2, id: '202611' }, circunscripciones: [] });

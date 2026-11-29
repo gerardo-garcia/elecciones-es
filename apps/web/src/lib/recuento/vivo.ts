@@ -34,6 +34,8 @@ export interface DatosVivo {
   /** Convocatoria de Infoelectoral: tipo 2 = Congreso; id AAAAMM. */
   convocatoria: { tipo: number; id: string };
   capturadoEn: string;
+  /** Hora de actualización que da la propia fuente, si la da. */
+  actualizadoEn?: string;
   definitivo: boolean;
   completa: boolean;
   fuente?: string;
@@ -81,13 +83,14 @@ export function vistaDesdeVivo(datos: DatosVivo | null, ref: ReferenciasVivo): R
       descartadas[c.codigo] = 'circunscripción desconocida';
       continue;
     }
-    if (!(c.votantes > 0)) continue; // todavía sin votos escrutados
     const censo = c.censoMesas;
+    // El censo de las que aún no tienen votos también cuenta en el denominador: el porcentaje es sobre toda España.
+    if (censo && censo > 0) censoMesas[c.codigo] = censo;
+    if (!(c.votantes > 0)) continue; // todavía sin votos escrutados
     if (!(censo && censo > 0)) {
       descartadas[c.codigo] = 'la fuente aún no da el censo de las mesas (sin voto exterior)';
       continue;
     }
-    censoMesas[c.codigo] = censo;
     let escrutado = c.censoEscrutado;
     if (escrutado === null || escrutado === undefined) {
       const cierre = c.votantesCierre;
@@ -115,7 +118,7 @@ export function vistaDesdeVivo(datos: DatosVivo | null, ref: ReferenciasVivo): R
     escrutinios.push(e);
   }
 
-  // Porcentaje del censo escrutado: solo sobre las circunscripciones de las que hay censo de las mesas.
+  // Porcentaje del censo escrutado, sobre todas las circunscripciones de las que la fuente da el censo de las mesas.
   const total = Object.values(censoMesas).reduce((s, n) => s + n, 0);
   const hechos = escrutinios.reduce((s, e) => s + e.censoEscrutado, 0);
   const resultados = proyectarInstantanea(ref.circunscripciones, { minutos: 0, porcentajeCenso: 0, escrutinios });
@@ -135,7 +138,13 @@ export function esDe2026(datos: DatosVivo): boolean {
   return datos.convocatoria.tipo === 2 && datos.convocatoria.id.startsWith('2026');
 }
 
-/** Minutos que hace del dato respecto a `ahora`, para avisar de que está desactualizado. */
+/** Hora del dato que se muestra: la de actualización de la fuente o, si no la da, la de nuestra lectura. */
+export function horaDelDato(datos: DatosVivo): Date {
+  const fuente = typeof datos.actualizadoEn === 'string' ? Date.parse(datos.actualizadoEn) : Number.NaN;
+  return new Date(Number.isNaN(fuente) ? datos.capturadoEn : fuente);
+}
+
+/** Minutos que hace de nuestra lectura respecto a `ahora`, para avisar de que está desactualizado. */
 export function antiguedadMinutos(datos: DatosVivo, ahora: number): number {
   return Math.max(0, (ahora - Date.parse(datos.capturadoEn)) / 60_000);
 }
