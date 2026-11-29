@@ -1,0 +1,3416 @@
+{
+ "version": 1,
+ "fuente": "Origen de los datos: Ministerio del Interior (resultados provisionales)",
+ "capturadoEn": "2026-11-30T22:45:41.000Z",
+ "actualizadoEn": "2026-11-30T02:12:39.010+00:00",
+ "convocatoria": {
+  "tipo": 2,
+  "id": "202611"
+ },
+ "definitivo": false,
+ "completa": true,
+ "nacional": {
+  "votantes": 28593848,
+  "porcentajeCenso": 99.99
+ },
+ "circunscripciones": [
+  {
+   "codigo": "01",
+   "nombre": "ARABA/ÁLAVA",
+   "censo": 256972,
+   "censoMesas": 256972,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:06:39.013+00:00",
+   "censoEscrutado": 256972,
+   "votantes": 205528,
+   "nulos": 1676,
+   "blancos": 1777,
+   "candidaturas": [
+    {
+     "siglas": "PSE-EE (PSOE)",
+     "votos": 59970,
+     "escanos": 2
+    },
+    {
+     "siglas": "EH BILDU",
+     "votos": 54179,
+     "escanos": 1
+    },
+    {
+     "siglas": "PP",
+     "votos": 40739,
+     "escanos": 1
+    },
+    {
+     "siglas": "EAJ-PNV",
+     "votos": 26726,
+     "escanos": 0
+    },
+    {
+     "siglas": "VOX",
+     "votos": 10632,
+     "escanos": 0
+    },
+    {
+     "siglas": "FRENTE AMPLIO-FRONTE ZABALA",
+     "votos": 5062,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 1484,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 810,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 676,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 658,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 524,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 309,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE/ELAK",
+     "votos": 156,
+     "escanos": 0
+    },
+    {
+     "siglas": "PFAC",
+     "votos": 150,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "02",
+   "nombre": "ALBACETE",
+   "censo": 299574,
+   "censoMesas": 299574,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T22:48:39.011+00:00",
+   "censoEscrutado": 299574,
+   "votantes": 246034,
+   "nulos": 3399,
+   "blancos": 3935,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 98758,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 77440,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 50556,
+     "escanos": 1
+    },
+    {
+     "siglas": "FA",
+     "votos": 5808,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 3318,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 1027,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 705,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 637,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 451,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "03",
+   "nombre": "ALACANT/ALICANTE",
+   "censo": 1303600,
+   "censoMesas": 1303600,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:24:39.010+00:00",
+   "censoEscrutado": 1303600,
+   "votantes": 1037170,
+   "nulos": 11396,
+   "blancos": 12501,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 372744,
+     "escanos": 5
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 283722,
+     "escanos": 3
+    },
+    {
+     "siglas": "VOX",
+     "votos": 215610,
+     "escanos": 3
+    },
+    {
+     "siglas": "COMPROMIS-EUPV-PODEM-ERPV",
+     "votos": 101615,
+     "escanos": 1
+    },
+    {
+     "siglas": "SALF",
+     "votos": 23405,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 6782,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 6133,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 1726,
+     "escanos": 0
+    },
+    {
+     "siglas": "PARTIDO AUTÓNOMOS",
+     "votos": 1536,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "04",
+   "nombre": "ALMERÍA",
+   "censo": 487818,
+   "censoMesas": 487818,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:06:39.009+00:00",
+   "censoEscrutado": 487818,
+   "votantes": 379787,
+   "nulos": 2795,
+   "blancos": 3158,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 146997,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 103836,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 98326,
+     "escanos": 2
+    },
+    {
+     "siglas": "ADELANTE ANDALUCÍA",
+     "votos": 8007,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 7914,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 5128,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 1111,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 747,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 744,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 529,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 262,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 233,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "05",
+   "nombre": "ÁVILA",
+   "censo": 127005,
+   "censoMesas": 127005,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T22:30:39.010+00:00",
+   "censoEscrutado": 127005,
+   "votantes": 103841,
+   "nulos": 1453,
+   "blancos": 1531,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 46088,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 29989,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 20561,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 1892,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 1213,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 408,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 264,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 196,
+     "escanos": 0
+    },
+    {
+     "siglas": "P.D.S.J.E.",
+     "votos": 141,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 105,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "06",
+   "nombre": "BADAJOZ",
+   "censo": 538978,
+   "censoMesas": 538978,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:09:39.010+00:00",
+   "censoEscrutado": 538978,
+   "votantes": 430052,
+   "nulos": 8109,
+   "blancos": 5894,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 164729,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 158903,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 70863,
+     "escanos": 1
+    },
+    {
+     "siglas": "FA",
+     "votos": 9473,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 6159,
+     "escanos": 0
+    },
+    {
+     "siglas": "NEX",
+     "votos": 2636,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1671,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 872,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 743,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "07",
+   "nombre": "ILLES BALEARS",
+   "censo": 828558,
+   "censoMesas": 828558,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:18:39.013+00:00",
+   "censoEscrutado": 828558,
+   "votantes": 602136,
+   "nulos": 6680,
+   "blancos": 9181,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 205728,
+     "escanos": 3
+    },
+    {
+     "siglas": "PSIB-PSOE",
+     "votos": 163370,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 120627,
+     "escanos": 2
+    },
+    {
+     "siglas": "ARAMÉS-EU-MS",
+     "votos": 76139,
+     "escanos": 1
+    },
+    {
+     "siglas": "SALF",
+     "votos": 16065,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 3030,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 1316,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "08",
+   "nombre": "BARCELONA",
+   "censo": 4133310,
+   "censoMesas": 4133310,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:24:39.010+00:00",
+   "censoEscrutado": 4133310,
+   "votantes": 3234356,
+   "nulos": 27209,
+   "blancos": 39085,
+   "candidaturas": [
+    {
+     "siglas": "PSC",
+     "votos": 951757,
+     "escanos": 10
+    },
+    {
+     "siglas": "ERC",
+     "votos": 621012,
+     "escanos": 7
+    },
+    {
+     "siglas": "PP",
+     "votos": 550894,
+     "escanos": 6
+    },
+    {
+     "siglas": "VOX",
+     "votos": 328180,
+     "escanos": 3
+    },
+    {
+     "siglas": "COMUNS-FRONT AMPLI",
+     "votos": 312642,
+     "escanos": 3
+    },
+    {
+     "siglas": "JxCat",
+     "votos": 282308,
+     "escanos": 3
+    },
+    {
+     "siglas": "SALF",
+     "votos": 53423,
+     "escanos": 0
+    },
+    {
+     "siglas": "ALHORA",
+     "votos": 40980,
+     "escanos": 0
+    },
+    {
+     "siglas": "D21",
+     "votos": 11384,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 10839,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTC",
+     "votos": 4643,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "09",
+   "nombre": "BURGOS",
+   "censo": 278688,
+   "censoMesas": 278688,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:51:39.013+00:00",
+   "censoEscrutado": 278688,
+   "votantes": 223891,
+   "nulos": 2930,
+   "blancos": 4155,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 88831,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 77382,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 37819,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 6593,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 2781,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 992,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 965,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 945,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 498,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "10",
+   "nombre": "CÁCERES",
+   "censo": 321086,
+   "censoMesas": 321086,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:06:39.009+00:00",
+   "censoEscrutado": 321086,
+   "votantes": 255837,
+   "nulos": 4576,
+   "blancos": 3320,
+   "candidaturas": [
+    {
+     "siglas": "PSOE",
+     "votos": 96047,
+     "escanos": 2
+    },
+    {
+     "siglas": "PP",
+     "votos": 95708,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 43715,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 5268,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 3176,
+     "escanos": 0
+    },
+    {
+     "siglas": "NEX",
+     "votos": 2010,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1171,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 606,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 240,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "11",
+   "nombre": "CÁDIZ",
+   "censo": 1007119,
+   "censoMesas": 1007119,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T01:18:39.011+00:00",
+   "censoEscrutado": 1007119,
+   "votantes": 763646,
+   "nulos": 7042,
+   "blancos": 8902,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 241889,
+     "escanos": 3
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 195205,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 149781,
+     "escanos": 2
+    },
+    {
+     "siglas": "ADELANTE ANDALUCÍA",
+     "votos": 117288,
+     "escanos": 1
+    },
+    {
+     "siglas": "SALF",
+     "votos": 21244,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 14768,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 3218,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1594,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1337,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 799,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 579,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "12",
+   "nombre": "CASTELLÓ/CASTELLÓN",
+   "censo": 435069,
+   "censoMesas": 435069,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T22:33:39.011+00:00",
+   "censoEscrutado": 435069,
+   "votantes": 352258,
+   "nulos": 4084,
+   "blancos": 4584,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 117506,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 103030,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 70908,
+     "escanos": 1
+    },
+    {
+     "siglas": "COMPROMIS-EUPV-PODEM-ERPV",
+     "votos": 40258,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 7287,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 1756,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1456,
+     "escanos": 0
+    },
+    {
+     "siglas": "PARTIDO AUTÓNOMOS",
+     "votos": 636,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 425,
+     "escanos": 0
+    },
+    {
+     "siglas": "FE de las JONS",
+     "votos": 328,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "13",
+   "nombre": "CIUDAD REAL",
+   "censo": 385603,
+   "censoMesas": 385603,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T02:12:39.010+00:00",
+   "censoEscrutado": 385603,
+   "votantes": 312385,
+   "nulos": 5430,
+   "blancos": 5309,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 130827,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 100872,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 60371,
+     "escanos": 1
+    },
+    {
+     "siglas": "FA",
+     "votos": 7259,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1342,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 975,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "14",
+   "nombre": "CÓRDOBA",
+   "censo": 627856,
+   "censoMesas": 627856,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:45:39.010+00:00",
+   "censoEscrutado": 627856,
+   "votantes": 506230,
+   "nulos": 6681,
+   "blancos": 5738,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 183775,
+     "escanos": 3
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 138949,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 89237,
+     "escanos": 1
+    },
+    {
+     "siglas": "ADELANTE ANDALUCÍA",
+     "votos": 48715,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 17172,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 10362,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 1467,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1179,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 986,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 937,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 678,
+     "escanos": 0
+    },
+    {
+     "siglas": "FE de las JONS",
+     "votos": 354,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "15",
+   "nombre": "A CORUÑA",
+   "censo": 928107,
+   "censoMesas": 928107,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:33:39.009+00:00",
+   "censoEscrutado": 928107,
+   "votantes": 740016,
+   "nulos": 7007,
+   "blancos": 9758,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 304829,
+     "escanos": 4
+    },
+    {
+     "siglas": "PSdeG-PSOE",
+     "votos": 201429,
+     "escanos": 2
+    },
+    {
+     "siglas": "B.N.G.",
+     "votos": 135365,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 59774,
+     "escanos": 0
+    },
+    {
+     "siglas": "FRENTE AMPLIO-FRONTE AMPLA",
+     "votos": 12507,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 5735,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1651,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1451,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTG",
+     "votos": 510,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "16",
+   "nombre": "CUENCA",
+   "censo": 147729,
+   "censoMesas": 147729,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:57:39.008+00:00",
+   "censoEscrutado": 147729,
+   "votantes": 121483,
+   "nulos": 1798,
+   "blancos": 1869,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 47174,
+     "escanos": 1
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 41932,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 23917,
+     "escanos": 1
+    },
+    {
+     "siglas": "FA",
+     "votos": 2187,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 1333,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 408,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 364,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 244,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 163,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 94,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "17",
+   "nombre": "GIRONA",
+   "censo": 545079,
+   "censoMesas": 545079,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:12:39.010+00:00",
+   "censoEscrutado": 545079,
+   "votantes": 403535,
+   "nulos": 5274,
+   "blancos": 4894,
+   "candidaturas": [
+    {
+     "siglas": "PSC",
+     "votos": 113122,
+     "escanos": 2
+    },
+    {
+     "siglas": "ERC",
+     "votos": 81338,
+     "escanos": 1
+    },
+    {
+     "siglas": "JxCat",
+     "votos": 70905,
+     "escanos": 1
+    },
+    {
+     "siglas": "PP",
+     "votos": 49878,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 49119,
+     "escanos": 1
+    },
+    {
+     "siglas": "COMUNS-FRONT AMPLI",
+     "votos": 16773,
+     "escanos": 0
+    },
+    {
+     "siglas": "ALHORA",
+     "votos": 6959,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 3377,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1243,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTC",
+     "votos": 653,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "18",
+   "nombre": "GRANADA",
+   "censo": 728604,
+   "censoMesas": 728604,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:18:39.013+00:00",
+   "censoEscrutado": 728604,
+   "votantes": 584509,
+   "nulos": 6162,
+   "blancos": 5975,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 201709,
+     "escanos": 3
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 172788,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 121281,
+     "escanos": 2
+    },
+    {
+     "siglas": "ADELANTE ANDALUCÍA",
+     "votos": 46051,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 13363,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 11504,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 1802,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1653,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 966,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 668,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 587,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "19",
+   "nombre": "GUADALAJARA",
+   "censo": 202542,
+   "censoMesas": 202542,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:18:39.013+00:00",
+   "censoEscrutado": 202542,
+   "votantes": 166775,
+   "nulos": 2400,
+   "blancos": 2627,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 59291,
+     "escanos": 1
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 52797,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 37405,
+     "escanos": 1
+    },
+    {
+     "siglas": "FA",
+     "votos": 6020,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 3721,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 846,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 596,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 525,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 288,
+     "escanos": 0
+    },
+    {
+     "siglas": "FE de las JONS",
+     "votos": 259,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "20",
+   "nombre": "GIPUZKOA",
+   "censo": 561862,
+   "censoMesas": 561862,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T22:39:39.011+00:00",
+   "censoEscrutado": 561862,
+   "votantes": 444369,
+   "nulos": 2334,
+   "blancos": 3429,
+   "candidaturas": [
+    {
+     "siglas": "EH BILDU",
+     "votos": 170527,
+     "escanos": 3
+    },
+    {
+     "siglas": "PSE-EE (PSOE)",
+     "votos": 111646,
+     "escanos": 2
+    },
+    {
+     "siglas": "EAJ-PNV",
+     "votos": 80427,
+     "escanos": 1
+    },
+    {
+     "siglas": "PP",
+     "votos": 48664,
+     "escanos": 0
+    },
+    {
+     "siglas": "VOX",
+     "votos": 11602,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 9497,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1668,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 1600,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 1460,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1153,
+     "escanos": 0
+    },
+    {
+     "siglas": "ELAK/PCTE",
+     "votos": 362,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "21",
+   "nombre": "HUELVA",
+   "censo": 399667,
+   "censoMesas": 399667,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:45:39.010+00:00",
+   "censoEscrutado": 399667,
+   "votantes": 308350,
+   "nulos": 4477,
+   "blancos": 3709,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 103287,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 97525,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 61988,
+     "escanos": 1
+    },
+    {
+     "siglas": "ADELANTE ANDALUCÍA",
+     "votos": 21972,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 7620,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 5188,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 1102,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 771,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 477,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 234,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "22",
+   "nombre": "HUESCA",
+   "censo": 166250,
+   "censoMesas": 166250,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:33:39.011+00:00",
+   "censoEscrutado": 166250,
+   "votantes": 130803,
+   "nulos": 1533,
+   "blancos": 2308,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 49058,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 44357,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 21930,
+     "escanos": 0
+    },
+    {
+     "siglas": "CHA-IU-MS-FRENTE AMPLIO",
+     "votos": 7844,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 1684,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 522,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 509,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 483,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 228,
+     "escanos": 0
+    },
+    {
+     "siglas": "FIA",
+     "votos": 179,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 168,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "23",
+   "nombre": "JAÉN",
+   "censo": 500514,
+   "censoMesas": 500514,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:33:39.011+00:00",
+   "censoEscrutado": 500514,
+   "votantes": 405654,
+   "nulos": 5379,
+   "blancos": 4251,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 145634,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 136908,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 80313,
+     "escanos": 1
+    },
+    {
+     "siglas": "ADELANTE ANDALUCÍA",
+     "votos": 14798,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 8009,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 6429,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 1329,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1178,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 623,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 462,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 341,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "24",
+   "nombre": "LEÓN",
+   "censo": 370883,
+   "censoMesas": 370883,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:00:39.009+00:00",
+   "censoEscrutado": 370883,
+   "votantes": 293951,
+   "nulos": 3526,
+   "blancos": 4526,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 115155,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 106084,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 49233,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 6045,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 3053,
+     "escanos": 0
+    },
+    {
+     "siglas": "PREPAL",
+     "votos": 1749,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1000,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 865,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 856,
+     "escanos": 0
+    },
+    {
+     "siglas": "P. ALANTRE",
+     "votos": 728,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 689,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 442,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "25",
+   "nombre": "LLEIDA",
+   "censo": 304384,
+   "censoMesas": 304384,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:24:39.010+00:00",
+   "censoEscrutado": 304245,
+   "votantes": 222691,
+   "nulos": 2728,
+   "blancos": 2958,
+   "candidaturas": [
+    {
+     "siglas": "PSC",
+     "votos": 60244,
+     "escanos": 1
+    },
+    {
+     "siglas": "ERC",
+     "votos": 51467,
+     "escanos": 1
+    },
+    {
+     "siglas": "PP",
+     "votos": 37510,
+     "escanos": 1
+    },
+    {
+     "siglas": "JxCat",
+     "votos": 34823,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 22493,
+     "escanos": 0
+    },
+    {
+     "siglas": "COMUNS-FRONT AMPLI",
+     "votos": 5517,
+     "escanos": 0
+    },
+    {
+     "siglas": "ALHORA",
+     "votos": 2632,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 1343,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 636,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTC",
+     "votos": 340,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "26",
+   "nombre": "LA RIOJA",
+   "censo": 238501,
+   "censoMesas": 238501,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T22:57:39.011+00:00",
+   "censoEscrutado": 238501,
+   "votantes": 195570,
+   "nulos": 2559,
+   "blancos": 2939,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 75654,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 71070,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 34072,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 4387,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 1901,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 917,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 698,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 602,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 473,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 298,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "27",
+   "nombre": "LUGO",
+   "censo": 264095,
+   "censoMesas": 264095,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:33:39.009+00:00",
+   "censoEscrutado": 264095,
+   "votantes": 208566,
+   "nulos": 2687,
+   "blancos": 2503,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 102807,
+     "escanos": 3
+    },
+    {
+     "siglas": "PSdeG-PSOE",
+     "votos": 61268,
+     "escanos": 1
+    },
+    {
+     "siglas": "BNG",
+     "votos": 24284,
+     "escanos": 0
+    },
+    {
+     "siglas": "VOX",
+     "votos": 11447,
+     "escanos": 0
+    },
+    {
+     "siglas": "FRENTE AMPLIO-FRONTE AMPLA",
+     "votos": 1550,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 1311,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 396,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 313,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "28",
+   "nombre": "MADRID",
+   "censo": 5036939,
+   "censoMesas": 5036939,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T01:15:39.012+00:00",
+   "censoEscrutado": 5036939,
+   "votantes": 4182646,
+   "nulos": 36358,
+   "blancos": 55898,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 1660453,
+     "escanos": 17
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 1044641,
+     "escanos": 10
+    },
+    {
+     "siglas": "VOX",
+     "votos": 669480,
+     "escanos": 6
+    },
+    {
+     "siglas": "FA",
+     "votos": 513897,
+     "escanos": 5
+    },
+    {
+     "siglas": "SALF",
+     "votos": 62033,
+     "escanos": 0
+    },
+    {
+     "siglas": "D21",
+     "votos": 41878,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 41526,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 18265,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 15559,
+     "escanos": 0
+    },
+    {
+     "siglas": "IE",
+     "votos": 6686,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 5254,
+     "escanos": 0
+    },
+    {
+     "siglas": "FE de las JONS",
+     "votos": 4453,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 3958,
+     "escanos": 0
+    },
+    {
+     "siglas": "PH",
+     "votos": 2307,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "29",
+   "nombre": "MÁLAGA",
+   "censo": 1218883,
+   "censoMesas": 1218883,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:33:39.009+00:00",
+   "censoEscrutado": 1218883,
+   "votantes": 944056,
+   "nulos": 9613,
+   "blancos": 10356,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 332746,
+     "escanos": 4
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 219759,
+     "escanos": 3
+    },
+    {
+     "siglas": "VOX",
+     "votos": 204825,
+     "escanos": 3
+    },
+    {
+     "siglas": "ADELANTE ANDALUCÍA",
+     "votos": 103562,
+     "escanos": 1
+    },
+    {
+     "siglas": "FA",
+     "votos": 26617,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 25630,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 4850,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 2273,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1568,
+     "escanos": 0
+    },
+    {
+     "siglas": "29",
+     "votos": 1501,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 756,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "30",
+   "nombre": "MURCIA",
+   "censo": 1099642,
+   "censoMesas": 1099642,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:12:39.010+00:00",
+   "censoEscrutado": 1099642,
+   "votantes": 882247,
+   "nulos": 9459,
+   "blancos": 9653,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 352523,
+     "escanos": 4
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 229612,
+     "escanos": 3
+    },
+    {
+     "siglas": "VOX",
+     "votos": 217539,
+     "escanos": 3
+    },
+    {
+     "siglas": "FA",
+     "votos": 32263,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 18881,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 3901,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 3228,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 2577,
+     "escanos": 0
+    },
+    {
+     "siglas": "3e",
+     "votos": 1648,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 963,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "31",
+   "nombre": "NAVARRA",
+   "censo": 500309,
+   "censoMesas": 500309,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:18:39.009+00:00",
+   "censoEscrutado": 500309,
+   "votantes": 400084,
+   "nulos": 4023,
+   "blancos": 5841,
+   "candidaturas": [
+    {
+     "siglas": "PSN-PSOE",
+     "votos": 125518,
+     "escanos": 2
+    },
+    {
+     "siglas": "UPN-PP",
+     "votos": 118540,
+     "escanos": 2
+    },
+    {
+     "siglas": "EH BILDU",
+     "votos": 85558,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 32022,
+     "escanos": 0
+    },
+    {
+     "siglas": "FRENTE AMPLIO-FRONTE ZABALA",
+     "votos": 13789,
+     "escanos": 0
+    },
+    {
+     "siglas": "GBAI",
+     "votos": 6090,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 3019,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1457,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 1275,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1199,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 962,
+     "escanos": 0
+    },
+    {
+     "siglas": "EGUZKILORE",
+     "votos": 412,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 379,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "32",
+   "nombre": "OURENSE",
+   "censo": 249100,
+   "censoMesas": 249100,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:00:39.012+00:00",
+   "censoEscrutado": 249100,
+   "votantes": 194425,
+   "nulos": 2040,
+   "blancos": 2355,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 96775,
+     "escanos": 3
+    },
+    {
+     "siglas": "PSdeG-PSOE",
+     "votos": 56507,
+     "escanos": 1
+    },
+    {
+     "siglas": "BNG",
+     "votos": 22282,
+     "escanos": 0
+    },
+    {
+     "siglas": "VOX",
+     "votos": 11065,
+     "escanos": 0
+    },
+    {
+     "siglas": "FRENTE AMPLIO-FRONTE AMPLA",
+     "votos": 1312,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 1249,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 313,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 253,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 187,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTG",
+     "votos": 87,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "33",
+   "nombre": "ASTURIAS",
+   "censo": 835417,
+   "censoMesas": 835417,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:03:39.012+00:00",
+   "censoEscrutado": 835417,
+   "votantes": 659247,
+   "nulos": 7066,
+   "blancos": 10844,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 220870,
+     "escanos": 3
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 214851,
+     "escanos": 3
+    },
+    {
+     "siglas": "VOX",
+     "votos": 115804,
+     "escanos": 1
+    },
+    {
+     "siglas": "FA",
+     "votos": 71496,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 6208,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 3931,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 2647,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 2630,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 1417,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 1145,
+     "escanos": 0
+    },
+    {
+     "siglas": "PUEDE",
+     "votos": 338,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "34",
+   "nombre": "PALENCIA",
+   "censo": 128716,
+   "censoMesas": 128716,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:24:39.010+00:00",
+   "censoEscrutado": 128716,
+   "votantes": 104398,
+   "nulos": 1336,
+   "blancos": 1761,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 43753,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 35412,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 17426,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 2102,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 1157,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 373,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 344,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 285,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 227,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 114,
+     "escanos": 0
+    },
+    {
+     "siglas": "FE de las JONS",
+     "votos": 108,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "35",
+   "nombre": "LAS PALMAS",
+   "censo": 873421,
+   "censoMesas": 873421,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T01:09:39.009+00:00",
+   "censoEscrutado": 873421,
+   "votantes": 640958,
+   "nulos": 6670,
+   "blancos": 4980,
+   "candidaturas": [
+    {
+     "siglas": "PSOE",
+     "votos": 183235,
+     "escanos": 3
+    },
+    {
+     "siglas": "PP",
+     "votos": 178195,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 121091,
+     "escanos": 2
+    },
+    {
+     "siglas": "1.ºCAN-CCa",
+     "votos": 69624,
+     "escanos": 1
+    },
+    {
+     "siglas": "NC-BC, PODEMOS, IU, SUMAR",
+     "votos": 47309,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 18102,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 2885,
+     "escanos": 0
+    },
+    {
+     "siglas": "D.R.G",
+     "votos": 2636,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1836,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 1168,
+     "escanos": 0
+    },
+    {
+     "siglas": "LIB",
+     "votos": 1132,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCPC",
+     "votos": 963,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 675,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 457,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "36",
+   "nombre": "PONTEVEDRA",
+   "censo": 776203,
+   "censoMesas": 776203,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:12:39.010+00:00",
+   "censoEscrutado": 776203,
+   "votantes": 622497,
+   "nulos": 7124,
+   "blancos": 7078,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 240551,
+     "escanos": 3
+    },
+    {
+     "siglas": "PSdeG-PSOE",
+     "votos": 195824,
+     "escanos": 3
+    },
+    {
+     "siglas": "BNG",
+     "votos": 105141,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 42628,
+     "escanos": 0
+    },
+    {
+     "siglas": "FRENTE AMPLIO - FRONTE AMPLA",
+     "votos": 13161,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 6114,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1635,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 1448,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1360,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTG",
+     "votos": 433,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "37",
+   "nombre": "SALAMANCA",
+   "censo": 268151,
+   "censoMesas": 268151,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:57:39.008+00:00",
+   "censoEscrutado": 268151,
+   "votantes": 217068,
+   "nulos": 2573,
+   "blancos": 3395,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 101267,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 64277,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 37424,
+     "escanos": 1
+    },
+    {
+     "siglas": "FA",
+     "votos": 3843,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 2100,
+     "escanos": 0
+    },
+    {
+     "siglas": "PREPAL",
+     "votos": 742,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 698,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 455,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 294,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "38",
+   "nombre": "SANTA CRUZ DE TENERIFE",
+   "censo": 801985,
+   "censoMesas": 801985,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T01:54:39.011+00:00",
+   "censoEscrutado": 801985,
+   "votantes": 593758,
+   "nulos": 5505,
+   "blancos": 4914,
+   "candidaturas": [
+    {
+     "siglas": "PSOE",
+     "votos": 176703,
+     "escanos": 3
+    },
+    {
+     "siglas": "PP",
+     "votos": 175015,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 114649,
+     "escanos": 1
+    },
+    {
+     "siglas": "CCa-1ºCAN",
+     "votos": 59442,
+     "escanos": 1
+    },
+    {
+     "siglas": "NC-BC, PODEMOS, IU, SUMAR",
+     "votos": 30048,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 16137,
+     "escanos": 0
+    },
+    {
+     "siglas": "D.R.G",
+     "votos": 4662,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 3258,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1524,
+     "escanos": 0
+    },
+    {
+     "siglas": "LIB",
+     "votos": 913,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 505,
+     "escanos": 0
+    },
+    {
+     "siglas": "PARTIDO AUTÓNOMOS",
+     "votos": 483,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "39",
+   "nombre": "CANTABRIA",
+   "censo": 473214,
+   "censoMesas": 473214,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:30:39.010+00:00",
+   "censoEscrutado": 473214,
+   "votantes": 384233,
+   "nulos": 5679,
+   "blancos": 6295,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 164195,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 131289,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 62788,
+     "escanos": 1
+    },
+    {
+     "siglas": "FA",
+     "votos": 9612,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1754,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1738,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 883,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "40",
+   "nombre": "SEGOVIA",
+   "censo": 117273,
+   "censoMesas": 117273,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:42:39.010+00:00",
+   "censoEscrutado": 117273,
+   "votantes": 96818,
+   "nulos": 1527,
+   "blancos": 1528,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 41541,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 30262,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 16867,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 2636,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 1108,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 429,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 293,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 277,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 230,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 120,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "41",
+   "nombre": "SEVILLA",
+   "censo": 1564031,
+   "censoMesas": 1564031,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:48:39.011+00:00",
+   "censoEscrutado": 1563001,
+   "votantes": 1262772,
+   "nulos": 14628,
+   "blancos": 14725,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 398405,
+     "escanos": 4
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 359476,
+     "escanos": 4
+    },
+    {
+     "siglas": "VOX",
+     "votos": 209966,
+     "escanos": 2
+    },
+    {
+     "siglas": "ADELANTE ANDALUCÍA",
+     "votos": 181034,
+     "escanos": 2
+    },
+    {
+     "siglas": "FA",
+     "votos": 38043,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 32498,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 5059,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 4477,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 2318,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 1150,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 993,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "42",
+   "nombre": "SORIA",
+   "censo": 68012,
+   "censoMesas": 68012,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-30T00:06:39.009+00:00",
+   "censoEscrutado": 68012,
+   "votantes": 54067,
+   "nulos": 498,
+   "blancos": 692,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 23794,
+     "escanos": 1
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 17191,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 6107,
+     "escanos": 0
+    },
+    {
+     "siglas": "SY",
+     "votos": 4248,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 753,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 357,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 175,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 93,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 74,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 65,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 20,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "43",
+   "nombre": "TARRAGONA",
+   "censo": 599537,
+   "censoMesas": 599537,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:51:39.013+00:00",
+   "censoEscrutado": 599537,
+   "votantes": 451512,
+   "nulos": 4923,
+   "blancos": 5128,
+   "candidaturas": [
+    {
+     "siglas": "PSC",
+     "votos": 131612,
+     "escanos": 2
+    },
+    {
+     "siglas": "ERC",
+     "votos": 95703,
+     "escanos": 2
+    },
+    {
+     "siglas": "PP",
+     "votos": 69946,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 65835,
+     "escanos": 1
+    },
+    {
+     "siglas": "JxCat",
+     "votos": 40859,
+     "escanos": 0
+    },
+    {
+     "siglas": "COMUNS-FRONT AMPLI",
+     "votos": 19167,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 9321,
+     "escanos": 0
+    },
+    {
+     "siglas": "ALHORA",
+     "votos": 3557,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 2994,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1234,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTC",
+     "votos": 515,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 462,
+     "escanos": 0
+    },
+    {
+     "siglas": "CNV",
+     "votos": 256,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "44",
+   "nombre": "TERUEL",
+   "censo": 100356,
+   "censoMesas": 100356,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T22:36:39.008+00:00",
+   "censoEscrutado": 100356,
+   "votantes": 81176,
+   "nulos": 986,
+   "blancos": 956,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 28983,
+     "escanos": 1
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 26138,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 15196,
+     "escanos": 1
+    },
+    {
+     "siglas": "TERUEL EXISTE",
+     "votos": 6865,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 947,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 402,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 270,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 194,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 158,
+     "escanos": 0
+    },
+    {
+     "siglas": "FE de las JONS",
+     "votos": 81,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "45",
+   "nombre": "TOLEDO",
+   "censo": 553910,
+   "censoMesas": 553910,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:36:39.008+00:00",
+   "censoEscrutado": 553910,
+   "votantes": 449839,
+   "nulos": 7618,
+   "blancos": 5993,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 166392,
+     "escanos": 3
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 140454,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 104622,
+     "escanos": 1
+    },
+    {
+     "siglas": "FA",
+     "votos": 12093,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 8103,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1721,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1519,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 753,
+     "escanos": 0
+    },
+    {
+     "siglas": "FE de las JONS",
+     "votos": 571,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "46",
+   "nombre": "VALÈNCIA/VALENCIA",
+   "censo": 1985144,
+   "censoMesas": 1985144,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:54:39.010+00:00",
+   "censoEscrutado": 1985144,
+   "votantes": 1628910,
+   "nulos": 17851,
+   "blancos": 21160,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 531535,
+     "escanos": 6
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 425685,
+     "escanos": 5
+    },
+    {
+     "siglas": "VOX",
+     "votos": 317072,
+     "escanos": 3
+    },
+    {
+     "siglas": "COMPROMIS-EUPV-PODEM-ERPV",
+     "votos": 253854,
+     "escanos": 2
+    },
+    {
+     "siglas": "SALF",
+     "votos": 33280,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 9567,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 7509,
+     "escanos": 0
+    },
+    {
+     "siglas": "VLC",
+     "votos": 2953,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 2554,
+     "escanos": 0
+    },
+    {
+     "siglas": "AGENDA VALENCIANA",
+     "votos": 2214,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 1760,
+     "escanos": 0
+    },
+    {
+     "siglas": "FE de las JONS",
+     "votos": 1282,
+     "escanos": 0
+    },
+    {
+     "siglas": "RRB",
+     "votos": 634,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "47",
+   "nombre": "VALLADOLID",
+   "censo": 422418,
+   "censoMesas": 422418,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:15:39.013+00:00",
+   "censoEscrutado": 422418,
+   "votantes": 350908,
+   "nulos": 3645,
+   "blancos": 5528,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 151515,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 114075,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 55915,
+     "escanos": 1
+    },
+    {
+     "siglas": "FA",
+     "votos": 9669,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 3778,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 1394,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 1282,
+     "escanos": 0
+    },
+    {
+     "siglas": "ESCAÑOS EN BLANCO",
+     "votos": 1201,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 965,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 566,
+     "escanos": 0
+    },
+    {
+     "siglas": "PANCAL-URCI",
+     "votos": 497,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 461,
+     "escanos": 0
+    },
+    {
+     "siglas": "FE de las JONS",
+     "votos": 417,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "48",
+   "nombre": "BIZKAIA",
+   "censo": 909361,
+   "censoMesas": 909361,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T22:54:39.012+00:00",
+   "censoEscrutado": 909361,
+   "votantes": 727886,
+   "nulos": 5068,
+   "blancos": 6338,
+   "candidaturas": [
+    {
+     "siglas": "PSE-EE (PSOE)",
+     "votos": 205995,
+     "escanos": 3
+    },
+    {
+     "siglas": "EH Bildu",
+     "votos": 204017,
+     "escanos": 2
+    },
+    {
+     "siglas": "EAJ-PNV",
+     "votos": 149914,
+     "escanos": 2
+    },
+    {
+     "siglas": "PP",
+     "votos": 103256,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 25208,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 19310,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 2725,
+     "escanos": 0
+    },
+    {
+     "siglas": "PACMA",
+     "votos": 2386,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 1856,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 1137,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE/ELAK",
+     "votos": 676,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "49",
+   "nombre": "ZAMORA",
+   "censo": 138145,
+   "censoMesas": 138145,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:24:39.010+00:00",
+   "censoEscrutado": 138145,
+   "votantes": 108781,
+   "nulos": 1470,
+   "blancos": 1643,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 47724,
+     "escanos": 2
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 35018,
+     "escanos": 1
+    },
+    {
+     "siglas": "VOX",
+     "votos": 18601,
+     "escanos": 0
+    },
+    {
+     "siglas": "FA",
+     "votos": 1830,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 1166,
+     "escanos": 0
+    },
+    {
+     "siglas": "PREPAL",
+     "votos": 611,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 334,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 274,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 110,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "50",
+   "nombre": "ZARAGOZA",
+   "censo": 729972,
+   "censoMesas": 729972,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T22:39:39.011+00:00",
+   "censoEscrutado": 729972,
+   "votantes": 589716,
+   "nulos": 5575,
+   "blancos": 10449,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 212539,
+     "escanos": 3
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 156554,
+     "escanos": 2
+    },
+    {
+     "siglas": "VOX",
+     "votos": 110733,
+     "escanos": 1
+    },
+    {
+     "siglas": "CHA-IU-MS-FRENTE AMPLIO",
+     "votos": 77083,
+     "escanos": 1
+    },
+    {
+     "siglas": "SALF",
+     "votos": 8584,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 3054,
+     "escanos": 0
+    },
+    {
+     "siglas": "PODEMOS",
+     "votos": 2232,
+     "escanos": 0
+    },
+    {
+     "siglas": "MUNDO+JUSTO",
+     "votos": 1201,
+     "escanos": 0
+    },
+    {
+     "siglas": "F.I.A.",
+     "votos": 1020,
+     "escanos": 0
+    },
+    {
+     "siglas": "PCTE",
+     "votos": 692,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "51",
+   "nombre": "CEUTA",
+   "censo": 62253,
+   "censoMesas": 62253,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:48:39.011+00:00",
+   "censoEscrutado": 62253,
+   "votantes": 46088,
+   "nulos": 387,
+   "blancos": 467,
+   "candidaturas": [
+    {
+     "siglas": "PP",
+     "votos": 20407,
+     "escanos": 1
+    },
+    {
+     "siglas": "PSOE",
+     "votos": 17221,
+     "escanos": 0
+    },
+    {
+     "siglas": "VOX",
+     "votos": 6921,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 301,
+     "escanos": 0
+    },
+    {
+     "siglas": "PAZ,CASA Y TRABAJO",
+     "votos": 220,
+     "escanos": 0
+    },
+    {
+     "siglas": "FRENTE OBRERO",
+     "votos": 164,
+     "escanos": 0
+    }
+   ]
+  },
+  {
+   "codigo": "52",
+   "nombre": "MELILLA",
+   "censo": 57120,
+   "censoMesas": 57120,
+   "votantesCierre": null,
+   "actualizadoEn": "2026-11-29T23:03:39.013+00:00",
+   "censoEscrutado": 57120,
+   "votantes": 40335,
+   "nulos": 363,
+   "blancos": 439,
+   "candidaturas": [
+    {
+     "siglas": "PSOE",
+     "votos": 19990,
+     "escanos": 1
+    },
+    {
+     "siglas": "PP",
+     "votos": 15308,
+     "escanos": 0
+    },
+    {
+     "siglas": "VOX",
+     "votos": 3681,
+     "escanos": 0
+    },
+    {
+     "siglas": "SALF",
+     "votos": 423,
+     "escanos": 0
+    },
+    {
+     "siglas": "FO",
+     "votos": 131,
+     "escanos": 0
+    }
+   ]
+  }
+ ]
+}
