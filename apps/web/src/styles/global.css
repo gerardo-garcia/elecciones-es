@@ -1566,6 +1566,10 @@ main {
   white-space: nowrap;
 }
 
+.tabla-cambios thead th:not(:first-child) {
+  text-align: right;
+}
+
 .cambio {
   display: flex;
   flex-wrap: wrap;

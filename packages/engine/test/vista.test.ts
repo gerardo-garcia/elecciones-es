@@ -65,7 +65,7 @@ describe('construirVista (a mano)', () => {
     expect(vista.grupos).toEqual(nacional.porGrupo);
     expect(vista.formaciones.map((f) => [f.siglas, f.escanos])).toEqual(nacional.porCandidatura.map((c) => [c.siglas, c.escanos]));
     const tabla = construirTablaDisputa(resultados, { porcentajeEscrutadoGlobal: 0.4 });
-    expect(vista.tabla.filas.map(({ actualGrupoId: _a, aspiranteGrupoId: _b, ...fila }) => fila)).toEqual(tabla.filas);
+    expect(vista.tabla.filas.map(({ actualGrupoId: _a, aspiranteGrupoId: _b, aspiranteGrupoNombre: _c, ...fila }) => fila)).toEqual(tabla.filas);
     expect(vista.tabla).toMatchObject({ estado: tabla.estado, n: tabla.n, conOpcionDeVuelco: tabla.conOpcionDeVuelco });
   });
 

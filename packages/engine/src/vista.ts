@@ -41,6 +41,8 @@ export interface VistaFilaDisputa extends FilaDisputa {
   actualGrupoId: string | null;
   /** Agrupación de `aspirante`. */
   aspiranteGrupoId: string;
+  /** Nombre de esa agrupación (puede no tener aún ningún escaño y no estar en `grupos`). */
+  aspiranteGrupoNombre: string;
 }
 
 export interface VistaTablaDisputa extends Omit<TablaDisputa, 'filas'> {
@@ -133,6 +135,7 @@ export function construirVista(resultados: ResultadoCircunscripcion[], opciones:
         ...f,
         actualGrupoId: f.actual === null ? null : agrupador(f.actual).id,
         aspiranteGrupoId: agrupador(f.aspirante).id,
+        aspiranteGrupoNombre: agrupador(f.aspirante).nombre,
       })),
     },
   };

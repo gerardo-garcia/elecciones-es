@@ -19,7 +19,7 @@ import { detalleCircunscripcion, leyendaEscanos, leyendaGanador, MAPA, renderMap
 import { NOMBRES_PANEL, renderPaneles } from './paneles';
 import { BLOQUES, gruposPacto, mayoriaAbsoluta, renderBarras, renderPactometro, sumarBloques } from './pactometro';
 import { canariasPendientes, coloresFormaciones, leerAnterior, renderDiferencia, renderSectores, trozosConCanarias, trozosFormaciones, trozosGrupos } from './sectores';
-import { renderTablaCircunscripciones, renderTablaDisputa, soloElVotoExterior, TEXTO_SIN_VUELCO } from './tabla';
+import { cambiosPorGrupo, renderCambiosPorGrupo, renderTablaCircunscripciones, renderTablaDisputa, soloElVotoExterior, TEXTO_SIN_VUELCO } from './tabla';
 
 const circs = circunscripcionesJson.circunscripciones as Circunscripcion[];
 const agrupador = crearAgrupador(agrupacionesJson.grupos as GrupoConfig[]);
@@ -478,6 +478,28 @@ describe('paneles', () => {
     expect(leerAnterior(JSON.stringify(anterior))?.canarias).toEqual(anterior.canarias);
   });
 
+  it('los cambios por partido suman la tabla de disputa, de más a menos escaños', () => {
+    const v = vista(0.5);
+    const base = { ...v.tabla.filas[0]!, tipo: 'escano' as const };
+    const fila = (actual: string | null, aspirante: string, nombre: string): VistaFilaDisputa => ({ ...base, actual, actualGrupoId: actual, aspirante, aspiranteGrupoId: aspirante, aspiranteGrupoNombre: nombre });
+    const w: VistaRecuento = {
+      ...v,
+      grupos: [{ ...v.grupos[0]!, id: 'pp', nombre: 'PP', escanos: 5 }, { ...v.grupos[0]!, id: 'psoe', nombre: 'PSOE', escanos: 9 }],
+      tabla: { ...v.tabla, filas: [fila('pp', 'psoe', 'PSOE'), fila('psoe', 'pp', 'PP'), fila('pp', 'bng', 'BNG'), fila(null, 'pp', 'PP'), fila('pp', 'pp', 'PP')] },
+    };
+    expect(cambiosPorGrupo(w)).toEqual([
+      { id: 'psoe', nombre: 'PSOE', escanos: 9, pierde: 1, gana: 1 },
+      { id: 'pp', nombre: 'PP', escanos: 5, pierde: 2, gana: 2 },
+      { id: 'bng', nombre: 'BNG', escanos: 0, pierde: 0, gana: 1 },
+    ]);
+    const html = renderCambiosPorGrupo(w);
+    expect(html).toContain('<td class="num">3–7</td>');
+    expect(html).toContain('En 1 circunscripción no está claro');
+    sinBasura(html);
+    expect(renderCambiosPorGrupo(w, { definitivo: true })).toBe('');
+    expect(renderCambiosPorGrupo({ ...w, tabla: { ...w.tabla, filas: [] } })).toBe('');
+  });
+
   it('la tabla de todas las circunscripciones tiene una fila por circunscripción', () => {
     const html = renderTablaCircunscripciones(vista(0.5));
     expect(html.match(/<tbody>.*<\/tbody>/s)?.[0].match(/<tr>/g)).toHaveLength(52);
@@ -518,6 +540,7 @@ describe('recuento definitivo (histórico)', () => {
       actualGrupoId: null,
       aspirante: 'ZZZ',
       aspiranteGrupoId: 'sin-agrupar:ZZZ',
+      aspiranteGrupoNombre: 'ZZZ',
       votosAMover: 120,
       porcentajeVotosAMover: 0.01,
       porcentajeCenso: 1,

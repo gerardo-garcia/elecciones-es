@@ -106,6 +106,58 @@ export function renderTablaDisputa(tabla: VistaTablaDisputa, { definitivo = fals
   );
 }
 
+export interface FilaCambios {
+  id: string;
+  nombre: string;
+  escanos: number;
+  /** Escaños de la tabla de disputa que tiene y podría perder. */
+  pierde: number;
+  /** Escaños de la tabla de disputa que aspira a ganar. */
+  gana: number;
+}
+
+/**
+ * La tabla de disputa sumada por agrupación: cuántos de esos escaños tiene en juego cada una y a cuántos aspira, de más
+ * a menos escaños. Están todas las que tienen escaños y las que podrían entrar.
+ */
+export function cambiosPorGrupo(vista: VistaRecuento): FilaCambios[] {
+  const filas = new Map<string, FilaCambios>(
+    vista.grupos.filter((g) => g.escanos > 0).map((g) => [g.id, { id: g.id, nombre: g.nombre, escanos: g.escanos, pierde: 0, gana: 0 }]),
+  );
+  for (const f of vista.tabla.filas) {
+    if (f.actualGrupoId === f.aspiranteGrupoId) continue; // el escaño no saldría de la agrupación
+    const actual = f.actualGrupoId === null ? undefined : filas.get(f.actualGrupoId);
+    if (actual) actual.pierde += 1;
+    const aspirante = filas.get(f.aspiranteGrupoId) ?? { id: f.aspiranteGrupoId, nombre: f.aspiranteGrupoNombre, escanos: 0, pierde: 0, gana: 0 };
+    aspirante.gana += 1;
+    filas.set(aspirante.id, aspirante);
+  }
+  return [...filas.values()].sort((a, b) => b.escanos - a.escanos || b.gana - a.gana || (a.nombre < b.nombre ? -1 : 1));
+}
+
+/** Cambios posibles por agrupación, debajo de la tabla de disputa. Vacía si no hay ninguna fila en disputa o el recuento está cerrado. */
+export function renderCambiosPorGrupo(vista: VistaRecuento, { definitivo = false }: OpcionesTabla = {}): string {
+  const n = vista.tabla.filas.length;
+  if (definitivo || n === 0 || vista.tabla.estado === 'sin-vuelco') return '';
+  const sinPerjudicado = vista.tabla.filas.filter((f) => f.actualGrupoId === null).length;
+  const cambio = (valor: number, signo: string) => (valor === 0 ? '<span class="vacio">0</span>' : `<strong>${signo}${numero(valor)}</strong>`);
+  const filas = cambiosPorGrupo(vista).map(
+    (g) =>
+      `<tr><th scope="row">${ficha(g.nombre, g.id)}</th><td class="num">${numero(g.escanos)}</td>` +
+      `<td class="num">${cambio(g.pierde, '−')}</td><td class="num">${cambio(g.gana, '+')}</td>` +
+      `<td class="num">${g.pierde + g.gana === 0 ? numero(g.escanos) : `${numero(g.escanos - g.pierde)}–${numero(g.escanos + g.gana)}`}</td></tr>`,
+  );
+  return (
+    `<h3>Cambios posibles por partido</h3>` +
+    `<div class="tabla-ancha"><table class="tabla tabla-cambios"><caption>Si cambiara el escaño en disputa de ${n === 1 ? 'la circunscripción' : `las ${numero(n)} circunscripciones`} de la tabla anterior</caption>` +
+    `<thead><tr><th scope="col">Partido</th><th scope="col">Escaños ahora</th><th scope="col">Puede perder</th>` +
+    `<th scope="col">Puede ganar</th><th scope="col">Entre</th></tr></thead><tbody>${filas.join('')}</tbody></table></div>` +
+    `<p class="nota-suave">Los extremos suponen que un partido pierde todos sus escaños en disputa, o gana todos a los que aspira, a la vez: no son una predicción.` +
+    (sinPerjudicado > 0 ? ` En ${numero(sinPerjudicado)} ${sinPerjudicado === 1 ? 'circunscripción no está claro' : 'circunscripciones no está claro'} quién perdería el escaño y solo se cuenta quién lo ganaría.` : '') +
+    `</p>`
+  );
+}
+
 /** Todas las circunscripciones en una tabla: alternativa a los mapas para quien no los pueda usar. */
 export function renderTablaCircunscripciones(vista: VistaRecuento, { definitivo = false }: OpcionesTabla = {}): string {
   const filas = vista.circunscripciones.map((c) => {

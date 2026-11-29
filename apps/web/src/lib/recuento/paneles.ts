@@ -3,7 +3,7 @@ import { leyendaEscanos, leyendaGanador, renderLeyenda, renderMapaEscanos, rende
 import { renderPactometro } from './pactometro';
 import { canariasPendientes, MINIMO_CANARIAS, renderSectores, trozosConCanarias, trozosGrupos, type Anterior } from './sectores';
 import { esc, numero, porcentaje } from './html';
-import { renderTablaCircunscripciones, renderTablaDisputa, type OpcionesTabla } from './tabla';
+import { renderCambiosPorGrupo, renderTablaCircunscripciones, renderTablaDisputa, type OpcionesTabla } from './tabla';
 
 /** HTML de cada panel del recuento. La página (o el script de cliente) los coloca en su sitio con `data-panel`. */
 export interface Paneles {
@@ -90,7 +90,7 @@ export function renderPaneles(vista: VistaRecuento, opciones: OpcionesPaneles = 
     pactometro: renderPactometro(vista),
     mapaGanador: renderMapaGanador(vista, { definitivo }) + renderLeyenda(leyendaGanador(vista)),
     mapaEscanos: renderMapaEscanos(vista, { definitivo }) + renderLeyenda(leyendaEscanos(vista)),
-    disputa: renderTablaDisputa(vista.tabla, opciones),
+    disputa: renderTablaDisputa(vista.tabla, opciones) + renderCambiosPorGrupo(vista, opciones),
     circunscripciones: renderTablaCircunscripciones(vista, opciones),
   };
 }
