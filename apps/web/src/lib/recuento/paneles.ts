@@ -1,7 +1,7 @@
 import type { VistaRecuento } from '@elecciones/engine';
 import { leyendaEscanos, leyendaGanador, renderLeyenda, renderMapaEscanos, renderMapaGanador } from './mapas';
 import { renderPactometro } from './pactometro';
-import { canariasPendientes, renderSectores, trozosConCanarias, trozosGrupos, type Anterior } from './sectores';
+import { canariasPendientes, MINIMO_CANARIAS, renderSectores, trozosConCanarias, trozosGrupos, type Anterior } from './sectores';
 import { esc, numero, porcentaje } from './html';
 import { renderTablaCircunscripciones, renderTablaDisputa, type OpcionesTabla } from './tabla';
 
@@ -17,7 +17,7 @@ export interface Paneles {
 }
 
 /**
- * Mientras Canarias no tenga votos escrutados (y el resto sí), dice que sus escaños están pendientes y, solo como
+ * Mientras Canarias no llegue al mínimo escrutado (y haya datos del resto), dice que sus escaños están pendientes y, solo como
  * referencia, cómo se repartieron en las elecciones anteriores. No se suman al recuento.
  */
 function avisoCanarias(vista: VistaRecuento, anterior?: Anterior): string {
@@ -25,15 +25,16 @@ function avisoCanarias(vista: VistaRecuento, anterior?: Anterior): string {
   if (!c || !anterior) return '';
   const cuando = esc(anterior.cuando);
   return (
-    `<div class="aviso-canarias"><p><strong>Canarias: ${numero(c.escanos)} escaños pendientes.</strong> Allí los colegios cierran una hora más tarde y aún no tenemos votos escrutados de ` +
-    `${c.nombres.map(esc).join(' ni de ')}.</p>` +
+    `<div class="aviso-canarias"><p><strong>Canarias: ${numero(c.escanos)} escaños ${c.yaRepartidos > 0 ? 'por confirmar' : 'pendientes'}.</strong> Allí los colegios cierran una hora más tarde y aún ${c.yaRepartidos > 0 ? 'hay muy pocos votos escrutados o ninguno en' : 'no tenemos votos escrutados de'} ` +
+    `${c.nombres.map(esc).join(c.yaRepartidos > 0 ? ' y ' : ' ni de ')}${c.yaRepartidos > 0 ? ` (menos del ${porcentaje(MINIMO_CANARIAS, 0)} del censo): los ${numero(c.yaRepartidos)} que el recuento ya reparte allí pueden cambiar mucho` : ''}.</p>` +
     `<p>Como referencia, el reparto de esos escaños en ${cuando} (no se suma al recuento): ` +
     `${c.grupos.map((g) => `${esc(g.nombre)}\u00a0${numero(g.escanos)}`).join(', ')}.</p>` +
-    `<p>Hasta que lleguen sus votos, las diferencias con ${cuando} salen más bajas de lo debido para los grupos que tuvieron escaños en Canarias.</p></div>`
+    (c.yaRepartidos < c.escanos ? `<p>Hasta que lleguen sus votos, las diferencias con ${cuando} salen más bajas de lo debido para los grupos que tuvieron escaños en Canarias.</p>` : '') +
+    `</div>`
   );
 }
 
-/** Segundo diagrama y su leyenda: el recuento más el reparto anterior en las circunscripciones canarias pendientes. */
+/** Segundo diagrama y su leyenda: el recuento con el reparto anterior en las circunscripciones canarias pendientes. */
 function estimacionCanarias(vista: VistaRecuento, anterior?: Anterior): string {
   const c = canariasPendientes(vista, anterior);
   if (!c || !anterior) return '';
@@ -45,8 +46,8 @@ function estimacionCanarias(vista: VistaRecuento, anterior?: Anterior): string {
     .join('');
   return (
     `<div class="estimacion-canarias"><h3>${esc(titulo)}</h3>` +
-    `<p class="nota-suave">No es un dato del escrutinio: son los escaños de arriba más los ${numero(c.escanos)} pendientes de ${c.nombres.map(esc).join(' y ')}, repartidos como en ${esc(anterior.cuando)}.${cambian}</p>` +
-    renderSectores(trozosConCanarias(vista, c.grupos), { titulo, escanosTotales: vista.escanosTotales, anterior }) +
+    `<p class="nota-suave">No es un dato del escrutinio: son los escaños de arriba, pero con los ${numero(c.escanos)} de ${c.nombres.map(esc).join(' y ')} repartidos como en ${esc(anterior.cuando)}.${cambian}</p>` +
+    renderSectores(trozosConCanarias(vista, c), { titulo, escanosTotales: vista.escanosTotales, anterior }) +
     `</div>`
   );
 }

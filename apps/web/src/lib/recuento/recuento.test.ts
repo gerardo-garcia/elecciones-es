@@ -441,14 +441,14 @@ describe('paneles', () => {
     expect(las2.resumen).toContain('Canarias: 15 escaños pendientes.');
     expect(las2.resumen.replaceAll('\u00a0', ' ')).toContain('PSOE 6, PP 6, Vox 1, Sumar 1, Coalición Canaria 1.');
     // El segundo diagrama suma los 15 escaños a los grupos actuales (Sumar va a FA+COMP+UPC) y llega a 350.
-    const estimados = trozosConCanarias(sin('35', '38'), canariasPendientes(sin('35', '38'), anterior)!.grupos);
+    const estimados = trozosConCanarias(sin('35', '38'), canariasPendientes(sin('35', '38'), anterior)!);
     expect(estimados.reduce((s, t) => s + t.escanos, 0)).toBe(350);
     const base = trozosGrupos(sin('35', '38'));
     const de = (ts: typeof base, id: string) => ts.find((t) => t.clave === id)?.escanos ?? 0;
     for (const [id, n] of [['psoe', 6], ['pp', 6], ['vox', 1], ['fa-comp-upc', 1], ['cc', 1]] as const) expect(de(estimados, id) - de(base, id), id).toBe(n);
     expect(las2.sectoresGrupos).toContain('Estimación: si en Canarias se repite el reparto de julio de 2023');
     expect(las2.sectoresGrupos.match(/<svg/g)).toHaveLength(2);
-    expect(trozosConCanarias(sin('38', '01'), canariasPendientes(sin('38', '01'), anterior)!.grupos).at(-1)).toMatchObject({ pendiente: true, escanos: 4 });
+    expect(trozosConCanarias(sin('38', '01'), canariasPendientes(sin('38', '01'), anterior)!).at(-1)).toMatchObject({ pendiente: true, escanos: 4 });
     sinBasura(las2.sectoresGrupos);
     expect(las2.sectoresGrupos).toContain('Canarias (pendientes)');
     sinBasura(las2.resumen);
@@ -456,6 +456,20 @@ describe('paneles', () => {
     expect(una.resumen).toContain('Canarias: 7 escaños pendientes.');
     expect(una.resumen).not.toContain('Las Palmas');
     expect(una.sectoresGrupos).toContain('Sin datos todavía');
+    // Con menos del 5 % escrutado se estima con 2023 en lugar de lo ya repartido; a partir del 5 %, no.
+    const con = (escrutado: number) =>
+      construirVista(
+        circs.map((c) => calcularCircunscripcion(c, escrutinio(c.codigo, 10_000, c.codigo === '35' ? escrutado : 5_000, c.codigo === '35' ? { PP: 100 } : { PP: 2_000, PSOE: 1_900 }))),
+        { agrupador, porcentajeCensoNacional: 0.5 },
+      );
+    const pocos = con(499);
+    const c = canariasPendientes(pocos, anterior)!;
+    expect([c.codigos, c.escanos, c.yaRepartidos]).toEqual([['35'], 8, 8]);
+    const t5 = trozosConCanarias(pocos, c);
+    expect(t5.reduce((s, t) => s + t.escanos, 0)).toBe(350);
+    expect(de(t5, 'pp') - de(trozosGrupos(pocos), 'pp')).toBe(3 - 8);
+    expect(renderPaneles(pocos, { anterior }).resumen).toContain('Canarias: 8 escaños por confirmar.');
+    expect(canariasPendientes(con(500), anterior)).toBeNull();
     // Con todas las circunscripciones, sin ninguna o sin referencia (simulación) no hay aviso.
     for (const v of [sin(), vista(0)]) expect(renderPaneles(v, { anterior }).resumen).not.toContain('Canarias');
     expect(renderPaneles(sin('35', '38'), { anterior: anteriorA('generales-2023-07')! }).resumen).not.toContain('Canarias');

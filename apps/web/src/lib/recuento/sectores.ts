@@ -81,13 +81,16 @@ export interface ReferenciaGrupo {
   escanos: number;
 }
 
+/** Con menos censo escrutado que esto, el reparto de una circunscripción canaria aún no dice nada y se estima con el anterior. */
+export const MINIMO_CANARIAS = 0.05;
+
 /**
- * Circunscripciones canarias pendientes y la suma de lo que repartieron en las elecciones anteriores, de más a menos
- * escaños. null si ya hay votos de las dos, si aún no hay ninguno en el resto de España o si no hay referencia.
+ * Circunscripciones canarias pendientes (sin votos o con menos del 5 % escrutado) y la suma de lo que repartieron en las elecciones anteriores, de más a menos
+ * escaños. null si las dos han llegado al mínimo, si aún no hay ninguno en el resto de España o si no hay referencia.
  */
 export function canariasPendientes(vista: VistaRecuento, anterior: Anterior | undefined) {
   if (!vista.circunscripciones.some((c) => c.estado !== 'sin-datos')) return null;
-  const faltan = vista.circunscripciones.filter((c) => c.estado === 'sin-datos' && CANARIAS.includes(c.codigo));
+  const faltan = vista.circunscripciones.filter((c) => CANARIAS.includes(c.codigo) && (c.estado === 'sin-datos' || c.porcentajeCenso < MINIMO_CANARIAS));
   const referencia = (anterior?.canarias ?? []).filter((r) => faltan.some((c) => c.codigo === r.codigo));
   if (faltan.length === 0 || referencia.length !== faltan.length) return null;
   const suma = new Map<string, ReferenciaGrupo>();
@@ -95,22 +98,33 @@ export function canariasPendientes(vista: VistaRecuento, anterior: Anterior | un
     suma.set(g.nombre, { ...g, escanos: (suma.get(g.nombre)?.escanos ?? 0) + g.escanos });
   }
   return {
+    codigos: faltan.map((c) => c.codigo),
     nombres: referencia.map((r) => r.nombre),
+    /** Escaños de esas circunscripciones que el recuento ya reparte con muy pocos votos. */
+    yaRepartidos: faltan.reduce((s, c) => s + c.escanos.reduce((n, e) => n + e.escanos, 0), 0),
     escanos: faltan.reduce((s, c) => s + c.escanosTotales, 0),
     grupos: [...suma.values()].sort((a, b) => b.escanos - a.escanos),
   };
 }
 
-/** Escaños por grupo si en las circunscripciones canarias pendientes se repitiera el reparto anterior (los demás pendientes siguen en gris). */
-export function trozosConCanarias(vista: VistaRecuento, grupos: ReferenciaGrupo[]): Trozo[] {
+/**
+ * Escaños por grupo si en las circunscripciones canarias pendientes se repitiera el reparto anterior, en lugar de lo que
+ * el recuento reparta ya allí (los demás pendientes siguen en gris).
+ */
+export function trozosConCanarias(vista: VistaRecuento, { codigos, grupos }: { codigos: string[]; grupos: ReferenciaGrupo[] }): Trozo[] {
   const trozos = trozosGrupos(vista).filter((t) => !t.pendiente);
+  const propios = vista.circunscripciones.filter((c) => codigos.includes(c.codigo));
+  for (const e of propios.flatMap((c) => c.escanos)) {
+    const t = trozos.find((x) => x.clave === e.grupoId);
+    if (t) t.escanos -= e.escanos;
+  }
   for (const g of grupos) {
     const t = trozos.find((x) => x.clave === g.id);
     if (t) t.escanos += g.escanos;
     else trozos.push({ clave: g.id, nombre: g.nombre, escanos: g.escanos, color: colorGrupo(g.id) });
   }
   trozos.sort((a, b) => b.escanos - a.escanos);
-  const quedan = vista.escanosPendientes - grupos.reduce((s, g) => s + g.escanos, 0);
+  const quedan = vista.escanosPendientes - propios.filter((c) => c.estado === 'sin-datos').reduce((s, c) => s + c.escanosTotales, 0);
   return quedan > 0
     ? [...trozos, { clave: 'pendiente', nombre: 'Sin datos todavía', escanos: quedan, color: COLOR_SIN_DATOS, pendiente: true }]
     : trozos;
