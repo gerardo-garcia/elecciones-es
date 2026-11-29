@@ -1619,3 +1619,30 @@ main {
     animation: none;
   }
 }
+
+/* Diferencia de escaños con las elecciones anteriores, junto al número de la leyenda. En el color del texto, no en azul
+   y rojo: junto a los partidos, esos colores sugerirían PP y PSOE. La flecha basta para ver si sube o baja. */
+.leyenda.leyenda--diferencias li {
+  grid-template-columns: 1rem 1fr auto 3.2rem;
+}
+
+.diferencia {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--texto);
+}
+
+.diferencia-flecha {
+  font-size: 0.7em;
+  margin-right: 0.2em;
+  vertical-align: 0.1em;
+}
+
+.diferencia--igual {
+  color: var(--texto-suave);
+}
+
+.leyenda-nota {
+  margin: 0.75rem 0 0;
+}

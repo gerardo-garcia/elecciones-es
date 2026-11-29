@@ -4,6 +4,7 @@
  */
 import type { VistaRecuento } from '@elecciones/engine';
 import { NOMBRES_PANEL, renderPaneles } from '../lib/recuento/paneles';
+import { leerAnterior } from '../lib/recuento/sectores';
 import { horaSimulada, tiempoTrasElCierre } from '../lib/reloj';
 
 interface Noche {
@@ -26,6 +27,7 @@ function iniciar(formulario: HTMLFormElement) {
   const tiempo = q<HTMLElement>('[data-tiempo]');
   const estadoCarga = q<HTMLElement>('[data-estado-carga]');
   const base = document.body.dataset.base ?? '/';
+  const anterior = leerAnterior(formulario.dataset.anterior);
 
   const noches = new Map<string, Promise<Noche>>();
   const cargar = (orden: string): Promise<Noche> => {
@@ -52,7 +54,7 @@ function iniciar(formulario: HTMLFormElement) {
     const vista = noche.vistas[indice];
     const minutos = noche.minutos[indice];
     if (!vista || minutos === undefined) return;
-    const paneles = renderPaneles(vista);
+    const paneles = renderPaneles(vista, anterior ? { anterior } : {});
     for (const nombre of NOMBRES_PANEL) {
       const destino = document.querySelector(`[data-panel="${nombre}"]`);
       if (destino) destino.innerHTML = paneles[nombre];

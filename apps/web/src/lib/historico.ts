@@ -14,7 +14,8 @@ import agrupacionesJson from '../../../../data/historico/agrupaciones.json';
 import generales201904 from '../../../../data/historico/generales-2019-04.json';
 import generales201911 from '../../../../data/historico/generales-2019-11.json';
 import generales202307 from '../../../../data/historico/generales-2023-07.json';
-import { formatoDiaMesAnio } from './formato';
+import { formatoDiaMesAnio, formatoMesYAnio } from './formato';
+import type { Anterior } from './recuento/sectores';
 
 /**
  * Elecciones pasadas del histórico: resultados oficiales definitivos (con el voto exterior) por circunscripción. El
@@ -76,6 +77,30 @@ export function eleccionHistorica(id: string): EleccionHistorica {
 /** Un grupo de `data/historico/agrupaciones.json`: el texto `incluye` solo vale en las elecciones en que salió alguna de esas siglas. */
 interface GrupoHistorico extends GrupoConfig {
   incluyeSiEstan?: string[];
+}
+
+/**
+ * Escaños de cada grupo en esas elecciones, para comparar con otras. Están todos los grupos que se presentaron, también
+ * los que no sacaron ninguno; un grupo que no se presentó no está (no hay con qué comparar).
+ */
+export function anteriorDe(e: EleccionHistorica): Anterior {
+  const agrupar = agrupadorDe(e.datos);
+  const escanos: Record<string, number> = {};
+  for (const c of e.datos.circunscripciones) {
+    for (const [siglas, , n] of c.candidaturas) {
+      const id = agrupar(siglas).id;
+      escanos[id] = (escanos[id] ?? 0) + n;
+    }
+  }
+  return { cuando: formatoMesYAnio(e.fecha), escanos };
+}
+
+/** Las elecciones anteriores a las de `id` en el histórico (o a las de 2026, sin `id`), si las hay. */
+export function anteriorA(id?: string): Anterior | undefined {
+  const i = id === undefined ? -1 : ELECCIONES_HISTORICAS.findIndex((e) => e.id === id);
+  if (id !== undefined && i === -1) throw new Error(`No hay unas elecciones con id ${id} en el histórico`);
+  const previa = ELECCIONES_HISTORICAS[i + 1];
+  return previa ? anteriorDe(previa) : undefined;
 }
 
 const agrupadores = new WeakMap<DatosEleccion, Agrupador>();

@@ -6,6 +6,7 @@ import { textoCuentaAtras } from '../lib/cuentaatras';
 import { enlacesVisibles, metaEnlace, type Enlace } from '../lib/enlaces';
 import { formatoFechaCorta, formatoHora, ruta } from '../lib/formato';
 import { renderHemiciclo } from '../lib/recuento/hemiciclo';
+import { anteriorA } from '../lib/historico';
 import { renderPaneles } from '../lib/recuento/paneles';
 import { horaSimulada } from '../lib/reloj';
 import { indiceInicial, nocheSimulada, ORDENES } from '../lib/simulacion';
@@ -30,7 +31,8 @@ const hemiciclo = renderHemiciclo({
 // Vista previa real de los paneles, con el momento con el que se abre el ejemplo de recuento (datos de 2023).
 const noche = nocheSimulada(ORDENES[0] as (typeof ORDENES)[number]);
 const indice = indiceInicial(noche);
-const ejemplo = renderPaneles(noche.vistas[indice] as (typeof noche.vistas)[number]);
+const anteriorEjemplo = anteriorA('generales-2023-07');
+const ejemplo = renderPaneles(noche.vistas[indice] as (typeof noche.vistas)[number], anteriorEjemplo ? { anterior: anteriorEjemplo } : {});
 const horaEjemplo = horaSimulada(noche.minutos[indice] as number);
 ---
 

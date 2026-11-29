@@ -1,12 +1,16 @@
 ---
 import { ruta } from '../lib/formato';
+import { anteriorA } from '../lib/historico';
 import { renderPaneles } from '../lib/recuento/paneles';
 import { vistaDesdeVivo } from '../lib/recuento/vivo';
 import { referenciasVivo } from '../lib/recuento/vivo-config';
 import PanelesRecuento from './PanelesRecuento.astro';
 
 // Vista inicial sin datos: la estructura de los paneles. El script de cliente la rellena en cuanto llega el escrutinio.
-const paneles = renderPaneles(vistaDesdeVivo(null, referenciasVivo()).vista);
+// Las elecciones anteriores (julio de 2023), para la diferencia de escaños de cada grupo. Va en el HTML para que el script
+// de cliente no tenga que cargar los resultados de 2023 enteros.
+const anterior = anteriorA();
+const paneles = renderPaneles(vistaDesdeVivo(null, referenciasVivo()).vista, anterior ? { anterior } : {});
 ---
 
 <section class="hero">
@@ -25,7 +29,7 @@ const paneles = renderPaneles(vistaDesdeVivo(null, referenciasVivo()).vista);
 
 <p class="nota-suave" data-vivo-estado role="status" aria-live="polite" hidden></p>
 <p class="nota-suave" data-vivo-aviso hidden></p>
-<div data-recuento-vivo hidden>
+<div data-recuento-vivo data-anterior={anterior ? JSON.stringify(anterior) : undefined} hidden>
   <PanelesRecuento paneles={paneles} />
 </div>
 

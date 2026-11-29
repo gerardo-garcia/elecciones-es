@@ -3,6 +3,7 @@ import PanelesRecuento from '../components/PanelesRecuento.astro';
 import Base from '../layouts/Base.astro';
 import { contexto } from '../lib/contexto';
 import { ruta } from '../lib/formato';
+import { anteriorA } from '../lib/historico';
 import { horaSimulada, tiempoTrasElCierre } from '../lib/reloj';
 import { renderPaneles } from '../lib/recuento/paneles';
 import { indiceInicial, nocheSimulada, NOMBRE_ORDEN, ORDENES, PASO_MINUTOS } from '../lib/simulacion';
@@ -12,7 +13,9 @@ const orden = ORDENES[0] as (typeof ORDENES)[number];
 const noche = nocheSimulada(orden);
 const inicial = indiceInicial(noche);
 const minutos = noche.minutos[inicial] as number;
-const paneles = renderPaneles(noche.vistas[inicial] as (typeof noche.vistas)[number]);
+// La noche simulada repite 2023: la diferencia de escaños es con las elecciones anteriores a esas.
+const anterior = anteriorA('generales-2023-07');
+const paneles = renderPaneles(noche.vistas[inicial] as (typeof noche.vistas)[number], anterior ? { anterior } : {});
 ---
 
 <Base
@@ -47,6 +50,7 @@ const paneles = renderPaneles(noche.vistas[inicial] as (typeof noche.vistas)[num
     data-paso={PASO_MINUTOS}
     data-inicial={inicial}
     data-orden-inicial={orden}
+    data-anterior={anterior ? JSON.stringify(anterior) : undefined}
     onsubmit="return false"
   >
     <div class="reproductor">

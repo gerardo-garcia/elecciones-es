@@ -180,6 +180,13 @@ mismos dibujos sirven para la simulación y, cuando exista, para la fuente en vi
   cada grupo en un bloque o en ninguno y las barras suman los escaños de ese momento; ningún grupo empieza en un bloque,
   para que la web no proponga pactos. La elección se guarda solo en la pestaña (`sessionStorage`) y se mantiene cuando
   llegan datos nuevos.
+- **Diferencia con las elecciones anteriores.** En la leyenda de los sectores, junto a los escaños de cada grupo, una
+  flecha (▲ sube, ▼ baja, = igual) y la diferencia con las generales anteriores: julio de 2023 para el 29N, y en el
+  histórico la elección previa (abril de 2019 no tiene con qué compararse). Se compara por id de grupo, y solo si el
+  grupo se presentó en las anteriores (aunque no sacara escaños): un grupo nuevo o que cambió de etiqueta (Sumar frente
+  a FA+COMP+UPC, por ejemplo) no lleva flecha. Con el recuento a medias se compara la proyección de ese momento, sin los
+  escaños de las circunscripciones aún sin datos. La flecha va en el color del texto, no en azul y rojo, que junto a los
+  partidos sugerirían PP y PSOE.
 - **Color.** Un color por agrupación (`apps/web/src/data/colores.json`); las formaciones de un mismo grupo se distinguen
   aclarando el tono. El color nunca va solo: todo lleva su nombre y su cifra. El «ganador» de una circunscripción es el
   grupo con más votos proyectados, no el de más escaños (con pocos escaños los empates son habituales).

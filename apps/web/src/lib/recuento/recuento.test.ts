@@ -17,7 +17,7 @@ import { esc, numero, porcentaje } from './html';
 import { detalleCircunscripcion, leyendaEscanos, leyendaGanador, MAPA, renderMapaEscanos, renderMapaGanador } from './mapas';
 import { NOMBRES_PANEL, renderPaneles } from './paneles';
 import { BLOQUES, gruposPacto, mayoriaAbsoluta, renderBarras, renderPactometro, sumarBloques } from './pactometro';
-import { coloresFormaciones, renderSectores, trozosFormaciones, trozosGrupos } from './sectores';
+import { coloresFormaciones, leerAnterior, renderDiferencia, renderSectores, trozosFormaciones, trozosGrupos } from './sectores';
 import { renderTablaCircunscripciones, renderTablaDisputa, soloElVotoExterior, TEXTO_SIN_VUELCO } from './tabla';
 
 const circs = circunscripcionesJson.circunscripciones as Circunscripcion[];
@@ -563,5 +563,51 @@ describe('hemiciclo', () => {
     expect(svg).toContain('aria-hidden="true"');
     expect(svg).not.toContain('role="img"');
     expect(svg).toContain(`viewBox="0 0 ${ANCHO} ${ALTO}"`);
+  });
+});
+
+describe('diferencia de escaños con las elecciones anteriores', () => {
+  const anterior = { cuando: 'julio de 2023', escanos: { pp: 137, psoe: 121, vox: 33, cs: 0 } };
+
+  it('sube, baja o se queda igual, con la frase completa para lectores de pantalla', () => {
+    const sube = renderDiferencia(140, 'pp', anterior);
+    expect(sube).toContain('diferencia--sube');
+    expect(sube).toContain('▲</span>3');
+    expect(sube).toContain('3 escaños más que en julio de 2023');
+    const baja = renderDiferencia(116, 'psoe', anterior);
+    expect(baja).toContain('diferencia--baja');
+    expect(baja).toContain('▼</span>5');
+    expect(baja).toContain('5 escaños menos que en julio de 2023');
+    expect(renderDiferencia(34, 'vox', anterior)).toContain('1 escaño más');
+    expect(renderDiferencia(33, 'vox', anterior)).toContain('Los mismos que en julio de 2023');
+    // Un grupo que se presentó sin sacar escaños sí se compara.
+    expect(renderDiferencia(2, 'cs', anterior)).toContain('2 escaños más');
+  });
+
+  it('no compara un grupo que no se presentó, ni nada si no hay elecciones anteriores', () => {
+    expect(renderDiferencia(4, 'nuevo', anterior)).toBe('<span class="diferencia" aria-hidden="true"></span>');
+    expect(renderDiferencia(4, 'pp', undefined)).toBe('');
+  });
+
+  it('la leyenda de los sectores la lleva solo si se le pasan las elecciones anteriores', () => {
+    const trozos = [
+      { clave: 'pp', nombre: 'PP', escanos: 140, color: '#1d4f91' },
+      { clave: 'pendiente', nombre: 'Sin datos todavía', escanos: 210, color: COLOR_SIN_DATOS, pendiente: true },
+    ];
+    const con = renderSectores(trozos, { titulo: 't', escanosTotales: 350, anterior });
+    expect(con).toContain('leyenda--diferencias');
+    expect(con).toContain('3 escaños más que en julio de 2023');
+    expect(con).toContain('Las flechas comparan con las generales de julio de 2023.');
+    expect(con.match(/diferencia--/g)).toHaveLength(1);
+    const sin = renderSectores(trozos, { titulo: 't', escanosTotales: 350 });
+    expect(sin).not.toContain('diferencia');
+  });
+
+  it('lee el dato de la página y descarta lo que no es válido', () => {
+    expect(leerAnterior(JSON.stringify(anterior))).toEqual(anterior);
+    expect(leerAnterior(JSON.stringify({ cuando: 'x', escanos: { a: 2, b: -1, c: 1.5, d: '3' } }))).toEqual({ cuando: 'x', escanos: { a: 2 } });
+    expect(leerAnterior(undefined)).toBeUndefined();
+    expect(leerAnterior('{roto')).toBeUndefined();
+    expect(leerAnterior('{"escanos":{}}')).toBeUndefined();
   });
 });

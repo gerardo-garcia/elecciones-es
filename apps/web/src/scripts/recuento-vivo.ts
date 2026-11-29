@@ -4,6 +4,7 @@
  * propia web. Nunca inventa datos: si no hay ninguno válido lo dice, y si el último es viejo, lo avisa.
  */
 import { NOMBRES_PANEL, renderPaneles } from '../lib/recuento/paneles';
+import { leerAnterior } from '../lib/recuento/sectores';
 import { antiguedadMinutos, esDe2026, leerDatosVivo, vistaDesdeVivo, type DatosVivo } from '../lib/recuento/vivo';
 import { referenciasVivo } from '../lib/recuento/vivo-config';
 import { CIERRE_COLEGIOS } from '../lib/reloj';
@@ -37,6 +38,7 @@ function iniciar(raiz: HTMLElement) {
   const base = document.body.dataset.base ?? '/';
   const fuentes = [FUENTE_PRINCIPAL, `${base}datos-vivo/escrutinio.json`];
   const ref = referenciasVivo();
+  const anterior = leerAnterior(raiz.dataset.anterior);
   let ultima: string | null = null;
 
   const decir = (el: HTMLElement | null, texto: string) => {
@@ -48,7 +50,7 @@ function iniciar(raiz: HTMLElement) {
   const pintar = (datos: DatosVivo) => {
     const { vista, estimado, descartadas } = vistaDesdeVivo(datos, ref);
     if (!vista.circunscripciones.some((c) => c.estado !== 'sin-datos')) return Object.keys(descartadas).length > 0 ? 'sin-datos' : false;
-    const paneles = renderPaneles(vista);
+    const paneles = renderPaneles(vista, anterior ? { anterior } : {});
     for (const nombre of NOMBRES_PANEL) {
       const destino = raiz.querySelector(`[data-panel="${nombre}"]`);
       if (destino) destino.innerHTML = paneles[nombre];

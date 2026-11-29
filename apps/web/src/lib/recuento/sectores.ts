@@ -63,14 +63,61 @@ function corona(): string {
   return aro(R, 1) + aro(r, 0);
 }
 
+/**
+ * Escaños de cada grupo en las elecciones anteriores, para la diferencia de la leyenda. Solo están los grupos que se
+ * presentaron (con o sin escaños): si un grupo no está, no se compara, porque no hay con qué.
+ */
+export interface Anterior {
+  /** «julio de 2023»: se lee «3 más que en julio de 2023». */
+  cuando: string;
+  escanos: Record<string, number>;
+}
+
+/** Lee el `data-anterior` que deja la página. Si falta o no es válido, no hay comparación (nunca impide pintar). */
+export function leerAnterior(texto: string | undefined): Anterior | undefined {
+  if (!texto) return undefined;
+  try {
+    const a = JSON.parse(texto) as Partial<Anterior>;
+    if (typeof a.cuando !== 'string' || typeof a.escanos !== 'object' || a.escanos === null) return undefined;
+    const escanos = Object.fromEntries(Object.entries(a.escanos).filter(([, n]) => Number.isInteger(n) && (n as number) >= 0));
+    return { cuando: a.cuando, escanos };
+  } catch {
+    return undefined;
+  }
+}
+
 export interface OpcionesSectores {
   titulo: string;
   /** Total de escaños en juego (350): se muestra en el centro. */
   escanosTotales: number;
+  anterior?: Anterior;
+}
+
+/**
+ * Diferencia con las elecciones anteriores, junto a los escaños. Sin color de partido (azul y rojo sugerirían PP y PSOE):
+ * la flecha dice si sube o baja.
+ */
+export function renderDiferencia(escanos: number, clave: string, anterior: Anterior | undefined): string {
+  if (anterior === undefined) return '';
+  const previos = anterior.escanos[clave];
+  if (previos === undefined) return '<span class="diferencia" aria-hidden="true"></span>';
+  const d = escanos - previos;
+  const n = Math.abs(d);
+  const unidad = n === 1 ? 'escaño' : 'escaños';
+  if (d === 0) {
+    return `<span class="diferencia diferencia--igual" title="Los mismos que en ${esc(anterior.cuando)}"><span aria-hidden="true">=</span><span class="solo-lectores">Los mismos que en ${esc(anterior.cuando)}</span></span>`;
+  }
+  const sube = d > 0;
+  const texto = `${numero(n)} ${unidad} ${sube ? 'más' : 'menos'} que en ${anterior.cuando}`;
+  return (
+    `<span class="diferencia diferencia--${sube ? 'sube' : 'baja'}" title="${esc(texto)}">` +
+    `<span aria-hidden="true"><span class="diferencia-flecha">${sube ? '▲' : '▼'}</span>${numero(n)}</span>` +
+    `<span class="solo-lectores">${esc(texto)}</span></span>`
+  );
 }
 
 /** Diagrama de sectores (en corona) con su leyenda. Los escaños sin datos aparecen en gris. */
-export function renderSectores(trozos: Trozo[], { titulo, escanosTotales }: OpcionesSectores): string {
+export function renderSectores(trozos: Trozo[], { titulo, escanosTotales, anterior }: OpcionesSectores): string {
   const visibles = trozos.filter((t) => t.escanos > 0);
   const suma = visibles.reduce((s, t) => s + t.escanos, 0);
   const asignados = visibles.filter((t) => !t.pendiente).reduce((s, t) => s + t.escanos, 0);
@@ -95,7 +142,7 @@ export function renderSectores(trozos: Trozo[], { titulo, escanosTotales }: Opci
       (t) =>
         `<li><span class="muestra" style="background:${t.color}" aria-hidden="true"></span>` +
         `<span class="nombre">${esc(t.nombre)}${t.nota ? `<small>Incluye ${esc(t.nota)}</small>` : ''}</span>` +
-        `<strong>${numero(t.escanos)}</strong></li>`,
+        `<strong>${numero(t.escanos)}</strong>${renderDiferencia(t.escanos, t.pendiente ? '' : t.clave, anterior)}</li>`,
     )
     .join('');
 
@@ -104,7 +151,9 @@ export function renderSectores(trozos: Trozo[], { titulo, escanosTotales }: Opci
     `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(etiqueta)}">${trazos.join('')}` +
     `<text x="100" y="98" text-anchor="middle" class="sectores-valor">${numero(asignados)}</text>` +
     `<text x="100" y="118" text-anchor="middle" class="sectores-texto">de ${numero(escanosTotales)} escaños</text></svg>` +
-    `<ul class="leyenda">${leyenda}</ul></figure>`
+    `<div class="sectores-leyenda"><ul class="leyenda${anterior ? ' leyenda--diferencias' : ''}">${leyenda}</ul>` +
+    (anterior ? `<p class="nota-suave leyenda-nota">Las flechas comparan con las generales de ${esc(anterior.cuando)}.</p>` : '') +
+    `</div></figure>`
   );
 }
 

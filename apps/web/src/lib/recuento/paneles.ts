@@ -1,7 +1,7 @@
 import type { VistaRecuento } from '@elecciones/engine';
 import { leyendaEscanos, leyendaGanador, renderLeyenda, renderMapaEscanos, renderMapaGanador } from './mapas';
 import { renderPactometro } from './pactometro';
-import { renderSectores, trozosGrupos } from './sectores';
+import { renderSectores, trozosGrupos, type Anterior } from './sectores';
 import { numero, porcentaje } from './html';
 import { renderTablaCircunscripciones, renderTablaDisputa, type OpcionesTabla } from './tabla';
 
@@ -35,12 +35,21 @@ function resumen(vista: VistaRecuento): string {
  * `definitivo`: recuento cerrado (histórico). El panel `resumen` (% escrutado, circunscripciones con datos) no tiene
  * sentido y queda vacío; las tablas hablan de lo que habría podido cambiar.
  */
-export function renderPaneles(vista: VistaRecuento, opciones: OpcionesTabla = {}): Paneles {
+export interface OpcionesPaneles extends OpcionesTabla {
+  /** Escaños de las elecciones anteriores: la leyenda de los sectores muestra cuánto sube o baja cada grupo. */
+  anterior?: Anterior;
+}
+
+export function renderPaneles(vista: VistaRecuento, opciones: OpcionesPaneles = {}): Paneles {
   const total = vista.escanosTotales;
   const definitivo = opciones.definitivo === true;
   return {
     resumen: opciones.definitivo ? '' : resumen(vista),
-    sectoresGrupos: renderSectores(trozosGrupos(vista), { titulo: 'Escaños por partido, agrupando formaciones territoriales', escanosTotales: total }),
+    sectoresGrupos: renderSectores(trozosGrupos(vista), {
+      titulo: 'Escaños por partido, agrupando formaciones territoriales',
+      escanosTotales: total,
+      ...(opciones.anterior ? { anterior: opciones.anterior } : {}),
+    }),
     pactometro: renderPactometro(vista),
     mapaGanador: renderMapaGanador(vista, { definitivo }) + renderLeyenda(leyendaGanador(vista)),
     mapaEscanos: renderMapaEscanos(vista, { definitivo }) + renderLeyenda(leyendaEscanos(vista)),

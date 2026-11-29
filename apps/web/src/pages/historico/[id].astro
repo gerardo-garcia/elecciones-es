@@ -3,7 +3,7 @@ import PanelesRecuento from '../../components/PanelesRecuento.astro';
 import Base from '../../layouts/Base.astro';
 import { contexto } from '../../lib/contexto';
 import { ruta } from '../../lib/formato';
-import { ELECCIONES_HISTORICAS, eleccionHistorica, fichaDe, vistaDe, votosPorGrupo } from '../../lib/historico';
+import { anteriorA, ELECCIONES_HISTORICAS, eleccionHistorica, fichaDe, vistaDe, votosPorGrupo } from '../../lib/historico';
 import { colorGrupo } from '../../lib/recuento/colores';
 import { renderHemiciclo } from '../../lib/recuento/hemiciclo';
 import { numero, porcentaje } from '../../lib/recuento/html';
@@ -18,7 +18,8 @@ const eleccion = eleccionHistorica(Astro.params.id as string);
 const vista = vistaDe(eleccion);
 const ficha = fichaDe(eleccion.datos);
 const filas = votosPorGrupo(eleccion.datos);
-const paneles = renderPaneles(vista, { definitivo: true });
+const anterior = anteriorA(eleccion.id);
+const paneles = renderPaneles(vista, { definitivo: true, ...(anterior ? { anterior } : {}) });
 
 // Los grupos con escaños, de más a menos, para el hemiciclo y su leyenda.
 const grupos = vista.grupos.filter((g) => g.escanos > 0);

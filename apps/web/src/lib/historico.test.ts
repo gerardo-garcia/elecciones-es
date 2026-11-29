@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ELECCIONES_HISTORICAS,
+  anteriorA,
   agrupadorDe,
   eleccionHistorica,
   fichaDe,
@@ -141,5 +142,21 @@ describe('histórico: las tres últimas elecciones generales', () => {
     // Las notas de Unidas Podemos (2019) y de Sumar (2023) no dependen de esto.
     expect(vistaDe(eleccionHistorica('generales-2019-04')).grupos.find((g) => g.id === 'unidas-podemos')?.incluye).toBeDefined();
     expect(vistaDe(eleccionHistorica('generales-2023-07')).grupos.find((g) => g.id === 'sumar')?.incluye).toBeDefined();
+  });
+});
+
+describe('elecciones anteriores, para la diferencia de escaños', () => {
+  it('para 2026 son las de julio de 2023, con los escaños oficiales y los grupos que se presentaron sin escaños', () => {
+    const a = anteriorA();
+    expect(a?.cuando).toBe('julio de 2023');
+    for (const [id, n] of Object.entries(OFICIAL['generales-2023-07'] ?? {})) expect(a?.escanos[id]).toBe(n);
+    expect(a?.escanos.cs).toBeUndefined(); // Ciudadanos no se presentó en 2023: no hay con qué comparar
+  });
+
+  it('cada elección del histórico se compara con la anterior, y la más antigua con ninguna', () => {
+    expect(anteriorA('generales-2023-07')?.cuando).toBe('noviembre de 2019');
+    expect(anteriorA('generales-2019-11')?.escanos).toEqual(expect.objectContaining({ cs: 57 }));
+    expect(anteriorA('generales-2019-04')).toBeUndefined();
+    expect(() => anteriorA('no-existe')).toThrow();
   });
 });
