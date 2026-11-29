@@ -192,9 +192,3 @@ export function leyendaGanador(vista: VistaRecuento): ElementoLeyenda[] {
     .map(([id, g]) => ({ nombre: `${g.nombre} (${numero(g.n)})`, color: colorGrupo(id) }));
   return vista.circunscripciones.some(sinDatos) ? [...grupos, { nombre: 'Sin datos todavía', color: COLOR_SIN_DATOS }] : grupos;
 }
-
-/** Formaciones con escaños, con el color que tienen en el mapa. */
-export function leyendaEscanos(vista: VistaRecuento): ElementoLeyenda[] {
-  const colores = coloresFormaciones(vista);
-  return vista.formaciones.map((f) => ({ nombre: f.siglas, color: colores.get(f.siglas) ?? COLOR_SIN_DATOS }));
-}

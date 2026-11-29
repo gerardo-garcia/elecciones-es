@@ -15,7 +15,7 @@ import { anteriorA } from '../historico';
 import { aclarar, colorFormacion, colorGrupo, COLOR_SIN_DATOS } from './colores';
 import { ALTO, ANCHO, posicionesHemiciclo, renderHemiciclo } from './hemiciclo';
 import { esc, numero, porcentaje } from './html';
-import { detalleCircunscripcion, leyendaEscanos, leyendaGanador, MAPA, renderMapaEscanos, renderMapaGanador } from './mapas';
+import { detalleCircunscripcion, leyendaGanador, MAPA, renderMapaEscanos, renderMapaGanador } from './mapas';
 import { NOMBRES_PANEL, renderPaneles } from './paneles';
 import { BLOQUES, gruposPacto, mayoriaAbsoluta, renderBarras, renderPactometro, sumarBloques } from './pactometro';
 import { canariasPendientes, coloresFormaciones, leerAnterior, renderDiferencia, renderSectores, trozosConCanarias, trozosFormaciones, trozosGrupos } from './sectores';
@@ -198,7 +198,6 @@ describe('mapas', () => {
   it('las leyendas listan lo que hay en el mapa', () => {
     const v = vista(0.6);
     expect(leyendaGanador(v).map((e) => e.nombre)).toEqual(['PSOE (52)']);
-    expect(leyendaEscanos(v).map((e) => e.nombre)).toEqual(v.formaciones.map((f) => f.siglas));
     expect(leyendaGanador(vista(0)).map((e) => e.nombre)).toEqual(['Sin datos todavía']);
   });
 });
@@ -415,7 +414,9 @@ describe('paneles', () => {
     for (const v of [vista(0), vista(0.5), vista(1)]) {
       const paneles = renderPaneles(v);
       for (const nombre of NOMBRES_PANEL) {
-        expect(paneles[nombre].length, nombre).toBeGreaterThan(0);
+        // Sin datos o sin escaños en disputa no hay tabla de escaños en juego.
+        if (nombre === 'cambios') expect(paneles.cambios.length > 0).toBe(v.tabla.filas.length > 0);
+        else expect(paneles[nombre].length, nombre).toBeGreaterThan(0);
       }
       sinBasura(Object.values(paneles).join(''));
     }
@@ -564,10 +565,11 @@ describe('recuento definitivo (histórico)', () => {
     expect(renderTablaCircunscripciones(v)).toContain('Reparto actual');
   });
 
-  it('el panel de resumen del escrutinio queda vacío y el resto de paneles se dibujan', () => {
+  it('los paneles de resumen y de escaños en juego quedan vacíos y el resto de paneles se dibujan', () => {
     const paneles = renderPaneles(cerrado(), { definitivo: true });
     expect(paneles.resumen).toBe('');
-    for (const nombre of NOMBRES_PANEL.filter((n) => n !== 'resumen')) {
+    expect(paneles.cambios).toBe('');
+    for (const nombre of NOMBRES_PANEL.filter((n) => n !== 'resumen' && n !== 'cambios')) {
       sinBasura(paneles[nombre]);
       expect(paneles[nombre].length, nombre).toBeGreaterThan(20);
     }

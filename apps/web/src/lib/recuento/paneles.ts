@@ -1,5 +1,5 @@
 import type { VistaRecuento } from '@elecciones/engine';
-import { leyendaEscanos, leyendaGanador, renderLeyenda, renderMapaEscanos, renderMapaGanador } from './mapas';
+import { leyendaGanador, renderLeyenda, renderMapaEscanos, renderMapaGanador } from './mapas';
 import { renderPactometro } from './pactometro';
 import { canariasPendientes, MINIMO_CANARIAS, renderSectores, trozosConCanarias, trozosGrupos, type Anterior } from './sectores';
 import { esc, numero, porcentaje } from './html';
@@ -12,6 +12,8 @@ export interface Paneles {
   pactometro: string;
   mapaGanador: string;
   mapaEscanos: string;
+  /** Escaños en juego por agrupación. Vacío si no hay ninguno en disputa o el recuento está cerrado. */
+  cambios: string;
   disputa: string;
   circunscripciones: string;
 }
@@ -89,8 +91,9 @@ export function renderPaneles(vista: VistaRecuento, opciones: OpcionesPaneles = 
     }) + (definitivo ? '' : estimacionCanarias(vista, opciones.anterior)),
     pactometro: renderPactometro(vista),
     mapaGanador: renderMapaGanador(vista, { definitivo }) + renderLeyenda(leyendaGanador(vista)),
-    mapaEscanos: renderMapaEscanos(vista, { definitivo }) + renderLeyenda(leyendaEscanos(vista)),
-    disputa: renderTablaDisputa(vista.tabla, opciones) + renderCambiosPorGrupo(vista, opciones),
+    mapaEscanos: renderMapaEscanos(vista, { definitivo }),
+    cambios: renderCambiosPorGrupo(vista, opciones),
+    disputa: renderTablaDisputa(vista.tabla, opciones),
     circunscripciones: renderTablaCircunscripciones(vista, opciones),
   };
 }
@@ -101,6 +104,7 @@ export const NOMBRES_PANEL: (keyof Paneles)[] = [
   'pactometro',
   'mapaGanador',
   'mapaEscanos',
+  'cambios',
   'disputa',
   'circunscripciones',
 ];
