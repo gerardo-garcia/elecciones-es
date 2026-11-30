@@ -48,6 +48,7 @@ const conVox = perdidos.filter((x) => (x.cambios['vox'] ?? 0) > 0);
 const soloVox = perdidos.filter((x) => x.conVoxDe2023 > x.s26);
 const soloSumar = perdidos.filter((x) => x.conSumarDe2023 > x.s26);
 const NOMBRE_GANA: Record<string, string> = { ...Object.fromEntries(NOMBRES.map(([id, n]) => [id, n])), pp: 'PP', 'espacio-sumar': 'FA+COMP+UPC', cc: 'CC' };
+const ganados = (id: string) => perdidos.reduce((n, x) => n + Math.max(0, x.cambios[id] ?? 0), 0);
 const gana = (c: Record<string, number>) => Object.entries(c).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1]).map(([id, n]) => `${NOMBRE_GANA[id] ?? id} +${n}`).join(', ');
 const [pequenas, medianas, grandes] = datos.tamano as [Tamano, Tamano, Tamano];
 interface Tamano { nombre: string; provincias: number; p23: number; p26: number; retencion: number; psoe: number; pp: number; vox: number; soloFA: number | null; nFA: number; propia: number | null; nPropia: number }
@@ -64,6 +65,8 @@ const rango = (l: Corr[]) => `de ${signo(Math.min(...l.map((c) => c.r)), 2)} a $
 const nuevosValidos = es.validos26 - es.validos23;
 const masCenso = datos.censo.c26 - datos.censo.c23;
 const aportacion = (id: string) => pct((100 * votos(id)) / nuevosValidos, 0);
+const pendiente = datos.pendiente.electores;
+const pendientes = lista(datos.pendiente.circunscripciones.map((n) => n.toLowerCase().replace(/^./, (l) => l.toUpperCase())));
 const ausentes = lista(datos.ausente.map((n) => n.toLowerCase().replace(/^./, (l) => l.toUpperCase())));
 const ppVox = ['todas', 'fueraDeAndalucia', 'sinAndaluciaNiNacionalistas', 'sinCanariasCeutaMelilla'].map((m) => C(m, 'pp|vox'));
 const PARES: [string, string][] = [
@@ -115,9 +118,10 @@ const dia = formatoDiaMesAnio(datos.actualizadoEn);
     </section>
 
     <div class="nota">
-      <strong>Primera versión, con el {pct(datos.escrutado, 2)} escrutado</strong> (datos del {dia} a las {hora}, hora peninsular). Cada provincia se
-      extrapola a su censo completo y no hay voto exterior en ninguno de los dos años. Revisaremos el texto y las cifras cuando
-      acabe el recuento. Origen de los datos: Ministerio del Interior.
+      <strong>Versión revisada con el {pct(datos.escrutado, 2)} escrutado</strong>, último dato publicado (del {dia} a las {hora}, hora peninsular):
+      quedan sin escrutar {pendiente.toLocaleString('es-ES')} electores en {pendientes}. Son datos provisionales: cada provincia se extrapola a
+      su censo completo y no hay voto exterior en ninguno de los dos años, así que el resultado definitivo puede variar.
+      Origen de los datos: Ministerio del Interior.
     </div>
 
     <div class="prosa">
@@ -183,7 +187,7 @@ const dia = formatoDiaMesAnio(datos.actualizadoEn);
           de error incluye el cero. En {lista(puro('pp|vox'))} el PP pierde un escaño y Vox gana otro, sin más cambios{puro('pp|vox').includes('Santa Cruz de Tenerife') ? ' (en Tenerife Vox no se presentó en 2023)' : ''}.
         </li>
         <li>
-          <strong>Desde el PSOE.</strong> También se relacionan ({rango(psoeVox)}), y en {lista(puro('psoe|vox'))} el escaño que gana Vox es el
+          <strong>Desde el PSOE.</strong> También se relacionan ({rango(psoeVox)}; el margen incluye el cero en {psoeVox.filter((c) => c.hasta >= 0).length} de las {psoeVox.length} muestras), y en {lista(puro('psoe|vox'))} el escaño que gana Vox es el
           que pierde el PSOE. No exige un paso directo: si unos votantes van del PSOE al PP y otros del PP a Vox en las mismas
           provincias, el mapa es el mismo.
         </li>
@@ -306,7 +310,8 @@ const dia = formatoDiaMesAnio(datos.actualizadoEn);
 
     <div class="prosa">
       <p>
-        En otros sitios deciden ERC, que gana {g('erc').s26 - g('erc').s23} escaños, y Adelante Andalucía, con {g('adelante-andalucia').s26}. Además,
+        En esas mismas circunscripciones ganan también ERC ({ganados('erc')} escaños) y Adelante Andalucía ({ganados('adelante-andalucia')}), que son todos los
+        que suman. Además,
         {' '}{reparto.map((r) => `${nombre(r.nombre)} pasa de ${r.de} a ${r.a} escaños`).join(' y ')} por el reparto de escaños entre
         provincias, que no es movimiento de voto.
       </p>

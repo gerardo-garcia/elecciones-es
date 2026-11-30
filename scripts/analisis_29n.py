@@ -150,6 +150,8 @@ def main():
     # Vox no se presentó en Santa Cruz de Tenerife en 2023: su cambio allí no mide crecimiento y queda fuera de las correlaciones.
     sin_vox_23 = {c for c in todos if not P[c]["v23"].get("vox")}
     salida["censo"] = {"c23": sum(P[c]["c23"] for c in todos), "c26": sum(P[c]["cm"] for c in todos)}
+    faltan = [c for c in todos if P[c]["c26"] < P[c]["cm"]]
+    salida["pendiente"] = {"electores": sum(P[c]["cm"] - P[c]["c26"] for c in faltan), "circunscripciones": [P[c]["nombre"] for c in faltan]}
     salida["sinVoxEn2023"] = [P[c]["nombre"] for c in sorted(sin_vox_23)]
     fuera = [c for c in todos if c not in andalucia]
     resto = [c for c in fuera if c not in nacionalistas]
