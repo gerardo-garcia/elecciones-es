@@ -105,7 +105,7 @@ const EQUIVALENCIAS_2026: Record<string, { de: string[]; nota?: string }> = {
     de: [],
     nota: 'en la Comunidad Valenciana y en Canarias va dentro de FA+COMP+UPC. Sin comparación: en 2023 iba dentro de Sumar',
   },
-  'fa-comp-upc': { de: ['sumar'], nota: 'comparado con Sumar en 2023, que también incluía a Podemos' },
+  'fa-comp-upc': { de: ['sumar'], nota: 'comparado con Sumar en 2023, que también incluía a Podemos y sus 5 diputados' },
   pp: { de: ['pp', 'sin-agrupar:UPN'], nota: 'comparado con PP y UPN en 2023, que se presentaron por separado' },
   pcte: { de: ['sin-agrupar:PCTE', 'sin-agrupar:PCTC', 'sin-agrupar:PCTG', 'sin-agrupar:PCTEELAK'] },
   'frente-obrero': { de: ['sin-agrupar:FO'] },

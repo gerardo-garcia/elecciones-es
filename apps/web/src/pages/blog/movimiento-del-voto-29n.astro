@@ -192,7 +192,8 @@ const dia = formatoDiaMesAnio(datos.actualizadoEn);
       <h2>Por qué baja el espacio de Sumar</h2>
       <p>
         El espacio que en 2023 ocupó Sumar, y que ahora comparamos con FA+COMP+UPC, pierde {millones(votos('espacio-sumar'))} millones de
-        votos y cae del {pct(g('espacio-sumar').p23)} al {pct(g('espacio-sumar').p26)}. Solo faltó en {ausentes}, así que la caída no se debe a que no hubiera
+        votos y cae del {pct(g('espacio-sumar').p23)} al {pct(g('espacio-sumar').p26)}. De los {g('espacio-sumar').s23} escaños de 2023, cinco eran de Podemos, que
+        ahora concurre aparte en {datos.causas.podemos.listas} circunscripciones; sin ellos, la bajada sería de {g('espacio-sumar').s23 - 5} a {g('espacio-sumar').s26}. FA+COMP+UPC solo faltó en {ausentes}, así que la caída no se debe a que no hubiera
         papeleta. Miramos tres causas posibles, de la mejor a la peor respaldada por los datos. No se excluyen entre sí y no se puede
         decir cuánto pesa cada una.
       </p>
@@ -226,7 +227,7 @@ const dia = formatoDiaMesAnio(datos.actualizadoEn);
         Navarra el PNV.
       </p>
       <p>
-        Además, Podemos, que en 2023 iba dentro de Sumar, concurre aparte en {datos.causas.podemos.listas} circunscripciones y suma
+        Además, Podemos, que en 2023 iba dentro de Sumar, suma por separado
         {' '}{miles(datos.causas.podemos.votos).replace('+', '')} mil votos, el {pct((100 * datos.causas.podemos.votos) / -esp.sumar, 0)} de lo que pierde el espacio.
       </p>
 
