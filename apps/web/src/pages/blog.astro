@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { ARTICULOS } from '../lib/blog';
+import { contexto } from '../lib/contexto';
+import { formatoDiaMesAnio, ruta } from '../lib/formato';
+
+const { fase } = contexto();
+---
+
+<Base titulo="Blog" descripcion="Artículos de análisis electoral, con los números y sus límites." fase={fase}>
+  <section class="hero">
+    <h1>Blog</h1>
+    <p class="lead">Artículos de análisis sobre las elecciones, apoyados en los datos oficiales.</p>
+  </section>
+
+  <ul class="historico">
+    {
+      ARTICULOS.map((a) => (
+        <li class="entrada-historico"><div>
+          <p class="nota-suave">
+            <time datetime={a.fecha}>{formatoDiaMesAnio(a.fecha)}</time>
+          </p>
+          <h2>
+            <a href={ruta(`blog/${a.slug}/`)}>{a.titulo}</a>
+          </h2>
+          <p>{a.resumen}</p>
+        </div></li>
+      ))
+    }
+  </ul>
+</Base>

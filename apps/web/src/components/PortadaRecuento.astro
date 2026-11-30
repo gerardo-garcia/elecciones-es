@@ -3,6 +3,7 @@ import { anteriorA } from '../lib/historico';
 import { renderPaneles } from '../lib/recuento/paneles';
 import { vistaDesdeVivo } from '../lib/recuento/vivo';
 import { referenciasVivo } from '../lib/recuento/vivo-config';
+import AvisoBlog from './AvisoBlog.astro';
 import PanelesRecuento from './PanelesRecuento.astro';
 
 // Vista inicial sin datos: la estructura de los paneles. El script de cliente la rellena en cuanto llega el escrutinio.
@@ -19,6 +20,8 @@ const paneles = renderPaneles(vistaDesdeVivo(null, referenciasVivo()).vista, ant
     con cada dato nuevo del escrutinio.
   </p>
 </section>
+
+<AvisoBlog />
 
 <div class="estado" data-estado="esperando" data-vivo-espera role="status">
   <strong>Todavía no tenemos datos del escrutinio en esta web.</strong> Mientras llegan, puedes ver los resultados

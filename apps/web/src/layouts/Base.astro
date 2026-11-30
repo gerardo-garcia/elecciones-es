@@ -34,12 +34,15 @@ const {
 
 const inicio = ruta('/');
 const rutaHistorico = ruta('historico/');
+const rutaBlog = ruta('blog/');
 const rutaEjemplo = ruta('simulacion/');
 const actual = Astro.url.pathname;
 // En la página del ejemplo se resalta «Ejemplo de recuento»; en el histórico y en lo que cuelga de él, «Histórico».
 const enHistorico = actual === rutaHistorico;
 // Dentro de una elección del histórico (/historico/generales-…/) el enlace sigue marcado, pero como sección, no como página.
 const dentroDelHistorico = !enHistorico && actual.startsWith(rutaHistorico);
+const enBlog = actual === rutaBlog;
+const dentroDelBlog = !enBlog && actual.startsWith(rutaBlog);
 const enEjemplo = actual === rutaEjemplo;
 
 // La marca es un hemiciclo en pequeño: tres arcos de escaños.
@@ -72,6 +75,7 @@ if (anuncios) exigirTitular(TITULAR());
         <nav class="nav" aria-label="Principal">
           <a class="nav-extra" href={rutaEjemplo} aria-current={enEjemplo ? 'page' : undefined}>Ejemplo de recuento</a>
           <a href={rutaHistorico} aria-current={enHistorico ? 'page' : dentroDelHistorico ? 'true' : undefined}>Histórico</a>
+          <a href={rutaBlog} aria-current={enBlog ? 'page' : dentroDelBlog ? 'true' : undefined}>Blog</a>
         </nav>
         <span class="fase-actual" data-fase={fase}><span class="punto" aria-hidden="true"></span>{etiquetaFase[fase]}</span>
       </div>
@@ -110,6 +114,7 @@ if (anuncios) exigirTitular(TITULAR());
         <ul>
           <li><a href={rutaEjemplo}>Ejemplo de recuento</a></li>
           <li><a href={rutaHistorico}>Histórico</a></li>
+          <li><a href={rutaBlog}>Blog</a></li>
           <li><a href={ruta('privacidad/')}>Privacidad y aviso legal</a></li>
           {
             anuncios && (

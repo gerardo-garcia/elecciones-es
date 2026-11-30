@@ -1,0 +1,400 @@
+---
+import datos from '../../../../../data/analisis/generales-2026-11.json';
+import Base from '../../layouts/Base.astro';
+import { articulo } from '../../lib/blog';
+import { contexto } from '../../lib/contexto';
+import { formatoDiaMesAnio, formatoHora, ruta } from '../../lib/formato';
+import { colorGrupo } from '../../lib/recuento/colores';
+
+// Todas las cifras salen de data/analisis/generales-2026-11.json (scripts/analisis_29n.py): para la revisión final basta
+// con regenerarlo y repasar que las frases sigan siendo ciertas.
+interface Grupo { v23: number; v26: number; p23: number; p26: number; s23: number; s26: number }
+interface Ambito { participacion23: number; participacion26: number; validos23: number; validos26: number; grupos: Record<string, Grupo> }
+const { fase } = contexto();
+const a = articulo('movimiento-del-voto-29n');
+const es = datos.espana as Ambito;
+const VACIO: Grupo = { v23: 0, v26: 0, p23: 0, p26: 0, s23: 0, s26: 0 };
+const g = (id: string, ambito: Ambito = es) => ambito.grupos[id] ?? VACIO;
+const suma = (ids: string[], campo: keyof Grupo) => ids.reduce((t, id) => t + g(id)[campo], 0);
+
+const dec = (n: number, c = 1) => n.toLocaleString('es-ES', { minimumFractionDigits: c, maximumFractionDigits: c });
+const pct = (n: number, c = 1) => `${dec(n, c)} %`;
+const signo = (n: number, c = 1) => {
+  const t = dec(Math.abs(n), c);
+  return Number(Math.abs(n).toFixed(c)) === 0 ? t : `${n < 0 ? '−' : '+'}${t}`;
+};
+const millones = (n: number) => dec(Math.abs(n) / 1e6, 2);
+const cambio = (id: string, ambito: Ambito = es) => g(id, ambito).p26 - g(id, ambito).p23;
+const votos = (id: string) => g(id).v26 - g(id).v23;
+
+const NOMBRES: [string, string, string][] = [
+  ['pp', 'PP (con UPN)', 'pp'], ['psoe', 'PSOE', 'psoe'], ['vox', 'Vox', 'vox'], ['espacio-sumar', 'Sumar → FA+COMP+UPC', 'fa-comp-upc'],
+  ['erc', 'ERC', 'erc'], ['adelante-andalucia', 'Adelante Andalucía', 'adelante-andalucia'], ['eh-bildu', 'EH Bildu', 'eh-bildu'],
+  ['junts', 'Junts', 'junts'], ['bng', 'BNG', 'bng'], ['pnv', 'PNV', 'pnv'], ['cc', 'Coalición Canaria', 'cc'], ['~SALF', 'SALF', 'sin-agrupar:SALF'],
+];
+const ids = NOMBRES.map(([id]) => id);
+const otras = { p23: 100 - suma(ids, 'p23'), p26: 100 - suma(ids, 'p26'), s23: 350 - suma(ids, 's23'), s26: 350 - suma(ids, 's26') };
+const barras = NOMBRES.map(([id, nombre, color]) => ({ nombre, valor: cambio(id), color: colorGrupo(color) })).sort((x, y) => y.valor - x.valor);
+const maximo = Math.max(...barras.map((b) => Math.abs(b.valor)));
+
+interface Perdido { nombre: string; s23: number; s26: number; cambios: Record<string, number>; sumar23: number; sumar26: number; vox23: number; vox26: number; conVoxDe2023: number; conSumarDe2023: number }
+const esc = datos.escanos as unknown as { tercera: Record<'vox23' | 'vox26' | 'sumar23' | 'sumar26' | 'voxDelante23' | 'voxDelante26', number>; perdidosSumar: Perdido[]; puros: Record<string, string[]>; repartoDistinto: { nombre: string; de: number; a: number }[] };
+const { tercera, perdidosSumar: perdidos, repartoDistinto: reparto } = esc;
+// Los nombres oficiales llevan el artículo detrás («Coruña (A)»): se coloca delante para leerlos en una frase.
+const nombre = (n: string) => n.replace(/^(.*) \((\w+)\)$/, '$2 $1');
+const puro = (k: string) => (esc.puros[k] ?? []).map(nombre);
+const lista = (l: string[]) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} y ${l[l.length - 1]}`);
+const conVox = perdidos.filter((x) => (x.cambios['vox'] ?? 0) > 0);
+const soloVox = perdidos.filter((x) => x.conVoxDe2023 > x.s26);
+const soloSumar = perdidos.filter((x) => x.conSumarDe2023 > x.s26);
+const NOMBRE_GANA: Record<string, string> = { ...Object.fromEntries(NOMBRES.map(([id, n]) => [id, n])), pp: 'PP', 'espacio-sumar': 'FA+COMP+UPC', cc: 'CC' };
+const gana = (c: Record<string, number>) => Object.entries(c).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1]).map(([id, n]) => `${NOMBRE_GANA[id] ?? id} +${n}`).join(', ');
+const [pequenas, medianas, grandes] = datos.tamano as [Tamano, Tamano, Tamano];
+interface Tamano { nombre: string; provincias: number; p23: number; p26: number; retencion: number; psoe: number; pp: number; vox: number; soloFA: number | null; nFA: number; propia: number | null; nPropia: number }
+interface Corr { r: number; pendiente: number; desde: number; hasta: number; n: number }
+const corr = datos.correlaciones as unknown as Record<string, Record<string, Corr>>;
+const C = (muestra: string, par: string): Corr => {
+  const c = corr[muestra]?.[par];
+  if (!c) throw new Error(`Falta la correlación ${muestra} ${par}`);
+  return c;
+};
+const partVox = ['todas', 'fueraDeAndalucia', 'sinAndaluciaNiNacionalistas', 'sinCanariasCeutaMelilla'].map((m) => C(m, 'participacion|vox'));
+const psoeVox = ['todas', 'fueraDeAndalucia', 'sinAndaluciaNiNacionalistas', 'sinCanariasCeutaMelilla'].map((m) => C(m, 'psoe|vox'));
+const rango = (l: Corr[]) => `de ${signo(Math.min(...l.map((c) => c.r)), 2)} a ${signo(Math.max(...l.map((c) => c.r)), 2)}`;
+const nuevosValidos = es.validos26 - es.validos23;
+const masCenso = datos.censo.c26 - datos.censo.c23;
+const aportacion = (id: string) => pct((100 * votos(id)) / nuevosValidos, 0);
+const ausentes = lista(datos.ausente.map((n) => n.toLowerCase().replace(/^./, (l) => l.toUpperCase())));
+const ppVox = ['todas', 'fueraDeAndalucia', 'sinAndaluciaNiNacionalistas', 'sinCanariasCeutaMelilla'].map((m) => C(m, 'pp|vox'));
+const PARES: [string, string][] = [
+  ['espacio-sumar|psoe', 'Sumar y PSOE'], ['psoe|pp', 'PSOE y PP'], ['pp|vox', 'PP y Vox'],
+  ['psoe|vox', 'PSOE y Vox'], ['espacio-sumar|pp', 'Sumar y PP'], ['espacio-sumar|vox', 'Sumar y Vox'], ['participacion|vox', 'Participación y Vox'], ['participacion|pp', 'Participación y PP'],
+];
+const MUESTRAS: [string, string][] = [
+  ['fueraDeAndalucia', 'Fuera de Andalucía'], ['sinAndaluciaNiNacionalistas', 'Sin Andalucía, Cataluña, Galicia, País Vasco ni Navarra'],
+  ['sinCanariasCeutaMelilla', 'Fuera de Andalucía, sin Canarias, Ceuta ni Melilla'], ['todas', 'Toda España'],
+];
+const TERR: [string, string, string][] = [
+  ['Galicia', 'bng', 'BNG'], ['País Vasco y Navarra', 'eh-bildu', 'EH Bildu'], ['Cataluña', 'erc', 'ERC'], ['Andalucía', 'adelante-andalucia', 'Adelante Andalucía'],
+];
+interface Balance { psoePuntos: number; sumar: number; psoe: number; podemos: number; cup: number; otras: number; sumar23: number; retencionPct: number; abstencion23: number; abstencion26: number; izquierda: number; derecha: number; izquierdaCenso23: number; izquierdaCenso26: number }
+const B = (n: string): Balance => {
+  const b = (datos.causas.balance as Record<string, Balance>)[n];
+  if (!b) throw new Error(`Falta el balance de ${n}`);
+  return b;
+};
+const [cuatro, resto, esp] = [B('cuatro'), B('Resto'), B('España')];
+const causas = datos.causas.correlaciones as unknown as Record<string, Record<string, Corr>>;
+const K = (muestra: string, par: string): Corr => {
+  const c = causas[muestra]?.[par];
+  if (!c) throw new Error(`Falta la correlación ${muestra} ${par}`);
+  return c;
+};
+const miles = (n: number) => signo(Math.round(n / 1000), 0);
+const PARES_CAUSAS: [string, string][] = [
+  ['otras|sumar', 'Otras izquierdas (puntos) y Sumar (puntos)'], ['sumarCenso|psoeCenso', 'Sumar y PSOE, en porcentaje del censo'],
+  ['sumar23|participacion', 'Sumar en 2023 (nivel) y cambio de participación'], ['participacion|sumar', 'Cambio de participación y Sumar (puntos)'],
+];
+const MUESTRAS_CAUSAS: [string, string][] = [
+  ['todas', 'Toda España'], ['fueraDeAndalucia', 'Fuera de Andalucía'], ['sinAndaluciaNiNacionalistas', 'Resto de España'], ['cuatroTerritorios', 'Los cuatro territorios'],
+];
+const derecha = ['pp', 'vox'];
+const izquierda = ['psoe', 'espacio-sumar', 'adelante-andalucia'];
+const soberanistas = ['erc', 'eh-bildu', 'bng'];
+const delta = (l: string[]) => suma(l, 'v26') - suma(l, 'v23');
+const hora = formatoHora(datos.actualizadoEn);
+const dia = formatoDiaMesAnio(datos.actualizadoEn);
+---
+
+<Base titulo={a.titulo} descripcion={a.resumen} fase={fase}>
+  <article>
+    <section class="hero">
+      <p class="nota-suave"><a href={ruta('blog/')}>Blog</a>, <time datetime={a.fecha}>{formatoDiaMesAnio(a.fecha)}</time>. Elecciones España</p>
+      <h1>{a.titulo}</h1>
+      <p class="lead">{a.resumen}</p>
+    </section>
+
+    <div class="nota">
+      <strong>Primera versión, con el {pct(datos.escrutado, 2)} escrutado</strong> (datos del {dia} a las {hora}, hora peninsular). Cada provincia se
+      extrapola a su censo completo y no hay voto exterior en ninguno de los dos años. Revisaremos el texto y las cifras cuando
+      acabe el recuento. Origen de los datos: Ministerio del Interior.
+    </div>
+
+    <div class="prosa">
+      <h2>Más votantes, y un reparto distinto</h2>
+      <p>
+        La participación pasa del {pct(es.participacion23)} de julio de 2023 al {pct(es.participacion26)}, {signo(es.participacion26 - es.participacion23)} puntos, unos {millones(es.validos26 - es.validos23)} millones de votos válidos más.
+        Por eso conviene mirar dos cifras a la vez. Un partido puede sumar votos y perder peso, y es lo que les ocurre al PP y al
+        PSOE. El PP gana {millones(votos('pp'))} millones de papeletas y pasa del {pct(g('pp').p23)} al {pct(g('pp').p26)}. El PSOE gana
+        {' '}{millones(votos('psoe'))} millones y baja del {pct(g('psoe').p23)} al {pct(g('psoe').p26)}. Con más gente en las urnas, crecer menos que
+        el conjunto equivale a retroceder.
+      </p>
+      <p>
+        Juntos, PP y Vox suman {millones(delta(derecha))} millones de votos más que hace tres años y pasan de {suma(derecha, 's23')} a
+        {' '}{suma(derecha, 's26')} escaños. La mayor parte de ese aumento es de Vox. El PSOE, el espacio de Sumar y Adelante Andalucía se quedan {delta(izquierda) < 0 ? `${millones(delta(izquierda))} millones por debajo de` : `${millones(delta(izquierda))} millones por encima de`} su
+        suma de 2023 y bajan de {suma(izquierda, 's23')} a {suma(izquierda, 's26')}. ERC, EH Bildu y BNG ganan {millones(delta(soberanistas))} millones
+        de votos y pasan de {suma(soberanistas, 's23')} a {suma(soberanistas, 's26')} escaños. Entre las candidaturas nuevas, Se Acabó
+        La Fiesta (SALF), que no concurrió en 2023, obtiene el {pct(g('~SALF').p26)} de los votos y ningún escaño.
+      </p>
+    </div>
+
+    <figure class="barras">
+      <figcaption>Cambio en el porcentaje de voto entre 2023 y 2026, en puntos</figcaption>
+      <ul>
+        {barras.map((b) => (
+          <li title={`${b.nombre}: ${signo(b.valor, 2)} puntos`}>
+            <span>{b.nombre}</span>
+            <span class="barras-pista" aria-hidden="true"><i style={`--largo:${(Math.abs(b.valor) / maximo) * 50}%;background:${b.color}`} class={b.valor < 0 ? 'baja' : 'sube'} /></span>
+            <span class="num">{signo(b.valor)}</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+
+    <div class="tabla-ancha">
+      <table class="tabla">
+        <caption>Resultado en España. Escaños de 2023: definitivos</caption>
+        <thead><tr><th scope="col">Agrupación</th><th scope="col" class="num">2023</th><th scope="col" class="num">2026</th><th scope="col" class="num">Escaños</th></tr></thead>
+        <tbody>
+          {NOMBRES.map(([id, nombre]) => (
+            <tr><th scope="row">{nombre}</th><td class="num">{pct(g(id).p23)}</td><td class="num">{pct(g(id).p26)}</td><td class="num">{g(id).s23} → {g(id).s26}</td></tr>
+          ))}
+          <tr><th scope="row">Otras candidaturas y blanco</th><td class="num">{pct(otras.p23)}</td><td class="num">{pct(otras.p26)}</td><td class="num">{otras.s23} → {otras.s26}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prosa">
+      <h2>Por qué sube Vox</h2>
+      <p>
+        Vox es el que más crece: {millones(votos('vox'))} millones de votos más y del {pct(g('vox').p23)} al {pct(g('vox').p26)}. No tiene una
+        sola causa probable, y los datos no permiten repartir el peso entre ellas.
+      </p>
+      <ul class="lista-simple">
+        <li>
+          <strong>Más participación y nuevos votantes.</strong> El aumento de Vox equivale al {aportacion('vox')} de los
+          {' '}{millones(nuevosValidos)} millones de votos válidos nuevos, y el censo de residentes crece en {millones(masCenso)} millones. Pero
+          Vox no sube más donde más crece la participación: la relación es negativa en todas las muestras ({rango(partVox)}). No hay
+          datos de voto por edad.
+        </li>
+        <li>
+          <strong>Del PP a Vox.</strong> Vox sube algo más donde el PP lo hace peor ({rango(ppVox)} según las provincias que se incluyan; −1
+          es relación inversa perfecta y 0, ninguna), pero en {ppVox.filter((c) => c.hasta >= 0).length} de las {ppVox.length} muestras el margen
+          de error incluye el cero. En {lista(puro('pp|vox'))} el PP pierde un escaño y Vox gana otro, sin más cambios{puro('pp|vox').includes('Santa Cruz de Tenerife') ? ' (en Tenerife Vox no se presentó en 2023)' : ''}.
+        </li>
+        <li>
+          <strong>Desde el PSOE.</strong> También se relacionan ({rango(psoeVox)}), y en {lista(puro('psoe|vox'))} el escaño que gana Vox es el
+          que pierde el PSOE. No exige un paso directo: si unos votantes van del PSOE al PP y otros del PP a Vox en las mismas
+          provincias, el mapa es el mismo.
+        </li>
+      </ul>
+
+      <h2>Por qué baja el espacio de Sumar</h2>
+      <p>
+        El espacio que en 2023 ocupó Sumar, y que ahora comparamos con FA+COMP+UPC, pierde {millones(votos('espacio-sumar'))} millones de
+        votos y cae del {pct(g('espacio-sumar').p23)} al {pct(g('espacio-sumar').p26)}. Solo faltó en {ausentes}, así que la caída no se debe a que no hubiera
+        papeleta. Miramos tres causas posibles, de la mejor a la peor respaldada por los datos. No se excluyen entre sí y no se puede
+        decir cuánto pesa cada una.
+      </p>
+
+      <h3>Voto a otras izquierdas</h3>
+      <p>
+        Es la señal más clara. El {pct((100 * cuatro.sumar) / esp.sumar, 0)} de los votos que pierde el espacio los pierde en cuatro territorios donde
+        crece otra candidatura de izquierda, que en 2023 le daban el {pct((100 * cuatro.sumar23) / esp.sumar23, 0)} de los suyos. Allí conserva el
+        {' '}{pct(cuatro.retencionPct, 0)} de su porcentaje; en el resto de España, el {pct(resto.retencionPct, 0)}. Y dentro de esos cuatro, cae más en
+        las provincias donde más suben esas candidaturas ({signo(K('cuatroTerritorios', 'otras|sumar').r, 2)}).
+      </p>
+    </div>
+
+    <div class="tabla-ancha">
+      <table class="tabla">
+        <caption>Miles de votos ganados o perdidos entre 2023 y 2026</caption>
+        <thead><tr><th scope="col">Territorio</th><th scope="col" class="num">Espacio de Sumar</th><th scope="col" class="num">Otra izquierda</th><th scope="col" class="num">PSOE</th><th scope="col" class="num">Conserva Sumar</th></tr></thead>
+        <tbody>
+          {TERR.map(([n, , nom]) => (
+            <tr><th scope="row">{n}</th><td class="num">{miles(B(n).sumar)}</td><td class="num">{nom} {miles(B(n).otras)}</td><td class="num">{miles(B(n).psoe)}</td><td class="num">{pct(B(n).retencionPct, 0)}</td></tr>
+          ))}
+          <tr><th scope="row">Resto de España</th><td class="num">{miles(resto.sumar)}</td><td class="num"></td><td class="num">{miles(resto.psoe)}</td><td class="num">{pct(resto.retencionPct, 0)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prosa">
+      <p>
+        No todo tiene que venir de Sumar. En Cataluña la CUP, que tuvo {miles(-B('Cataluña').cup).replace('+', '')} mil votos en 2023, ya no figura en el recuento y
+        Junts baja, así que la subida de ERC puede venir de más de un sitio. En Andalucía también baja el PSOE, y en País Vasco y
+        Navarra el PNV.
+      </p>
+      <p>
+        Además, Podemos, que en 2023 iba dentro de Sumar, concurre aparte en {datos.causas.podemos.listas} circunscripciones y suma
+        {' '}{miles(datos.causas.podemos.votos).replace('+', '')} mil votos, el {pct((100 * datos.causas.podemos.votos) / -esp.sumar, 0)} de lo que pierde el espacio.
+      </p>
+
+      <h3>Voto útil al PSOE</h3>
+      <p>
+        Es verosímil fuera de esos cuatro territorios. En el resto de España el espacio pierde {miles(-resto.sumar).replace('+', '')} mil votos y
+        el PSOE gana {miles(resto.psoe).replace('+', '')} mil, y medido sobre el censo el PSOE crece más donde más cae Sumar
+        ({signo(K('sinAndaluciaNiNacionalistas', 'sumarCenso|psoeCenso').r, 2)}). Aun así, con más participación, el PSOE pierde allí peso sobre los votos válidos ({signo(resto.psoePuntos)} puntos), de modo que el voto útil
+        solo habría amortiguado su bajada. También encaja el tamaño: el espacio de Sumar conserva el {pct(pequenas.retencion, 0)} de su
+        porcentaje en las circunscripciones de hasta cinco escaños, donde un partido pequeño tiene menos opciones de escaño, y el
+        {' '}{pct(grandes.retencion, 0)} en las de diez o más. Pero la marca también pesa: en las pequeñas, «Frente Amplio» a secas conserva
+        el {pct(pequenas.soloFA ?? 0, 0)} y las coaliciones o marcas territoriales el {pct(pequenas.propia ?? 0, 0)}, aunque son solo {pequenas.nPropia}. En los
+        cuatro territorios juntos esa relación con el PSOE no aparece ({signo(K('cuatroTerritorios', 'sumarCenso|psoeCenso').r, 2)}).
+      </p>
+    </div>
+
+    <div class="tabla-ancha">
+      <table class="tabla">
+        <caption>Según los escaños que reparte la circunscripción (sin Andalucía, Cataluña, Galicia, País Vasco ni Navarra)</caption>
+        <thead><tr><th scope="col">Tamaño</th><th scope="col" class="num">Circunscripciones</th><th scope="col" class="num">Sumar 2023</th><th scope="col" class="num">FA+COMP+UPC 2026</th><th scope="col" class="num">Conserva</th><th scope="col" class="num">Solo «FA»</th><th scope="col" class="num">Con marca propia</th><th scope="col" class="num">PSOE, puntos</th></tr></thead>
+        <tbody>
+          {[pequenas, medianas, grandes].map((f) => (
+            <tr><th scope="row">{f.nombre}</th><td class="num">{f.provincias}</td><td class="num">{pct(f.p23)}</td><td class="num">{pct(f.p26)}</td><td class="num">{pct(f.retencion, 0)}</td><td class="num">{f.soloFA === null ? '' : `${pct(f.soloFA, 0)} (${f.nFA})`}</td><td class="num">{f.propia === null ? '' : `${pct(f.propia, 0)} (${f.nPropia})`}</td><td class="num">{signo(f.psoe)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prosa">
+      <h3>Falta de movilización</h3>
+      <p>
+        Es la menos respaldada como explicación general. La abstención baja del {pct(esp.abstencion23)} al {pct(esp.abstencion26)}, y la participación
+        sube algo más donde Sumar era fuerte en 2023 ({signo(K('todas', 'sumar23|participacion').r, 2)}), al revés de lo que se esperaría si sus votantes se
+        hubieran quedado en casa.
+      </p>
+      <p>
+        Hay un matiz: en saldo neto, el aumento de votos apenas beneficia a la izquierda. PSOE, espacio de Sumar, Podemos, Adelante Andalucía, ERC, EH Bildu,
+        BNG y CUP suman {millones(esp.izquierda)} millones más, frente a {millones(esp.derecha)} de PP y Vox. Fuera de los cuatro territorios la izquierda
+        baja del {pct(resto.izquierdaCenso23)} al {pct(resto.izquierdaCenso26)} del censo, pese a que vota más gente. Eso es compatible con que parte de su electorado se
+        haya abstenido y haya sido reemplazado por votantes nuevos, pero los datos por provincia no permiten verlo.
+      </p>
+
+      <h3>Una lectura en cadena</h3>
+      <p>
+        El paso de Sumar al PSOE encaja en una explicación más amplia, que nos parece la más plausible: una cadena entre partidos
+        vecinos en la escala ideológica, de Sumar al PSOE, del PSOE al PP y del PP a Vox, con la participación sumando votos nuevos.
+        Así se entendería que PSOE y PP ganen votos y aun así pierdan peso.
+      </p>
+      <p>
+        Los resultados son compatibles con ella y hay indicios en los extremos, pero el paso del PSOE al PP no se puede comprobar: la
+        relación fuera de Andalucía es de {signo(C('fueraDeAndalucia', 'psoe|pp').r, 2)}, con un intervalo de {signo(C('fueraDeAndalucia', 'psoe|pp').desde, 2)} a
+        {' '}{signo(C('fueraDeAndalucia', 'psoe|pp').hasta, 2)}, compatible con que no haya ninguna. Otra explicación posible es que Vox haya
+        crecido sobre todo con antiguos abstencionistas.
+      </p>
+
+      <h2>Por qué cambian los escaños</h2>
+      <p>
+        El espacio de Sumar pierde {g('espacio-sumar').s23 - g('espacio-sumar').s26} escaños en {perdidos.length} circunscripciones, y en {conVox.length} de ellas Vox gana
+        alguno a la vez. Vox iba por delante en {tercera.voxDelante23} de las 52 circunscripciones en 2023 y va en {tercera.voxDelante26} ahora. La caída propia pesa más que
+        ese relevo: con el porcentaje de Vox de 2023 el espacio de Sumar conservaría más escaños en {soloVox.length} de las {perdidos.length}; con el
+        suyo de 2023, en {soloSumar.length}.
+      </p>
+    </div>
+
+    <div class="tabla-ancha">
+      <table class="tabla">
+        <caption>Circunscripciones donde el espacio de Sumar pierde escaños</caption>
+        <thead><tr><th scope="col">Circunscripción</th><th scope="col" class="num">Escaños</th><th scope="col" class="num">Sumar</th><th scope="col" class="num">Vox</th><th scope="col">Quién gana</th></tr></thead>
+        <tbody>
+          {perdidos.map((x) => (
+            <tr><th scope="row">{nombre(x.nombre)}</th><td class="num">{x.s23} → {x.s26}</td><td class="num">{dec(x.sumar23)} → {dec(x.sumar26)} %</td><td class="num">{dec(x.vox23)} → {dec(x.vox26)} %</td><td>{gana(x.cambios)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prosa">
+      <p>
+        En otros sitios deciden ERC, que gana {g('erc').s26 - g('erc').s23} escaños, y Adelante Andalucía, con {g('adelante-andalucia').s26}. Además,
+        {' '}{reparto.map((r) => `${nombre(r.nombre)} pasa de ${r.de} a ${r.a} escaños`).join(' y ')} por el reparto de escaños entre
+        provincias, que no es movimiento de voto.
+      </p>
+
+      <h2>Lo que sabemos y lo que no</h2>
+      <p>
+        Sabemos cuántos votos tuvo cada candidatura en cada provincia; no qué votó cada persona en 2023 y en 2026. Para medir
+        trasvases entre personas haría falta una encuesta poselectoral.
+      </p>
+
+      <h2>Análisis técnico</h2>
+      <h3>Datos y comparación</h3>
+      <ul class="lista-simple">
+        <li>Recuento de 2026: datos provisionales del Ministerio del Interior, {dia} a las {hora}, {pct(datos.escrutado, 2)} del censo escrutado.</li>
+        <li>Base de 2023: el escrutinio provisional de la noche del 23 de julio, también sin voto exterior, por provincia. Los escaños de 2023 son los definitivos.</li>
+        <li>Los votos de 2026 de cada circunscripción se multiplican por censo ÷ censo escrutado. Los porcentajes se calculan sobre votos válidos, blancos incluidos.</li>
+        <li>UPN se suma al PP. Sumar (2023), que incluía a Podemos, se compara con FA+COMP+UPC (2026), que no lo incluye en todas partes; en 41 circunscripciones Podemos concurre aparte. En Canarias se suma a Sumar el voto de Nueva Canarias en 2023, que ahora va en Unidad del Pueblo Canario. Adelante Andalucía va separada. Las candidaturas sin escaño en ninguno de los dos años, y las que los perdieron todos y no figuran en la tabla, se agrupan en «Otras».</li>
+      </ul>
+      <h3>Método</h3>
+      <p>
+        Para cada circunscripción se calcula el cambio de cada partido en puntos porcentuales. La correlación es la de Pearson,
+        ponderada por el censo de la circunscripción. El intervalo orientativo del 90 % se obtiene repitiendo el cálculo con 2.000
+        remuestreos de circunscripciones (bootstrap, semilla fija). La pendiente indica cuántos puntos cambia el segundo partido por
+        cada punto que cambia el primero. Un valor negativo significa que uno sube donde baja el otro.
+      </p>
+    </div>
+
+    {MUESTRAS.map(([id, nombre]) => (
+      <div class="tabla-ancha">
+        <table class="tabla">
+          <caption>{nombre} ({C(id, 'pp|vox').n} circunscripciones)</caption>
+          <thead><tr><th scope="col">Cambios comparados</th><th scope="col" class="num">Correlación</th><th scope="col" class="num">Intervalo 90 %</th><th scope="col" class="num">Pendiente</th></tr></thead>
+          <tbody>
+            {PARES.map(([par, n]) => {
+              const c = C(id, par);
+              return <tr><th scope="row">{n}</th><td class="num">{signo(c.r, 2)}</td><td class="num">{signo(c.desde, 2)} a {signo(c.hasta, 2)}</td><td class="num">{signo(c.pendiente, 2)}</td></tr>;
+            })}
+          </tbody>
+        </table>
+      </div>
+    ))}
+
+    <div class="tabla-ancha">
+      <table class="tabla">
+        <caption>Pruebas sobre la caída del espacio de Sumar (intervalo del 90 %)</caption>
+        <thead><tr><th scope="col">Cambios comparados</th>{MUESTRAS_CAUSAS.map(([, n]) => <th scope="col" class="num">{n}</th>)}</tr></thead>
+        <tbody>
+          {PARES_CAUSAS.map(([par, n]) => (
+            <tr>
+              <th scope="row">{n}</th>
+              {MUESTRAS_CAUSAS.map(([id]) => {
+                const c = causas[id]?.[par];
+                return <td class="num">{c ? `${signo(c.r, 2)} (${signo(c.desde, 2)} a ${signo(c.hasta, 2)})` : ''}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prosa">
+      <h3>Límites</h3>
+      <ul class="lista-simple">
+        <li><strong>Falacia ecológica:</strong> una relación entre provincias no demuestra que las personas cambiaran de un partido a otro.</li>
+        <li><strong>Suma constante:</strong> los porcentajes suman 100, así que si uno sube otros bajan. Eso produce por sí solo correlaciones negativas moderadas.</li>
+        <li><strong>Pocas observaciones:</strong> con entre {C('sinAndaluciaNiNacionalistas', 'pp|vox').n} y {C('todas', 'pp|vox').n} circunscripciones los intervalos son amplios, y algunas, como Madrid o Barcelona, pesan mucho.</li>
+        <li><strong>Sensibilidad a la muestra:</strong> incluir Andalucía deja la relación entre Sumar y PSOE en {signo(C('todas', 'espacio-sumar|psoe').r, 2)}; sin ella es {signo(C('fueraDeAndalucia', 'espacio-sumar|psoe').r, 2)}. La causa es que allí caen los dos a la vez. La muestra sin Andalucía se eligió después de ver ese patrón, así que debe leerse como exploratoria.</li>
+        <li><strong>Causas del espacio de Sumar:</strong> «otras izquierdas» son ERC, EH Bildu, BNG y Adelante Andalucía, que solo concurren en sus territorios, así que en toda España esa correlación refleja sobre todo la diferencia entre territorios. La medida sobre el censo evita parte del efecto de la suma constante, pero se añadió después de ver los datos.</li>
+        <li><strong>Tenerife:</strong> Vox no se presentó allí en 2023, así que no hay con qué comparar su voto y esa provincia queda fuera de las correlaciones. Con ella, la relación entre PP y Vox salía más fuerte.</li>
+        <li><strong>Escaños:</strong> los repartos alternativos cambian un porcentaje sin ajustar los demás; orientan, no son una predicción.</li>
+        <li><strong>Participación:</strong> con {dec(es.participacion26 - es.participacion23)} puntos más, parte de los cambios se debe a quienes no votaron en 2023.</li>
+      </ul>
+      <p class="nota-suave">Origen de los datos: Ministerio del Interior. Cálculos propios. Los datos y el código son públicos en el repositorio de esta web.</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .barras { margin: 2rem 0; max-width: 42rem; }
+  .barras figcaption { margin-bottom: 0.75rem; font-weight: 650; }
+  .barras ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+  .barras li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 3.5rem; gap: 0.75rem; align-items: center; font-size: 0.95rem; }
+  .barras .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .barras-pista { position: relative; height: 1rem; }
+  .barras-pista { background: linear-gradient(var(--borde-fuerte), var(--borde-fuerte)) center / 1px 100% no-repeat; }
+  .barras-pista i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--largo); }
+  .barras-pista .sube { left: 50%; border-radius: 0 4px 4px 0; }
+  .barras-pista .baja { left: auto; right: 50%; border-radius: 4px 0 0 4px; }
+  article .tabla-ancha { margin-bottom: 1.5rem; }
+  article h3 { margin: 1.75rem 0 0.5rem; }
+  @media (max-width: 30rem) { .barras li { grid-template-columns: 7.5rem minmax(0, 1fr) 3rem; font-size: 0.85rem; } }
+</style>

@@ -1,0 +1,15 @@
+---
+import { ARTICULOS } from '../lib/blog';
+import { ruta } from '../lib/formato';
+
+// El análisis más reciente del blog, destacado en la portada. Sin artículos no se ve nada.
+const ultimo = ARTICULOS[0];
+---
+
+{
+  ultimo && (
+    <p class="nota">
+      <strong>Análisis: <a href={ruta(`blog/${ultimo.slug}/`)}>{ultimo.titulo}</a>.</strong> {ultimo.resumen}
+    </p>
+  )
+}
