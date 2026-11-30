@@ -1,0 +1,3328 @@
+{
+ "_fuente": "Origen de los datos: Ministerio del Interior. Resultados provisionales (sin voto exterior) de las generales del 23 de julio de 2023, tal como los da como comparación la web de resultados del 29N.",
+ "_nota": "Los escaños son los de la noche electoral (antes del voto exterior). restoCandidaturas: votos a candidaturas que la fuente no desglosa.",
+ "circunscripciones": [
+  {
+   "codigo": "01",
+   "nombre": "ARABA/ÁLAVA",
+   "censo": 252057,
+   "votantes": 169467,
+   "blancos": 720,
+   "nulos": 1435,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PSE-EE (PSOE)",
+     46476,
+     1
+    ],
+    [
+     "EH Bildu",
+     32844,
+     1
+    ],
+    [
+     "PP",
+     29985,
+     1
+    ],
+    [
+     "EAJ-PNV",
+     27936,
+     1
+    ],
+    [
+     "SUMAR",
+     21407,
+     0
+    ],
+    [
+     "VOX",
+     6500,
+     0
+    ],
+    [
+     "PACMA",
+     760,
+     0
+    ],
+    [
+     "ESCAÑOS EN BLANCO",
+     607,
+     0
+    ],
+    [
+     "FO",
+     349,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     184,
+     0
+    ],
+    [
+     "PCTE",
+     158,
+     0
+    ],
+    [
+     "PUM+J",
+     106,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "02",
+   "nombre": "ALBACETE",
+   "censo": 299921,
+   "votantes": 223127,
+   "blancos": 1829,
+   "nulos": 2724,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     88144,
+     2
+    ],
+    [
+     "PSOE",
+     75969,
+     2
+    ],
+    [
+     "VOX",
+     36698,
+     0
+    ],
+    [
+     "SUMAR",
+     15677,
+     0
+    ],
+    [
+     "PACMA",
+     1250,
+     0
+    ],
+    [
+     "FO",
+     372,
+     0
+    ],
+    [
+     "PUM+J",
+     280,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     184,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "03",
+   "nombre": "ALACANT/ALICANTE",
+   "censo": 1260967,
+   "votantes": 904381,
+   "blancos": 6558,
+   "nulos": 9192,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     329167,
+     5
+    ],
+    [
+     "PSOE",
+     286424,
+     4
+    ],
+    [
+     "VOX",
+     145562,
+     2
+    ],
+    [
+     "SUMAR - COMPROMÍS",
+     114973,
+     1
+    ],
+    [
+     "PACMA",
+     7238,
+     0
+    ],
+    [
+     "FO",
+     1716,
+     0
+    ],
+    [
+     "PARTIDO AUTÓNOMOS",
+     1428,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     1115,
+     0
+    ],
+    [
+     "CJ",
+     1008,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "04",
+   "nombre": "ALMERÍA",
+   "censo": 471421,
+   "votantes": 321266,
+   "blancos": 2439,
+   "nulos": 2979,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     130652,
+     3
+    ],
+    [
+     "PSOE",
+     92221,
+     2
+    ],
+    [
+     "VOX",
+     67963,
+     1
+    ],
+    [
+     "SUMAR",
+     21127,
+     0
+    ],
+    [
+     "PACMA",
+     1875,
+     0
+    ],
+    [
+     "ALM",
+     792,
+     0
+    ],
+    [
+     "FO",
+     473,
+     0
+    ],
+    [
+     "PUM+J",
+     333,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     218,
+     0
+    ],
+    [
+     "LB",
+     194,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "05",
+   "nombre": "ÁVILA",
+   "censo": 128300,
+   "votantes": 98237,
+   "blancos": 620,
+   "nulos": 1147,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     42105,
+     2
+    ],
+    [
+     "PSOE",
+     26481,
+     1
+    ],
+    [
+     "VOX",
+     14985,
+     0
+    ],
+    [
+     "XAV",
+     7321,
+     0
+    ],
+    [
+     "SUMAR",
+     4948,
+     0
+    ],
+    [
+     "PACMA",
+     259,
+     0
+    ],
+    [
+     "FO",
+     92,
+     0
+    ],
+    [
+     "PCTE",
+     82,
+     0
+    ],
+    [
+     "PUM+J",
+     79,
+     0
+    ],
+    [
+     "FE de las JONS",
+     77,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     41,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "06",
+   "nombre": "BADAJOZ",
+   "censo": 538557,
+   "votantes": 396721,
+   "blancos": 3217,
+   "nulos": 6668,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PSOE",
+     152922,
+     2
+    ],
+    [
+     "PP",
+     147685,
+     2
+    ],
+    [
+     "VOX",
+     53304,
+     1
+    ],
+    [
+     "SUMAR",
+     26576,
+     0
+    ],
+    [
+     "BQEX",
+     3859,
+     0
+    ],
+    [
+     "PACMA",
+     1372,
+     0
+    ],
+    [
+     "FO",
+     469,
+     0
+    ],
+    [
+     "PUM+J",
+     448,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     201,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "07",
+   "nombre": "ILLES BALEARS",
+   "censo": 795902,
+   "votantes": 506278,
+   "blancos": 4691,
+   "nulos": 4913,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     178715,
+     3
+    ],
+    [
+     "PSIB-PSOE",
+     151134,
+     3
+    ],
+    [
+     "MÉS PER MALLORCA-MÉS PER MENORCA-SUMAR",
+     83116,
+     1
+    ],
+    [
+     "VOX",
+     76302,
+     1
+    ],
+    [
+     "PACMA",
+     4914,
+     0
+    ],
+    [
+     "FO",
+     1023,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     751,
+     0
+    ],
+    [
+     "PCTE",
+     719,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "08",
+   "nombre": "BARCELONA",
+   "censo": 4025803,
+   "votantes": 2667549,
+   "blancos": 20899,
+   "nulos": 20960,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PSC",
+     946055,
+     13
+    ],
+    [
+     "SUMAR - ECP",
+     402527,
+     5
+    ],
+    [
+     "PP",
+     363857,
+     5
+    ],
+    [
+     "ERC",
+     326388,
+     4
+    ],
+    [
+     "JxCAT - JUNTS",
+     256231,
+     3
+    ],
+    [
+     "VOX",
+     200138,
+     2
+    ],
+    [
+     "CUP-PR",
+     66656,
+     0
+    ],
+    [
+     "PACMA",
+     27874,
+     0
+    ],
+    [
+     "PDeCAT-E-CiU",
+     24216,
+     0
+    ],
+    [
+     "FO",
+     5989,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     2976,
+     0
+    ],
+    [
+     "PCTC",
+     2783,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "09",
+   "nombre": "BURGOS",
+   "censo": 277537,
+   "votantes": 202732,
+   "blancos": 1836,
+   "nulos": 2289,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     81626,
+     2
+    ],
+    [
+     "PSOE",
+     69060,
+     2
+    ],
+    [
+     "VOX",
+     25577,
+     0
+    ],
+    [
+     "SUMAR",
+     17249,
+     0
+    ],
+    [
+     "VB",
+     1739,
+     0
+    ],
+    [
+     "EV-PCAS-TC",
+     1156,
+     0
+    ],
+    [
+     "PACMA",
+     888,
+     0
+    ],
+    [
+     "FO",
+     477,
+     0
+    ],
+    [
+     "PCTE",
+     348,
+     0
+    ],
+    [
+     "PUM+J",
+     336,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     151,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "10",
+   "nombre": "CÁCERES",
+   "censo": 322756,
+   "votantes": 238197,
+   "blancos": 1709,
+   "nulos": 3884,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PSOE",
+     91034,
+     2
+    ],
+    [
+     "PP",
+     89251,
+     2
+    ],
+    [
+     "VOX",
+     31878,
+     0
+    ],
+    [
+     "SUMAR",
+     16170,
+     0
+    ],
+    [
+     "BQEX",
+     1895,
+     0
+    ],
+    [
+     "Somos Cc",
+     934,
+     0
+    ],
+    [
+     "PACMA",
+     789,
+     0
+    ],
+    [
+     "FO",
+     314,
+     0
+    ],
+    [
+     "PUM+J",
+     226,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     113,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "11",
+   "nombre": "CÁDIZ",
+   "censo": 986855,
+   "votantes": 642331,
+   "blancos": 7092,
+   "nulos": 7671,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     221020,
+     4
+    ],
+    [
+     "PSOE",
+     210596,
+     3
+    ],
+    [
+     "VOX",
+     96391,
+     1
+    ],
+    [
+     "SUMAR",
+     81544,
+     1
+    ],
+    [
+     "ADELANTE ANDALUCÍA",
+     9064,
+     0
+    ],
+    [
+     "PACMA",
+     5867,
+     0
+    ],
+    [
+     "FO",
+     1209,
+     0
+    ],
+    [
+     "CJ",
+     736,
+     0
+    ],
+    [
+     "PUM+J",
+     657,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     484,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "12",
+   "nombre": "CASTELLÓ/CASTELLÓN",
+   "censo": 419899,
+   "votantes": 310050,
+   "blancos": 2748,
+   "nulos": 3626,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     107824,
+     2
+    ],
+    [
+     "PSOE",
+     99856,
+     2
+    ],
+    [
+     "VOX",
+     48762,
+     1
+    ],
+    [
+     "SUMAR - COMPROMÍS",
+     43720,
+     0
+    ],
+    [
+     "PACMA",
+     1944,
+     0
+    ],
+    [
+     "FO",
+     848,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     490,
+     0
+    ],
+    [
+     "FE de las JONS",
+     232,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "13",
+   "nombre": "CIUDAD REAL",
+   "censo": 384465,
+   "votantes": 286023,
+   "blancos": 2344,
+   "nulos": 3919,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     114443,
+     2
+    ],
+    [
+     "PSOE",
+     99800,
+     2
+    ],
+    [
+     "VOX",
+     45942,
+     1
+    ],
+    [
+     "SUMAR",
+     17256,
+     0
+    ],
+    [
+     "PACMA",
+     1288,
+     0
+    ],
+    [
+     "FO",
+     439,
+     0
+    ],
+    [
+     "PUM+J",
+     360,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     232,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "14",
+   "nombre": "CÓRDOBA",
+   "censo": 626123,
+   "votantes": 453221,
+   "blancos": 4329,
+   "nulos": 6947,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     169356,
+     2
+    ],
+    [
+     "PSOE",
+     143291,
+     2
+    ],
+    [
+     "VOX",
+     62264,
+     1
+    ],
+    [
+     "SUMAR",
+     61063,
+     1
+    ],
+    [
+     "PACMA",
+     2649,
+     0
+    ],
+    [
+     "ESCAÑOS EN BLANCO",
+     928,
+     0
+    ],
+    [
+     "PCTE",
+     726,
+     0
+    ],
+    [
+     "FO",
+     692,
+     0
+    ],
+    [
+     "PUM+J",
+     586,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     390,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "15",
+   "nombre": "A CORUÑA",
+   "censo": 922306,
+   "votantes": 672772,
+   "blancos": 5005,
+   "nulos": 5325,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     287997,
+     4
+    ],
+    [
+     "PSdeG-PSOE",
+     188184,
+     2
+    ],
+    [
+     "SUMAR",
+     81345,
+     1
+    ],
+    [
+     "B.N.G.",
+     66996,
+     1
+    ],
+    [
+     "VOX",
+     33606,
+     0
+    ],
+    [
+     "PACMA",
+     2814,
+     0
+    ],
+    [
+     "FO",
+     963,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     537,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "16",
+   "nombre": "CUENCA",
+   "censo": 149423,
+   "votantes": 114910,
+   "blancos": 967,
+   "nulos": 1471,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     45159,
+     2
+    ],
+    [
+     "PSOE",
+     42358,
+     1
+    ],
+    [
+     "VOX",
+     17660,
+     0
+    ],
+    [
+     "SUMAR",
+     6282,
+     0
+    ],
+    [
+     "PACMA",
+     377,
+     0
+    ],
+    [
+     "FO",
+     207,
+     0
+    ],
+    [
+     "ESCAÑOS EN BLANCO",
+     168,
+     0
+    ],
+    [
+     "PUM+J",
+     106,
+     0
+    ],
+    [
+     "PCTE",
+     97,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     58,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "17",
+   "nombre": "GIRONA",
+   "censo": 522355,
+   "votantes": 324671,
+   "blancos": 2971,
+   "nulos": 4252,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PSC",
+     92609,
+     2
+    ],
+    [
+     "JxCAT - JUNTS",
+     62809,
+     2
+    ],
+    [
+     "ERC",
+     47234,
+     1
+    ],
+    [
+     "SUMAR - ECP",
+     35118,
+     1
+    ],
+    [
+     "PP",
+     31042,
+     0
+    ],
+    [
+     "VOX",
+     22514,
+     0
+    ],
+    [
+     "CUP-PR",
+     18106,
+     0
+    ],
+    [
+     "PACMA",
+     3483,
+     0
+    ],
+    [
+     "PDeCAT-E-CiU",
+     3331,
+     0
+    ],
+    [
+     "FO",
+     554,
+     0
+    ],
+    [
+     "PCTC",
+     403,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     245,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "18",
+   "nombre": "GRANADA",
+   "censo": 712177,
+   "votantes": 504668,
+   "blancos": 4036,
+   "nulos": 6587,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     184492,
+     3
+    ],
+    [
+     "PSOE",
+     164330,
+     2
+    ],
+    [
+     "VOX",
+     80466,
+     1
+    ],
+    [
+     "SUMAR",
+     57842,
+     1
+    ],
+    [
+     "PACMA",
+     3017,
+     0
+    ],
+    [
+     "JxG",
+     1099,
+     0
+    ],
+    [
+     "PUM+J",
+     729,
+     0
+    ],
+    [
+     "PCTE",
+     665,
+     0
+    ],
+    [
+     "FO",
+     642,
+     0
+    ],
+    [
+     "CJ",
+     432,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     331,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "19",
+   "nombre": "GUADALAJARA",
+   "censo": 191796,
+   "votantes": 141940,
+   "blancos": 1138,
+   "nulos": 1821,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     50988,
+     1
+    ],
+    [
+     "PSOE",
+     46184,
+     1
+    ],
+    [
+     "VOX",
+     26981,
+     1
+    ],
+    [
+     "SUMAR",
+     12792,
+     0
+    ],
+    [
+     "PACMA",
+     1031,
+     0
+    ],
+    [
+     "FO",
+     302,
+     0
+    ],
+    [
+     "PUM+J",
+     244,
+     0
+    ],
+    [
+     "PCTE",
+     185,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     159,
+     0
+    ],
+    [
+     "FE de las JONS",
+     115,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "20",
+   "nombre": "GIPUZKOA",
+   "censo": 556080,
+   "votantes": 374669,
+   "blancos": 1991,
+   "nulos": 2326,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "EH Bildu",
+     116414,
+     2
+    ],
+    [
+     "PSE-EE (PSOE)",
+     86711,
+     2
+    ],
+    [
+     "EAJ-PNV",
+     84338,
+     2
+    ],
+    [
+     "SUMAR",
+     39435,
+     0
+    ],
+    [
+     "PP",
+     32033,
+     0
+    ],
+    [
+     "VOX",
+     7683,
+     0
+    ],
+    [
+     "PACMA",
+     1501,
+     0
+    ],
+    [
+     "ESCAÑOS EN BLANCO",
+     902,
+     0
+    ],
+    [
+     "FO",
+     510,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     435,
+     0
+    ],
+    [
+     "PCTE/ELAK",
+     251,
+     0
+    ],
+    [
+     "PUM+J",
+     139,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "21",
+   "nombre": "HUELVA",
+   "censo": 394297,
+   "votantes": 260188,
+   "blancos": 2403,
+   "nulos": 4053,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     93400,
+     2
+    ],
+    [
+     "PSOE",
+     92098,
+     2
+    ],
+    [
+     "VOX",
+     37485,
+     1
+    ],
+    [
+     "SUMAR",
+     26607,
+     0
+    ],
+    [
+     "XH",
+     1914,
+     0
+    ],
+    [
+     "PACMA",
+     1652,
+     0
+    ],
+    [
+     "PUM+J",
+     360,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     216,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "22",
+   "nombre": "HUESCA",
+   "censo": 165246,
+   "votantes": 120188,
+   "blancos": 1213,
+   "nulos": 1243,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     45562,
+     2
+    ],
+    [
+     "PSOE",
+     39899,
+     1
+    ],
+    [
+     "VOX",
+     15073,
+     0
+    ],
+    [
+     "SUMAR ARAGÓN",
+     13624,
+     0
+    ],
+    [
+     "EXISTE",
+     1293,
+     0
+    ],
+    [
+     "PAR",
+     700,
+     0
+    ],
+    [
+     "PACMA",
+     482,
+     0
+    ],
+    [
+     "ESCAÑOS EN BLANCO",
+     470,
+     0
+    ],
+    [
+     "FO",
+     252,
+     0
+    ],
+    [
+     "PCTE",
+     130,
+     0
+    ],
+    [
+     "PUM+J",
+     106,
+     0
+    ],
+    [
+     "F.I.A.",
+     78,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     63,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "23",
+   "nombre": "JAÉN",
+   "censo": 504823,
+   "votantes": 372097,
+   "blancos": 2490,
+   "nulos": 4901,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     137180,
+     2
+    ],
+    [
+     "PSOE",
+     133280,
+     2
+    ],
+    [
+     "VOX",
+     54223,
+     1
+    ],
+    [
+     "SUMAR",
+     29208,
+     0
+    ],
+    [
+     "JM+",
+     8234,
+     0
+    ],
+    [
+     "PACMA",
+     1636,
+     0
+    ],
+    [
+     "FO",
+     399,
+     0
+    ],
+    [
+     "PUM+J",
+     344,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     202,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "24",
+   "nombre": "LEÓN",
+   "censo": 374266,
+   "votantes": 273735,
+   "blancos": 1543,
+   "nulos": 2440,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     100327,
+     2
+    ],
+    [
+     "PSOE",
+     91239,
+     2
+    ],
+    [
+     "VOX",
+     34974,
+     0
+    ],
+    [
+     "U.P.L.",
+     22499,
+     0
+    ],
+    [
+     "SUMAR",
+     18147,
+     0
+    ],
+    [
+     "PACMA",
+     831,
+     0
+    ],
+    [
+     "FO",
+     510,
+     0
+    ],
+    [
+     "ESPAÑA VACIADA",
+     459,
+     0
+    ],
+    [
+     "PCTE",
+     303,
+     0
+    ],
+    [
+     "PREPAL",
+     262,
+     0
+    ],
+    [
+     "PUM+J",
+     141,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     60,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "25",
+   "nombre": "LLEIDA",
+   "censo": 298947,
+   "votantes": 185207,
+   "blancos": 2047,
+   "nulos": 2360,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PSC",
+     53860,
+     2
+    ],
+    [
+     "ERC",
+     34063,
+     1
+    ],
+    [
+     "JxCAT - JUNTS",
+     33001,
+     1
+    ],
+    [
+     "PP",
+     23428,
+     0
+    ],
+    [
+     "SUMAR - ECP",
+     14407,
+     0
+    ],
+    [
+     "VOX",
+     12461,
+     0
+    ],
+    [
+     "CUP-PR",
+     5403,
+     0
+    ],
+    [
+     "PDeCAT-E-CiU",
+     1852,
+     0
+    ],
+    [
+     "PACMA",
+     1331,
+     0
+    ],
+    [
+     "ESCONS EN BLANC",
+     451,
+     0
+    ],
+    [
+     "FO",
+     243,
+     0
+    ],
+    [
+     "PCTC",
+     182,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     118,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "26",
+   "nombre": "LA RIOJA",
+   "censo": 234384,
+   "votantes": 175533,
+   "blancos": 1596,
+   "nulos": 2278,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     79113,
+     2
+    ],
+    [
+     "PSOE",
+     61916,
+     2
+    ],
+    [
+     "VOX",
+     16880,
+     0
+    ],
+    [
+     "SUMAR",
+     11320,
+     0
+    ],
+    [
+     "PACMA",
+     696,
+     0
+    ],
+    [
+     "ESCAÑOS EN BLANCO",
+     600,
+     0
+    ],
+    [
+     "FO",
+     287,
+     0
+    ],
+    [
+     "3e",
+     270,
+     0
+    ],
+    [
+     "PUM+J",
+     228,
+     0
+    ],
+    [
+     "PCTE",
+     224,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     125,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "27",
+   "nombre": "LUGO",
+   "censo": 268656,
+   "votantes": 196864,
+   "blancos": 1232,
+   "nulos": 2037,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     98105,
+     3
+    ],
+    [
+     "PSdeG-PSOE",
+     59053,
+     1
+    ],
+    [
+     "B.N.G.",
+     16975,
+     0
+    ],
+    [
+     "SUMAR",
+     10038,
+     0
+    ],
+    [
+     "VOX",
+     8345,
+     0
+    ],
+    [
+     "PACMA",
+     564,
+     0
+    ],
+    [
+     "FO",
+     205,
+     0
+    ],
+    [
+     "PUM+J",
+     114,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     100,
+     0
+    ],
+    [
+     "PCTG",
+     96,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "28",
+   "nombre": "MADRID",
+   "censo": 4848029,
+   "votantes": 3594449,
+   "blancos": 28700,
+   "nulos": 30305,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     1443881,
+     15
+    ],
+    [
+     "PSOE",
+     993870,
+     11
+    ],
+    [
+     "SUMAR",
+     550389,
+     6
+    ],
+    [
+     "VOX",
+     499733,
+     5
+    ],
+    [
+     "PACMA",
+     21264,
+     0
+    ],
+    [
+     "FO",
+     7661,
+     0
+    ],
+    [
+     "PUM+J",
+     6567,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     3723,
+     0
+    ],
+    [
+     "PCTE",
+     3597,
+     0
+    ],
+    [
+     "PH",
+     2811,
+     0
+    ],
+    [
+     "FE de las JONS",
+     1948,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "29",
+   "nombre": "MÁLAGA",
+   "censo": 1178990,
+   "votantes": 792532,
+   "blancos": 7495,
+   "nulos": 10199,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     299977,
+     5
+    ],
+    [
+     "PSOE",
+     236935,
+     3
+    ],
+    [
+     "VOX",
+     128965,
+     2
+    ],
+    [
+     "SUMAR",
+     95662,
+     1
+    ],
+    [
+     "PACMA",
+     8301,
+     0
+    ],
+    [
+     "FO",
+     1994,
+     0
+    ],
+    [
+     "PUM+J",
+     1465,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     866,
+     0
+    ],
+    [
+     "CJ",
+     673,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "30",
+   "nombre": "MURCIA",
+   "censo": 1061940,
+   "votantes": 751682,
+   "blancos": 5009,
+   "nulos": 7389,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     306999,
+     4
+    ],
+    [
+     "PSOE",
+     187971,
+     3
+    ],
+    [
+     "VOX",
+     162481,
+     2
+    ],
+    [
+     "SUMAR",
+     70900,
+     1
+    ],
+    [
+     "PACMA",
+     4979,
+     0
+    ],
+    [
+     "POR MI REGIÓN",
+     1655,
+     0
+    ],
+    [
+     "ESCAÑOS EN BLANCO",
+     1350,
+     0
+    ],
+    [
+     "FO",
+     1182,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     540,
+     0
+    ],
+    [
+     "FE de las JONS",
+     498,
+     0
+    ],
+    [
+     "CJ",
+     432,
+     0
+    ],
+    [
+     "+RDS+",
+     297,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "31",
+   "nombre": "NAVARRA",
+   "censo": 489973,
+   "votantes": 342169,
+   "blancos": 2838,
+   "nulos": 3302,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PSN-PSOE",
+     92798,
+     2
+    ],
+    [
+     "EH Bildu",
+     58686,
+     1
+    ],
+    [
+     "PP",
+     56483,
+     1
+    ],
+    [
+     "U.P.N.",
+     51764,
+     1
+    ],
+    [
+     "SUMAR",
+     43564,
+     0
+    ],
+    [
+     "VOX",
+     19213,
+     0
+    ],
+    [
+     "GBAI",
+     9839,
+     0
+    ],
+    [
+     "PACMA",
+     1489,
+     0
+    ],
+    [
+     "PUM+J",
+     971,
+     0
+    ],
+    [
+     "FO",
+     667,
+     0
+    ],
+    [
+     "PCTE",
+     304,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     251,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "32",
+   "nombre": "OURENSE",
+   "censo": 252827,
+   "votantes": 182316,
+   "blancos": 1079,
+   "nulos": 1671,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     90185,
+     3
+    ],
+    [
+     "PSdeG-PSOE",
+     54919,
+     1
+    ],
+    [
+     "B.N.G.",
+     15110,
+     0
+    ],
+    [
+     "SUMAR",
+     9825,
+     0
+    ],
+    [
+     "VOX",
+     8415,
+     0
+    ],
+    [
+     "PACMA",
+     580,
+     0
+    ],
+    [
+     "FO",
+     170,
+     0
+    ],
+    [
+     "PUM+J",
+     102,
+     0
+    ],
+    [
+     "CCD",
+     100,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     83,
+     0
+    ],
+    [
+     "PCTG",
+     77,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "33",
+   "nombre": "ASTURIAS",
+   "censo": 835586,
+   "votantes": 594442,
+   "blancos": 5971,
+   "nulos": 6058,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     209581,
+     3
+    ],
+    [
+     "PSOE",
+     202280,
+     2
+    ],
+    [
+     "SUMAR",
+     87534,
+     1
+    ],
+    [
+     "VOX",
+     73438,
+     1
+    ],
+    [
+     "PACMA",
+     2996,
+     0
+    ],
+    [
+     "ASTURIAS EXISTE EV",
+     2248,
+     0
+    ],
+    [
+     "PCTE",
+     1546,
+     0
+    ],
+    [
+     "FO",
+     1158,
+     0
+    ],
+    [
+     "PUM+J",
+     712,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     663,
+     0
+    ],
+    [
+     "PUEDE",
+     257,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "34",
+   "nombre": "PALENCIA",
+   "censo": 130129,
+   "votantes": 97309,
+   "blancos": 827,
+   "nulos": 1105,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     40263,
+     2
+    ],
+    [
+     "PSOE",
+     33183,
+     1
+    ],
+    [
+     "VOX",
+     12417,
+     0
+    ],
+    [
+     "SUMAR",
+     5792,
+     0
+    ],
+    [
+     "VP",
+     1898,
+     0
+    ],
+    [
+     "ESPAÑA VACIADA",
+     378,
+     0
+    ],
+    [
+     "GITV",
+     361,
+     0
+    ],
+    [
+     "FO",
+     305,
+     0
+    ],
+    [
+     "PACMA",
+     282,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     231,
+     0
+    ],
+    [
+     "PUM+J",
+     90,
+     0
+    ],
+    [
+     "PCTE",
+     76,
+     0
+    ],
+    [
+     "FE de las JONS",
+     69,
+     0
+    ],
+    [
+     "CJ",
+     32,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "35",
+   "nombre": "LAS PALMAS",
+   "censo": 843230,
+   "votantes": 532305,
+   "blancos": 3050,
+   "nulos": 5481,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PSOE",
+     174767,
+     3
+    ],
+    [
+     "PP",
+     136287,
+     3
+    ],
+    [
+     "VOX",
+     76982,
+     1
+    ],
+    [
+     "SUMAR",
+     53992,
+     1
+    ],
+    [
+     "NC-bc",
+     42422,
+     0
+    ],
+    [
+     "CCa",
+     33327,
+     0
+    ],
+    [
+     "PACMA",
+     3525,
+     0
+    ],
+    [
+     "AHORA CANARIAS-PCPC",
+     868,
+     0
+    ],
+    [
+     "FO",
+     631,
+     0
+    ],
+    [
+     "PUM+J",
+     583,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     390,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "36",
+   "nombre": "PONTEVEDRA",
+   "censo": 772694,
+   "votantes": 569327,
+   "blancos": 3759,
+   "nulos": 5847,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     223226,
+     3
+    ],
+    [
+     "PSdeG-PSOE",
+     177199,
+     3
+    ],
+    [
+     "SUMAR",
+     74605,
+     1
+    ],
+    [
+     "B.N.G.",
+     53246,
+     0
+    ],
+    [
+     "VOX",
+     26648,
+     0
+    ],
+    [
+     "PACMA",
+     2925,
+     0
+    ],
+    [
+     "FO",
+     944,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     487,
+     0
+    ],
+    [
+     "PCTG",
+     441,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "37",
+   "nombre": "SALAMANCA",
+   "censo": 268864,
+   "votantes": 198931,
+   "blancos": 1636,
+   "nulos": 2272,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     92498,
+     3
+    ],
+    [
+     "PSOE",
+     59790,
+     1
+    ],
+    [
+     "VOX",
+     28959,
+     0
+    ],
+    [
+     "SUMAR",
+     10760,
+     0
+    ],
+    [
+     "ESPAÑA VACIADA",
+     1031,
+     0
+    ],
+    [
+     "PACMA",
+     566,
+     0
+    ],
+    [
+     "PREPAL",
+     469,
+     0
+    ],
+    [
+     "PCTE",
+     311,
+     0
+    ],
+    [
+     "FO",
+     249,
+     0
+    ],
+    [
+     "PUM+J",
+     180,
+     0
+    ],
+    [
+     "CJ",
+     132,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     78,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "38",
+   "nombre": "SANTA CRUZ DE TENERIFE",
+   "censo": 774003,
+   "votantes": 496119,
+   "blancos": 5060,
+   "nulos": 6224,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     173222,
+     3
+    ],
+    [
+     "PSOE",
+     164533,
+     3
+    ],
+    [
+     "CCa",
+     81391,
+     1
+    ],
+    [
+     "SUMAR",
+     53330,
+     0
+    ],
+    [
+     "PACMA",
+     6098,
+     0
+    ],
+    [
+     "NC-bc",
+     3135,
+     0
+    ],
+    [
+     "FO",
+     1597,
+     0
+    ],
+    [
+     "AHORA CANARIAS-PCPC",
+     772,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     757,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "39",
+   "nombre": "CANTABRIA",
+   "censo": 466590,
+   "votantes": 351641,
+   "blancos": 3249,
+   "nulos": 4955,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     145937,
+     2
+    ],
+    [
+     "PSOE",
+     115554,
+     2
+    ],
+    [
+     "VOX",
+     48788,
+     1
+    ],
+    [
+     "SUMAR",
+     29270,
+     0
+    ],
+    [
+     "PACMA",
+     2017,
+     0
+    ],
+    [
+     "FO",
+     772,
+     0
+    ],
+    [
+     "PCTE",
+     574,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     525,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "40",
+   "nombre": "SEGOVIA",
+   "censo": 115808,
+   "votantes": 89091,
+   "blancos": 861,
+   "nulos": 1308,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     39621,
+     2
+    ],
+    [
+     "PSOE",
+     26791,
+     1
+    ],
+    [
+     "VOX",
+     12426,
+     0
+    ],
+    [
+     "SUMAR",
+     7020,
+     0
+    ],
+    [
+     "PACMA",
+     301,
+     0
+    ],
+    [
+     "3e",
+     196,
+     0
+    ],
+    [
+     "FO",
+     183,
+     0
+    ],
+    [
+     "PUM+J",
+     131,
+     0
+    ],
+    [
+     "CJ",
+     102,
+     0
+    ],
+    [
+     "PCTE",
+     90,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     61,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "41",
+   "nombre": "SEVILLA",
+   "censo": 1525530,
+   "votantes": 1070645,
+   "blancos": 10902,
+   "nulos": 15726,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PSOE",
+     386513,
+     5
+    ],
+    [
+     "PP",
+     352102,
+     4
+    ],
+    [
+     "SUMAR",
+     147773,
+     2
+    ],
+    [
+     "VOX",
+     140522,
+     1
+    ],
+    [
+     "PACMA",
+     9213,
+     0
+    ],
+    [
+     "FO",
+     2058,
+     0
+    ],
+    [
+     "PUM+J",
+     1736,
+     0
+    ],
+    [
+     "PCTE",
+     1498,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     1027,
+     0
+    ],
+    [
+     "CJ",
+     901,
+     0
+    ],
+    [
+     "FE de las JONS",
+     674,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "42",
+   "nombre": "SORIA",
+   "censo": 68461,
+   "votantes": 50482,
+   "blancos": 281,
+   "nulos": 381,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     18647,
+     1
+    ],
+    [
+     "PSOE",
+     14775,
+     1
+    ],
+    [
+     "SY",
+     9626,
+     0
+    ],
+    [
+     "VOX",
+     4894,
+     0
+    ],
+    [
+     "SUMAR",
+     1679,
+     0
+    ],
+    [
+     "PACMA",
+     77,
+     0
+    ],
+    [
+     "FO",
+     60,
+     0
+    ],
+    [
+     "PCTE",
+     42,
+     0
+    ],
+    [
+     "PUM+J",
+     11,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "43",
+   "nombre": "TARRAGONA",
+   "censo": 575081,
+   "votantes": 370495,
+   "blancos": 3162,
+   "nulos": 4382,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PSC",
+     120482,
+     2
+    ],
+    [
+     "ERC",
+     55198,
+     1
+    ],
+    [
+     "PP",
+     50790,
+     1
+    ],
+    [
+     "SUMAR - ECP",
+     41496,
+     1
+    ],
+    [
+     "JxCAT - JUNTS",
+     40593,
+     1
+    ],
+    [
+     "VOX",
+     37910,
+     0
+    ],
+    [
+     "CUP-PR",
+     8629,
+     0
+    ],
+    [
+     "PACMA",
+     3748,
+     0
+    ],
+    [
+     "PDeCAT-E-CiU",
+     2288,
+     0
+    ],
+    [
+     "FO",
+     654,
+     0
+    ],
+    [
+     "PCTC",
+     398,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     263,
+     0
+    ],
+    [
+     "EVC",
+     261,
+     0
+    ],
+    [
+     "UNIDOS SI",
+     241,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "44",
+   "nombre": "TERUEL",
+   "censo": 101249,
+   "votantes": 76111,
+   "blancos": 413,
+   "nulos": 636,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     26495,
+     2
+    ],
+    [
+     "PSOE",
+     22048,
+     1
+    ],
+    [
+     "EXISTE",
+     11292,
+     0
+    ],
+    [
+     "VOX",
+     9899,
+     0
+    ],
+    [
+     "SUMAR",
+     4081,
+     0
+    ],
+    [
+     "PAR",
+     706,
+     0
+    ],
+    [
+     "PACMA",
+     169,
+     0
+    ],
+    [
+     "ESCAÑOS EN BLANCO",
+     125,
+     0
+    ],
+    [
+     "FO",
+     88,
+     0
+    ],
+    [
+     "PCTE",
+     55,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     48,
+     0
+    ],
+    [
+     "PUM+J",
+     29,
+     0
+    ],
+    [
+     "F.I.A.",
+     27,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "45",
+   "nombre": "TOLEDO",
+   "censo": 529307,
+   "votantes": 391277,
+   "blancos": 2599,
+   "nulos": 5753,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     146036,
+     3
+    ],
+    [
+     "PSOE",
+     125440,
+     2
+    ],
+    [
+     "VOX",
+     75827,
+     1
+    ],
+    [
+     "SUMAR",
+     31620,
+     0
+    ],
+    [
+     "PACMA",
+     1985,
+     0
+    ],
+    [
+     "FO",
+     978,
+     0
+    ],
+    [
+     "PUM+J",
+     492,
+     0
+    ],
+    [
+     "FE de las JONS",
+     280,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     267,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "46",
+   "nombre": "VALÈNCIA/VALENCIA",
+   "censo": 1928923,
+   "votantes": 1443384,
+   "blancos": 10892,
+   "nulos": 13902,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     481424,
+     6
+    ],
+    [
+     "PSOE",
+     458879,
+     5
+    ],
+    [
+     "SUMAR - COMPROMÍS",
+     240712,
+     3
+    ],
+    [
+     "VOX",
+     217703,
+     2
+    ],
+    [
+     "PACMA",
+     10195,
+     0
+    ],
+    [
+     "FO",
+     3014,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     1724,
+     0
+    ],
+    [
+     "PUM+J",
+     1720,
+     0
+    ],
+    [
+     "EVB",
+     1400,
+     0
+    ],
+    [
+     "CJ",
+     1034,
+     0
+    ],
+    [
+     "FE de las JONS",
+     785,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "47",
+   "nombre": "VALLADOLID",
+   "censo": 416640,
+   "votantes": 317147,
+   "blancos": 2410,
+   "nulos": 2997,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     128342,
+     2
+    ],
+    [
+     "PSOE",
+     102860,
+     2
+    ],
+    [
+     "VOX",
+     47697,
+     1
+    ],
+    [
+     "SUMAR",
+     27693,
+     0
+    ],
+    [
+     "PACMA",
+     1221,
+     0
+    ],
+    [
+     "ESPAÑA VACIADA",
+     1201,
+     0
+    ],
+    [
+     "FO",
+     600,
+     0
+    ],
+    [
+     "ESCAÑOS EN BLANCO",
+     567,
+     0
+    ],
+    [
+     "Ud.Ca",
+     452,
+     0
+    ],
+    [
+     "PUM+J",
+     359,
+     0
+    ],
+    [
+     "PCTE",
+     324,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     156,
+     0
+    ],
+    [
+     "FE de las JONS",
+     155,
+     0
+    ],
+    [
+     "FUERZA CÍVICA",
+     113,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "48",
+   "nombre": "BIZKAIA",
+   "censo": 900560,
+   "votantes": 611348,
+   "blancos": 3371,
+   "nulos": 5176,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "EAJ-PNV",
+     163508,
+     2
+    ],
+    [
+     "PSE-EE (PSOE)",
+     156639,
+     2
+    ],
+    [
+     "EH Bildu",
+     125418,
+     2
+    ],
+    [
+     "PP",
+     69771,
+     1
+    ],
+    [
+     "SUMAR",
+     66189,
+     1
+    ],
+    [
+     "VOX",
+     15760,
+     0
+    ],
+    [
+     "PACMA",
+     2676,
+     0
+    ],
+    [
+     "FO",
+     923,
+     0
+    ],
+    [
+     "PUM+J",
+     792,
+     0
+    ],
+    [
+     "PCTE",
+     604,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     521,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "49",
+   "nombre": "ZAMORA",
+   "censo": 142158,
+   "votantes": 102925,
+   "blancos": 912,
+   "nulos": 1247,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     45550,
+     2
+    ],
+    [
+     "PSOE",
+     32996,
+     1
+    ],
+    [
+     "VOX",
+     13448,
+     0
+    ],
+    [
+     "SUMAR",
+     5730,
+     0
+    ],
+    [
+     "Zsi",
+     1797,
+     0
+    ],
+    [
+     "U.P.L.",
+     511,
+     0
+    ],
+    [
+     "PACMA",
+     259,
+     0
+    ],
+    [
+     "PREPAL",
+     155,
+     0
+    ],
+    [
+     "FO",
+     116,
+     0
+    ],
+    [
+     "PCTE",
+     86,
+     0
+    ],
+    [
+     "PUM+J",
+     71,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     47,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "50",
+   "nombre": "ZARAGOZA",
+   "censo": 713505,
+   "votantes": 519403,
+   "blancos": 4668,
+   "nulos": 4666,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     185613,
+     3
+    ],
+    [
+     "PSOE",
+     158517,
+     2
+    ],
+    [
+     "VOX",
+     78915,
+     1
+    ],
+    [
+     "SUMAR ARAGÓN",
+     69239,
+     1
+    ],
+    [
+     "EXISTE",
+     7713,
+     0
+    ],
+    [
+     "PAR",
+     2682,
+     0
+    ],
+    [
+     "PACMA",
+     2364,
+     0
+    ],
+    [
+     "ESCAÑOS EN BLANCO",
+     2119,
+     0
+    ],
+    [
+     "FO",
+     1013,
+     0
+    ],
+    [
+     "PCTE",
+     543,
+     0
+    ],
+    [
+     "PUM+J",
+     390,
+     0
+    ],
+    [
+     "F.I.A.",
+     387,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     303,
+     0
+    ],
+    [
+     "FE de las JONS",
+     271,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "51",
+   "nombre": "CEUTA",
+   "censo": 60335,
+   "votantes": 33588,
+   "blancos": 332,
+   "nulos": 352,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     12885,
+     1
+    ],
+    [
+     "PSOE",
+     11299,
+     0
+    ],
+    [
+     "VOX",
+     7742,
+     0
+    ],
+    [
+     "SUMAR",
+     812,
+     0
+    ],
+    [
+     "FO",
+     52,
+     0
+    ],
+    [
+     "LB",
+     52,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     33,
+     0
+    ],
+    [
+     "PUM+J",
+     29,
+     0
+    ]
+   ]
+  },
+  {
+   "codigo": "52",
+   "nombre": "MELILLA",
+   "censo": 55150,
+   "votantes": 27472,
+   "blancos": 253,
+   "nulos": 296,
+   "restoCandidaturas": 0,
+   "candidaturas": [
+    [
+     "PP",
+     13369,
+     1
+    ],
+    [
+     "PSOE",
+     6892,
+     0
+    ],
+    [
+     "VOX",
+     4345,
+     0
+    ],
+    [
+     "CpM",
+     1279,
+     0
+    ],
+    [
+     "SUMAR",
+     821,
+     0
+    ],
+    [
+     "PACMA",
+     156,
+     0
+    ],
+    [
+     "PUM+J",
+     39,
+     0
+    ],
+    [
+     "RECORTES CERO",
+     22,
+     0
+    ]
+   ]
+  }
+ ]
+}
